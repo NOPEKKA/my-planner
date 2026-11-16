@@ -4,6 +4,15 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>ตารางของฉัน</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F5F5" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1417" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="ตารางของฉัน" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Mitr:wght@400;500&display=swap" rel="stylesheet" />
@@ -611,6 +620,34 @@
   .hint button { margin-left: auto; background: var(--primary); color: var(--on-primary); border: none; padding: 7px 14px;
                  border-radius: 10px; font-weight: 600; font-size: .82rem; flex: none; }
   .hint.dismissed { display: none; }
+  /* ---------- ออฟไลน์ / สถานะซิงค์ ---------- */
+  .netbar { display: flex; align-items: center; gap: 10px; margin: 2px 16px 10px; padding: 10px 14px; border-radius: 14px;   /* ขอบข้างเท่ากับ main */
+            font-size: .84rem; line-height: 1.45; }
+  .netbar[hidden] { display: none; }
+  @media (min-width: 900px) { .netbar { margin: 2px 36px 12px; } }
+  .netbar svg { width: 18px; height: 18px; flex: none; }
+  .netbar.warn { background: var(--amber-soft); color: var(--soon-ink); }
+  .netbar.sync { background: var(--teal-soft); color: var(--primary-deep); }
+  .netbar button { margin-left: auto; flex: none; border: none; border-radius: 10px; padding: 6px 12px; font-weight: 600; font-size: .8rem;
+                   background: var(--soon-ink); color: var(--card); }
+  .netbar .spin { animation: netspin 1.1s linear infinite; }
+  @keyframes netspin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .netbar .spin { animation: none; } }
+  /* ---------- ติดตั้งเป็นแอป ---------- */
+  .hint .hx { margin-left: 0; flex: none; background: none; border: none; color: inherit; opacity: .6; padding: 4px 6px; font-size: .95rem; line-height: 1; border-radius: 8px; }
+  .hint .hx:hover { opacity: 1; }
+  .side-install { margin-top: auto; padding: 0 2px 4px; }
+  .side-install[hidden] { display: none; }
+  .side-install button { display: flex; align-items: center; gap: 10px; width: 100%; border: 1px dashed var(--line-strong); background: none; color: var(--ink-soft);
+                         padding: 10px 12px; border-radius: 12px; font-size: .88rem; font-weight: 500; cursor: pointer; }
+  .side-install button:hover { color: var(--primary-deep); border-color: var(--primary); background: var(--teal-soft); }
+  .side-install svg { width: 18px; height: 18px; flex: none; }
+  .inst-steps { margin: 4px 0 16px; padding-left: 22px; font-size: .92rem; line-height: 1.7; color: var(--ink); }
+  .inst-steps li { padding-left: 4px; }
+  #syncBtn { position: relative; }
+  .bell.offline { background: var(--amber-soft); color: var(--soon-ink); }
+  .bell .nbadge { position: absolute; top: -3px; right: -3px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: var(--soon);
+                  color: #2A1A00; font-size: .64rem; font-weight: 700; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
 
   /* กล่องยืนยัน */
   #dlgScrim { z-index: 70; }
@@ -729,6 +766,7 @@
   <div class="brand">ตารางของฉัน</div>
   <div class="brand-sub" id="sideDate"></div>
   <nav id="sideNav" aria-label="เมนู"></nav>
+  <div class="side-install" id="sideInstall" hidden><button type="button" id="sideInstallBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>ติดตั้งเป็นแอป</button></div>
 </aside>
 <div class="app">
   <header class="top">
@@ -749,10 +787,16 @@
       <button class="add-btn" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>เพิ่ม</button>
     </div>
   </header>
+  <div class="netbar" id="netBar" role="status" aria-live="polite" hidden></div>
 
   <main>
     <!-- วันนี้ -->
     <section class="view active" id="view-today">
+      <div class="hint dismissed" id="installHint">
+        <span>ติดตั้งเป็นแอปบนเครื่องนี้ — เปิดจากหน้าจอโฮมได้เลย ใช้ออฟไลน์ได้</span>
+        <button id="installGo" type="button">ติดตั้ง</button>
+        <button class="hx" id="installX" type="button" aria-label="ซ่อน" title="ซ่อน">✕</button>
+      </div>
       <div class="hint" id="notifHint">
         <span>เปิดการแจ้งเตือน เพื่อให้เด้งเตือนก่อนถึงกำหนด</span>
         <button id="enableNotif">เปิด</button>
@@ -859,13 +903,88 @@ const LocalStore = (() => {
   };
 })();
 
+/* ===================== ออฟไลน์: จดไว้ก่อน แล้วค่อยซิงค์ =====================
+   1) Firestore เก็บข้อมูล + คิวเขียนไว้ในเครื่องเอง (enablePersistence) → ออฟไลน์ก็ดู/จดได้ พอมีเน็ตมันส่งขึ้นให้เอง
+   2) ถ้า Firebase โหลดไม่ขึ้นทั้งที่มีรหัสซิงค์ (ไม่มีเน็ต / เน็ตโรงเรียนบล็อก) → ใช้ "สำเนาในเครื่อง" (mirror) + "กล่องขาออก" (outbox)
+      จดอะไรไว้ไม่หาย แล้วส่งขึ้นคลาวด์อัตโนมัติตอนเปิดแอปครั้งถัดไปที่ Firebase ใช้ได้ */
+const Net = (() => {
+  const OBX = code => 'planner.outbox.' + code, MIR = code => 'planner.mirror.' + code;
+  const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+  const st = { mode: 'local', code: '', meta: {}, ops: 0, stale: false, staleTimer: 0, mirrorTimer: 0, since: 0, slowTimer: 0 };
+  const subs = new Set();
+  const rawEmit = () => subs.forEach(f => { try { f(); } catch (e) { console.error(e); } });
+  const anyCache = () => Object.values(st.meta).some(m => m.fromCache);
+  const docsPending = () => Object.values(st.meta).reduce((n, m) => n + (m.pending || 0), 0);
+  const obCount = () => { const o = get(OBX(st.code), null); return o && o.items ? o.items.length : 0; };
+  // รอซิงค์ค้างนานเกิน 8 วิ ทั้งที่เครื่องคิดว่ามีเน็ต (สัญญาณหลอก/ช้ามาก) → แจ้งให้รู้ ไม่ต้องรอให้ Firestore รู้ตัวเอง (ใช้เวลา ~30 วิ)
+  const SLOW_MS = 8000;
+  const pendingN = () => st.mode === 'sdk-missing' ? obCount() : Math.max(st.ops, docsPending());
+  const emit = () => {
+    if (st.mode === 'cloud' && pendingN() > 0) { if (!st.since) { st.since = Date.now(); st.slowTimer = setTimeout(rawEmit, SLOW_MS + 100); } }
+    else { st.since = 0; clearTimeout(st.slowTimer); }
+    rawEmit();
+  };
+  const api = {
+    sub(fn) { subs.add(fn); },
+    poke: emit,
+    start(mode, code) { st.mode = mode; st.code = code; },
+    // snapshot ของแต่ละคอลเลกชัน: fromCache = ยังไม่ได้คุยกับเซิร์ฟเวอร์, pending = จำนวนเอกสารที่ยังไม่ขึ้นเซิร์ฟเวอร์
+    report(c, meta) {
+      st.meta[c] = meta;
+      if (anyCache()) {
+        // ค้าง "อ่านจากเครื่อง" นานเกิน 6 วิ = เซิร์ฟเวอร์เข้าไม่ถึงจริง (navigator.onLine บอกไม่ได้ตอนสัญญาณหลอก)
+        if (!st.staleTimer) st.staleTimer = setTimeout(() => { st.staleTimer = 0; st.stale = anyCache(); emit(); }, 6000);
+      } else { clearTimeout(st.staleTimer); st.staleTimer = 0; st.stale = false; }
+      emit();
+    },
+    opStart() { st.ops++; emit(); },
+    opDone() { st.ops = Math.max(0, st.ops - 1); emit(); },
+    view() {
+      if (st.mode === 'local') return { mode: 'local', offline: false, slow: false, n: 0 };
+      const offline = navigator.onLine === false || st.stale;
+      const n = pendingN();
+      const slow = !offline && st.mode === 'cloud' && n > 0 && st.since > 0 && Date.now() - st.since > SLOW_MS;
+      return { mode: st.mode, offline, slow, n };
+    },
+    // ---------- กล่องขาออก (เฉพาะตอนที่ Firestore เก็บคิวถาวรให้ไม่ได้) ----------
+    obPush(code, e) { const o = get(OBX(code), { seq: 0, items: [] }); e.n = ++o.seq; o.items.push(e); put(OBX(code), o); emit(); },
+    obAck(code, n) {
+      if (n == null) return;
+      const o = get(OBX(code), null); if (!o) return;
+      o.items = o.items.filter(x => x.n !== n);
+      if (o.items.length) put(OBX(code), o); else { try { localStorage.removeItem(OBX(code)); } catch (e) {} }
+      emit();
+    },
+    replay(code, fn) { const o = get(OBX(code), null); if (o && o.items) o.items.slice().forEach(fn); },
+    // ---------- สำเนาข้อมูลล่าสุดในเครื่อง ----------
+    mirror(code, data) {
+      clearTimeout(st.mirrorTimer);
+      st.mirrorTimer = setTimeout(() => put(MIR(code), { t: Date.now(), data }), 800);
+    },
+    mirrorNow(code, data) { clearTimeout(st.mirrorTimer); put(MIR(code), { t: Date.now(), data }); },
+    mirrorLoad(code) { const m = get(MIR(code), null); return m && m.data ? m.data : {}; },
+    forget(code) { try { localStorage.removeItem(MIR(code)); localStorage.removeItem(OBX(code)); } catch (e) {} },
+    describe() {
+      const v = api.view();
+      if (v.mode === 'local') return '';
+      if (v.mode === 'sdk-missing') return v.n ? `เชื่อมคลาวด์ไม่ได้ตอนนี้ — จดไว้ในเครื่องแล้ว ${v.n} รายการ จะส่งขึ้นคลาวด์ตอนเปิดแอปครั้งหน้าที่มีเน็ต` : 'เชื่อมคลาวด์ไม่ได้ตอนนี้ — จดเพิ่มได้ จะส่งขึ้นคลาวด์ตอนเปิดแอปครั้งหน้าที่มีเน็ต';
+      if (v.offline) return v.n ? `ออฟไลน์ — จดไว้ในเครื่องแล้ว ${v.n} รายการ จะซิงค์ให้เองเมื่อมีเน็ต` : 'ออฟไลน์ — ดูและจดได้ตามปกติ จะซิงค์ให้เองเมื่อมีเน็ต';
+      if (v.slow) return `ยังส่งขึ้นคลาวด์ไม่ได้ (สัญญาณช้าหรือไม่เสถียร) — จดไว้ในเครื่องแล้ว ${v.n} รายการ จะส่งให้เองเมื่อสัญญาณกลับมา`;
+      return v.n ? `กำลังซิงค์ ${v.n} รายการ…` : 'ออนไลน์ — ซิงค์ครบแล้ว';
+    },
+  };
+  window.addEventListener('online', emit); window.addEventListener('offline', emit);
+  return api;
+})();
+
 /* ---------- เริ่ม Firebase (ถ้ามี config) ---------- */
-let fbReady = false, _db = null;
+let fbReady = false, _db = null, persistOk = true;
 if (FIREBASE_CONFIG && window.firebase) {
   try {
     firebase.initializeApp(FIREBASE_CONFIG);
     _db = firebase.firestore();
-    _db.enablePersistence({ synchronizeTabs: true }).catch(()=>{}); // ใช้งานต่อได้ตอนออฟไลน์ แล้วค่อยซิงค์
+    _db.enablePersistence({ synchronizeTabs: true }).catch(() => { persistOk = false; }); // เก็บข้อมูล+คิวเขียนไว้ในเครื่อง → ออฟไลน์ใช้ต่อได้ แล้วค่อยซิงค์ (ถ้าเครื่องไม่รองรับ → ใช้กล่องขาออกแทน)
     fbReady = true;
   } catch (e) { console.error('เริ่ม Firebase ไม่ได้:', e); }
 }
@@ -876,23 +995,61 @@ function makeCloudStore(code) {
   const cache = { classes:[], routines:[], homework:[], appts:[], exams:[], projects:[] };
   const listeners = new Set();
   const emit = () => listeners.forEach(fn => fn(cache));
-  COLLS.forEach(c => space.collection(c).onSnapshot(
-    snap => { cache[c] = snap.docs.map(d => ({ id:d.id, ...d.data() })); emit(); },
+  const seen = {};
+  Net.start('cloud', code);
+  COLLS.forEach(c => space.collection(c).onSnapshot({ includeMetadataChanges: true },
+    snap => {
+      cache[c] = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+      Net.report(c, { fromCache: snap.metadata.fromCache, pending: snap.docs.filter(d => d.metadata.hasPendingWrites).length });
+      // วาดหน้าใหม่เมื่อข้อมูลเปลี่ยนจริง (หรือครั้งแรก) — snapshot ที่แค่สถานะซิงค์เปลี่ยนไม่ต้องวาดซ้ำ
+      if (!seen[c] || snap.docChanges().length) { seen[c] = true; emit(); Net.mirror(code, cache); }
+    },
     err => console.warn('ซิงค์ผิดพลาด', c, err)
   ));
+  const ref = (c, id) => space.collection(c).doc(id);
+  const send = e => e.op === 'del' ? ref(e.c, e.id).delete()
+                  : e.op === 'merge' ? ref(e.c, e.id).set(e.data, { merge:true })
+                  : ref(e.c, e.id).set(e.data);
+  // คำสั่งเขียนทุกอัน: Firestore เก็บคิวให้เอง (ถ้าเครื่องรองรับ) · ถ้าไม่รองรับ → จดสำรองใน "กล่องขาออก" จนกว่าเซิร์ฟเวอร์จะรับ
+  const write = e => {
+    const p = send(e);
+    if (!persistOk && e.n == null) Net.obPush(code, e);
+    Net.opStart();
+    p.then(() => { Net.opDone(); Net.obAck(code, e.n); },
+           err => { Net.opDone(); Net.obAck(code, e.n); console.warn('เขียนคลาวด์ไม่สำเร็จ', e.c, err); warn('บันทึกขึ้นคลาวด์ไม่สำเร็จ — ลองใหม่อีกครั้ง'); });
+  };
+  Net.replay(code, write);   // ของที่จดไว้ตอนคลาวด์ใช้ไม่ได้ (กล่องขาออก) → ส่งขึ้นก่อน
   return {
     all: c => cache[c] || [],
     subscribe(fn){ listeners.add(fn); fn(cache); return () => listeners.delete(fn); },
-    add(c, item){ item.id = item.id || crypto.randomUUID(); space.collection(c).doc(item.id).set(item); return item.id; },
-    update(c, id, patch){ space.collection(c).doc(id).set(patch, { merge:true }); },
-    remove(c, id){ space.collection(c).doc(id).delete(); },
+    add(c, item){ item.id = item.id || crypto.randomUUID(); write({ op:'set', c, id:item.id, data:item }); return item.id; },
+    update(c, id, patch){ write({ op:'merge', c, id, data:patch }); },
+    remove(c, id){ write({ op:'del', c, id }); },
     __cloud: true, __code: code,
+  };
+}
+
+/* ---------- มีรหัสซิงค์ แต่ Firebase โหลดไม่ขึ้น: ใช้สำเนาในเครื่อง + จดลงกล่องขาออก ---------- */
+function makeOfflineStore(code) {
+  const data = { classes:[], routines:[], homework:[], appts:[], exams:[], projects:[], notes:[], occasions:[], topics:[], ...Net.mirrorLoad(code) };
+  const listeners = new Set();
+  const emit = () => listeners.forEach(fn => fn(data));
+  Net.start('sdk-missing', code);
+  const commit = e => { Net.obPush(code, e); Net.mirrorNow(code, data); emit(); };
+  return {
+    all: c => data[c] || [],
+    subscribe(fn){ listeners.add(fn); fn(data); return () => listeners.delete(fn); },
+    add(c, item){ item.id = item.id || crypto.randomUUID(); (data[c] = data[c] || []).push(item); commit({ op:'set', c, id:item.id, data:JSON.parse(JSON.stringify(item)) }); return item.id; },
+    update(c, id, patch){ const i = (data[c] || []).find(x => x.id === id); if (i) Object.assign(i, patch); commit({ op:'merge', c, id, data:JSON.parse(JSON.stringify(patch)) }); },
+    remove(c, id){ data[c] = (data[c] || []).filter(x => x.id !== id); commit({ op:'del', c, id }); },
+    __cloud: true, __offline: true, __code: code,
   };
 }
 
 /* ---------- สร้าง/เข้าร่วมพื้นที่ซิงค์ ---------- */
 async function createSpace() {
   if (!fbReady) return;
+  if (navigator.onLine === false) { const b = $('#btnCreate'); if (b) { b.disabled = false; b.textContent = 'สร้างพื้นที่ใหม่ (ใช้เครื่องนี้เป็นเครื่องหลัก)'; } return warn('ต้องมีอินเทอร์เน็ตตอนสร้างพื้นที่ซิงค์ครั้งแรก'); }
   const code = crypto.randomUUID();
   const space = _db.collection('spaces').doc(code);
   for (const c of COLLS) for (const item of LocalStore.all(c)) await space.collection(c).doc(item.id).set(item);
@@ -906,7 +1063,8 @@ function joinSpace(code) {
 
 /* ---------- เลือกว่าจะใช้ที่เก็บไหน ---------- */
 let Store;
-if (fbReady && getSyncCode()) { try { Store = makeCloudStore(getSyncCode()); } catch(e){ console.error(e); Store = LocalStore; } }
+if (fbReady && getSyncCode()) { try { Store = makeCloudStore(getSyncCode()); } catch(e){ console.error(e); Store = makeOfflineStore(getSyncCode()); } }
+else if (FIREBASE_CONFIG && getSyncCode()) Store = makeOfflineStore(getSyncCode());   // มีรหัสซิงค์แต่ Firebase โหลดไม่ขึ้น → เก็บไว้ในเครื่องก่อน ส่งทีหลัง (ไม่ปล่อยให้ไปตกค้างใน localStorage เดิม)
 else Store = LocalStore;
 
 /* ===================== ตัวช่วยเรื่องเวลา ===================== */
@@ -2782,6 +2940,11 @@ function openMoreSheet(){
            `<span class="mr-txt"><b>${TITLES[id]}</b><span>${sub}</span></span><span class="mr-chev">›</span></button>`;
   }).join('') + '</div>');
   $('#sheetBody').querySelectorAll('.more-row').forEach(b => b.onclick = () => { closeSheet(); switchTab(b.dataset.tab); });
+  if (Install.can()) {   // ติดตั้งเป็นแอป (ไม่โชว์ถ้าติดตั้งแล้ว/เบราว์เซอร์ไม่รองรับ)
+    const r = el('button', 'more-row', `<span class="mr-ic">${DL_ICON}</span><span class="mr-txt"><b>ติดตั้งเป็นแอป</b><span>เปิดจากหน้าจอโฮม ใช้ออฟไลน์ได้</span></span><span class="mr-chev">›</span>`);
+    r.type = 'button'; r.onclick = () => { closeSheet(); Install.run(); };
+    $('#sheetBody .more-list').appendChild(r);
+  }
 }
 const VIEW_W = { today:'narrow', hw:'narrow', appt:'narrow', cal:'wide', week:'wide' };
 function applyViewWidth(id){ const a = document.querySelector('.app'); if (a) a.dataset.w = VIEW_W[id] || ''; }
@@ -2841,7 +3004,8 @@ function openSyncSheet() {
   if (!FIREBASE_CONFIG) {
     h += `<p class="sync-note">ยังไม่ได้เปิดใช้งานซิงค์ — ต้องเปิดไฟล์ <b>planner.html</b> แล้ววางค่า Firebase config ตรงตัวแปร <b>FIREBASE_CONFIG</b> (ดูขั้นตอนที่ Claude แนบไว้) จากนั้นนำไฟล์ขึ้นโฮสต์ แล้วเปิดด้วยลิงก์เดียวกันทุกเครื่อง</p>`;
   } else if (!fbReady) {
-    h += `<p class="sync-note">เชื่อมต่อ Firebase ไม่สำเร็จ — ลองตรวจค่า config ว่าครบและถูกต้อง แล้วรีโหลดหน้าใหม่</p>`;
+    h += code ? `<div class="sync-ok" style="background:var(--amber-soft);color:var(--soon-ink)">◌ ${esc(Net.describe())}</div><p class="sync-note">เครื่องนี้ยังจดและดูข้อมูลได้ตามปกติ พอเปิดแอปตอนมีเน็ต ระบบจะส่งที่จดไว้ขึ้นคลาวด์และดึงของเครื่องอื่นมาให้เอง</p><button class="save" onclick="location.reload()">ลองเชื่อมต่อใหม่</button>`
+      : `<p class="sync-note">เชื่อมต่อ Firebase ไม่สำเร็จ — ถ้าไม่มีอินเทอร์เน็ตให้ลองใหม่ตอนออนไลน์ หรือตรวจค่า config แล้วรีโหลดหน้าใหม่</p>`;
   } else if (!code) {
     h += `<p class="sync-note">เชื่อม Firebase ได้แล้ว เลือกวิธีเริ่ม:</p>
       <button class="save" id="btnCreate">สร้างพื้นที่ใหม่ (ใช้เครื่องนี้เป็นเครื่องหลัก)</button>
@@ -2850,6 +3014,7 @@ function openSyncSheet() {
       <button class="save" id="btnJoin" style="background:var(--routine)">เชื่อมเข้าพื้นที่เดิม</button>`;
   } else {
     h += `<div class="sync-ok">● เชื่อมต่อแล้ว — ทุกเครื่องที่ใช้รหัสนี้จะอัปเดตตรงกันอัตโนมัติ</div>
+      <p class="sync-note" id="syncState"><b>สถานะ:</b> ${esc(Net.describe())}<br>ไม่มีเน็ตก็เปิดและจดได้ — ที่จดไว้จะขึ้นเซิร์ฟเวอร์เองตอนมีเน็ต (ต้องเปิดแอปค้างไว้หรือเปิดใหม่ตอนมีเน็ต)</p>
       <label class="fld"><span>รหัสซิงค์ของคุณ (นำไปใส่ในเครื่องที่ 2 และ 3)</span>
       <input class="inp" id="codeView" readonly value="${code}" onclick="this.select()"></label>
       <button class="save" id="btnCopy">คัดลอกรหัส</button>
@@ -2859,7 +3024,7 @@ function openSyncSheet() {
   const cr = $('#btnCreate'); if (cr) cr.onclick = () => { cr.textContent = 'กำลังสร้าง...'; cr.disabled = true; createSpace(); };
   const jn = $('#btnJoin'); if (jn) jn.onclick = () => joinSpace($('#joinCode').value);
   const cp = $('#btnCopy'); if (cp) cp.onclick = () => { try { navigator.clipboard.writeText(code); } catch{} fire('คัดลอกรหัสแล้ว','เปิดแอปบนอีกเครื่อง แล้ววางรหัสนี้ในหน้าซิงค์'); };
-  const lv = $('#btnLeave'); if (lv) lv.onclick = () => askConfirm('ตัดการเชื่อมต่อเครื่องนี้? ข้อมูลบนคลาวด์ยังอยู่ครบ กลับมาใส่รหัสเดิมเมื่อไหร่ก็ได้', 'ตัดการเชื่อมต่อ', () => { localStorage.removeItem(SYNC_CODE_KEY); location.reload(); });
+  const lv = $('#btnLeave'); if (lv) lv.onclick = () => askConfirm('ตัดการเชื่อมต่อเครื่องนี้? ' + (Net.view().n ? `มี ${Net.view().n} รายการที่ยังไม่ได้ซิงค์ — จะหายถ้าตัดตอนนี้ (รอให้ซิงค์ก่อนปลอดภัยกว่า) ` : '') + 'ข้อมูลบนคลาวด์ยังอยู่ครบ กลับมาใส่รหัสเดิมเมื่อไหร่ก็ได้', 'ตัดการเชื่อมต่อ', () => { Net.forget(code); localStorage.removeItem(SYNC_CODE_KEY); location.reload(); });
 }
 
 function renderSheet(item) {
@@ -3681,6 +3846,98 @@ $('#syncBtn').onclick = openSyncSheet;
 $('#themeBtn').onclick = toggleTheme;
 applyThemeIcon();
 if (Store.__cloud) $('#syncBtn').classList.add('synced');
+/* ---------- แถบสถานะออนไลน์/ซิงค์ ---------- */
+const NET_OFF_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M17.5 19H7a4 4 0 0 1-.9-7.9"/><path d="M9.6 5.6A6 6 0 0 1 18 10a4.5 4.5 0 0 1 2.4 7.6"/></svg>';
+const NET_SYNC_SVG = '<svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg>';
+let netHadPending = false;
+function renderNet() {
+  const bar = $('#netBar'), btn = $('#syncBtn'); if (!bar || !btn) return;
+  const v = Net.view();
+  let kind = '', msg = '', act = null;
+  if (v.mode === 'sdk-missing') {
+    kind = 'warn';
+    msg = v.n ? `เชื่อมคลาวด์ไม่ได้ตอนนี้ · จดไว้ในเครื่องแล้ว ${v.n} รายการ — จะส่งขึ้นคลาวด์ตอนเปิดแอปครั้งหน้าที่มีเน็ต` : 'เชื่อมคลาวด์ไม่ได้ตอนนี้ — จดเพิ่มได้ จะส่งขึ้นคลาวด์ตอนเปิดแอปครั้งหน้าที่มีเน็ต';
+    if (navigator.onLine !== false) act = ['ลองใหม่', () => location.reload()];
+  } else if (v.mode === 'cloud' && v.offline) {
+    kind = 'warn';
+    msg = v.n ? `ออฟไลน์ · จดไว้ในเครื่องแล้ว ${v.n} รายการ — จะซิงค์ให้เองเมื่อมีเน็ต` : 'ออฟไลน์ — ดูและจดได้ตามปกติ จะซิงค์ให้เองเมื่อมีเน็ต';
+  } else if (v.mode === 'cloud' && v.slow) {
+    kind = 'warn'; msg = `ยังส่งขึ้นคลาวด์ไม่ได้ (สัญญาณช้าหรือไม่เสถียร) · จดไว้ในเครื่องแล้ว ${v.n} รายการ — จะส่งให้เองเมื่อสัญญาณกลับมา`;
+  } else if (v.mode === 'cloud' && v.n > 0) {
+    kind = 'sync'; msg = `กำลังซิงค์ ${v.n} รายการ…`;
+  }
+  // จดตอนออฟไลน์ไว้แล้วซิงค์ครบ → บอกให้อุ่นใจ
+  if (v.n > 0) netHadPending = true;
+  else if (netHadPending && v.mode === 'cloud' && !v.offline) { netHadPending = false; fire('ซิงค์แล้ว ✓', 'ข้อมูลที่จดไว้ขึ้นเซิร์ฟเวอร์แล้ว เครื่องอื่นจะเห็นเอง'); }
+
+  bar.hidden = !kind; bar.className = 'netbar' + (kind ? ' ' + kind : '');
+  bar.innerHTML = '';
+  if (kind) {
+    bar.insertAdjacentHTML('beforeend', kind === 'sync' ? NET_SYNC_SVG : NET_OFF_SVG);
+    const t = document.createElement('span'); t.textContent = msg; bar.appendChild(t);
+    if (act) { const b = document.createElement('button'); b.type = 'button'; b.textContent = act[0]; b.onclick = act[1]; bar.appendChild(b); }
+  }
+  btn.classList.toggle('synced', v.mode === 'cloud' && !v.offline);
+  btn.classList.toggle('offline', !!kind && kind === 'warn');
+  let badge = btn.querySelector('.nbadge');
+  if (v.n > 0 && v.mode !== 'local') { if (!badge) { badge = document.createElement('span'); badge.className = 'nbadge'; btn.appendChild(badge); } badge.textContent = v.n > 99 ? '99+' : String(v.n); }
+  else if (badge) badge.remove();
+  btn.title = v.mode === 'local' ? 'ซิงค์ข้ามเครื่อง' : 'ซิงค์ข้ามเครื่อง · ' + Net.describe();
+}
+Net.sub(renderNet);
+window.addEventListener('online', () => { if (Store.__offline) fire('กลับมาออนไลน์แล้ว', 'แตะ “ลองใหม่” ที่แถบด้านบน เพื่อส่งข้อมูลที่จดไว้ขึ้นคลาวด์'); });
+renderNet();
+
+/* ---------- ออฟไลน์: เปิดแอปได้แม้ไม่มีเน็ต (service worker เก็บหน้าแอป + Firebase + ฟอนต์ไว้ในเครื่อง) ---------- */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => {
+    try {
+      navigator.serviceWorker.register('firebase-messaging-sw.js').catch(() => {});   // sandbox/โหมดส่วนตัวอาจห้าม → เงียบไว้
+      // ครั้งแรกที่เก็บหน้าแอปเสร็จ (SW active = เก็บครบแล้ว) → บอกให้รู้ว่าใช้ออฟไลน์ได้ ครั้งเดียวต่อเครื่อง
+      navigator.serviceWorker.ready.then(() => {
+        try { if (!localStorage.getItem('planner.offlineReady')) { localStorage.setItem('planner.offlineReady', '1'); fire('พร้อมใช้ออฟไลน์ ✓', 'เปิดแอปได้แม้ไม่มีอินเทอร์เน็ต — ที่จดไว้จะซิงค์ให้ตอนมีเน็ต'); } } catch (e) {}
+      }).catch(() => {});
+    } catch (e) {}
+  });
+}
+
+/* ---------- ติดตั้งเป็นแอป (PWA): เปิดจากไอคอนบนหน้าจอโฮม/เดสก์ท็อปได้เหมือนแอปทั่วไป + ใช้ออฟไลน์ได้ ---------- */
+const DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>';
+const Install = (() => {
+  const DKEY = 'planner.installDismiss';
+  let evt = null;
+  const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
+  const ios = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const hidden = () => { try { const t = +localStorage.getItem(DKEY); return !!t && Date.now() - t < 14 * 864e5; } catch (e) { return false; } };   // กด ✕ แล้วเงียบ 14 วัน
+  const can = () => !standalone() && (!!evt || ios());
+  const render = () => {
+    const hint = $('#installHint'), side = $('#sideInstall'); if (!hint || !side) return;
+    hint.classList.toggle('dismissed', !(can() && !hidden()));
+    side.hidden = !can();
+  };
+  const iosSheet = () => showRawSheet(`<h2>ติดตั้งบน iPhone / iPad</h2>
+    <p class="sync-note">ทำตามนี้ แล้วแอปจะขึ้นเป็นไอคอนบนหน้าจอโฮม เปิดได้แม้ไม่มีเน็ต (และเปิดแจ้งเตือนได้เฉพาะแบบนี้):</p>
+    <ol class="inst-steps"><li>เปิดหน้านี้ใน <b>Safari</b></li>
+      <li>แตะปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรชี้ขึ้น) ที่แถบด้านล่าง</li>
+      <li>เลื่อนลงแล้วเลือก <b>“เพิ่มลงในหน้าจอโฮม”</b></li>
+      <li>แตะ <b>“เพิ่ม”</b> มุมขวาบน</li></ol>
+    <button class="save" onclick="closeSheet()">เข้าใจแล้ว</button>`);
+  async function run() {
+    if (evt) {
+      const e = evt; evt = null;                                  // ใช้ได้ครั้งเดียวต่อ event
+      try { e.prompt(); const r = await e.userChoice; if (r && r.outcome === 'accepted') fire('กำลังติดตั้ง…', 'เสร็จแล้วเปิดจากไอคอนบนเครื่องได้เลย'); } catch (x) {}
+      render(); return;
+    }
+    if (ios()) iosSheet();
+  }
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); evt = e; render(); });
+  window.addEventListener('appinstalled', () => { evt = null; fire('ติดตั้งแล้ว ✓', 'เปิดจากไอคอนบนเครื่องได้เลย ใช้ออฟไลน์ได้'); render(); });
+  try { matchMedia('(display-mode: standalone)').addEventListener('change', render); } catch (e) {}
+  $('#installGo').onclick = run; $('#sideInstallBtn').onclick = run;
+  $('#installX').onclick = () => { try { localStorage.setItem(DKEY, String(Date.now())); } catch (e) {} render(); };
+  render();
+  return { can, run, render };
+})();
 
 Store.subscribe(renderAll);
 refreshBell();

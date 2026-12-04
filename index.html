@@ -792,6 +792,19 @@
   .hb-all, .hb-own { width: 100%; margin-top: 8px; background: none; border: none; color: var(--primary-deep); font-weight: 600; padding: 10px; font-size: .9rem; }
   /* การ์ดบนหน้าวันนี้ */
   .hb-trow { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .hb-check.cnt { color: var(--primary); font-size: 20px; font-weight: 700; line-height: 1; }
+  .hb-check.cnt b { font-size: 16px; font-weight: 800; } .hb-check.cnt.on { color: var(--on-primary); }
+  .hb-minus { width: 34px; height: 34px; flex: none; margin-left: auto; border-radius: 50%; border: 1px solid var(--line-strong); background: none; color: var(--ink-soft); font-size: 20px; line-height: 1; padding: 0; }
+  .pill.hb-n { background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary-deep); } .pill.hb-n.full { background: var(--primary); color: var(--on-primary); }
+  .hb-cell.num b { color: var(--on-primary); font-size: 13px; font-weight: 800; }
+  .hb-step-d { color: var(--ink-soft); margin: -4px 0 0; }
+  .hb-step { display: flex; align-items: center; justify-content: center; gap: 28px; margin: 22px 0 26px; }
+  .hb-step button { width: 60px; height: 60px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--primary) 55%, var(--line)); background: none; color: var(--primary-deep); font-size: 30px; line-height: 1; padding: 0; }
+  .hb-step button.hb-sp { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .hb-step button:disabled { opacity: .35; }
+  .hb-step output { display: grid; justify-items: center; min-width: 4ch; font-variant-numeric: tabular-nums; }
+  .hb-step output b { font-size: 44px; line-height: 1.05; } .hb-step output small { color: var(--ink-soft); }
+  .fld-sub { display: block; font-weight: 400; color: var(--ink-faint); font-size: 12.5px; margin-top: 2px; }
   .hb-check { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--primary) 55%, var(--line)); background: none; color: var(--on-primary); display: grid; place-items: center; padding: 0; }
   .hb-check svg { width: 20px; height: 20px; opacity: 0; } .hb-check.on { background: var(--primary); border-color: var(--primary); } .hb-check.on svg { opacity: 1; }
   .hb-tb { flex: 1; min-width: 0; }
@@ -941,6 +954,137 @@
   .st-ready > div { flex: 1; min-width: 0; display: flex; flex-direction: column; } .st-ready span:not(.st-ready-ic) { font-size: .82rem; color: var(--ink-soft); }
   .st-ready-ic { width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--card); display: grid; place-items: center; } .st-ready-ic svg { width: 20px; height: 20px; }
   .st-ready .go { border: none; background: var(--primary); color: var(--on-primary); border-radius: 10px; padding: 8px 14px; font-weight: 600; flex: none; }
+  /* ---------- ปลุกตอนปิดแอป ---------- */
+  .al-push { margin-top: 22px; background: var(--card); border: 1px solid var(--card-edge); border-radius: 16px; padding: 14px 16px 10px; box-shadow: var(--shadow); }
+  .ap-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
+  .ap-h b { font-size: 1rem; }
+  .ap-srv { font-size: .78rem; font-weight: 600; } .ap-srv.ok { color: var(--primary-deep); } .ap-srv.warn { color: var(--soon-ink); }
+  .ap-me { margin: 10px 0 2px; color: var(--primary-deep); font-weight: 600; font-size: .9rem; }
+  .al-push .ap-en { margin-top: 12px; }
+  .ap-devs { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 6px; }
+  .ap-cap { display: block; font-size: .76rem; color: var(--ink-soft); margin: 4px 0 2px; }
+  .ap-test { margin-top: 10px; width: 100%; border: 1.5px dashed var(--line-strong); background: none; color: var(--primary-deep); border-radius: 12px; padding: 10px; font-weight: 600; }
+  .al-push .ap-warn { color: var(--soon-ink); }
+    /* ---------- ผู้ช่วย AI: การ์ดร่างแผน ---------- */
+  .ai-card { border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--line)); border-radius: 16px; background: var(--card); overflow: hidden; }
+  .ai-card.closed { border-color: var(--line); }
+  .ai-ch { display: flex; align-items: baseline; gap: 8px; padding: 10px 14px; background: color-mix(in srgb, var(--primary) 8%, transparent); }
+  .ai-ch span { color: var(--ink-soft); font-size: .84rem; }
+  .ai-it { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--line); }
+  .ai-it .q-tick { margin-top: 3px; } .ai-it .kind-tile { margin-top: 0; }
+  .ai-it.off .ai-it-t, .ai-it.off .kind-tile { opacity: .45; }
+  .ai-it-t { display: grid; gap: 2px; min-width: 0; flex: 1; }
+  .ai-it-t b { font-weight: 600; overflow-wrap: anywhere; } .ai-it-t span { color: var(--ink-soft); font-size: .86rem; }
+  .ai-it-t small { color: var(--ink-faint); font-size: .8rem; line-height: 1.45; }
+  .ai-it-t small.ai-bad { color: var(--over); }
+  .ai-op { font-size: .74rem; font-weight: 700; letter-spacing: .02em; padding: 1px 7px; border-radius: 6px; margin-right: 4px; white-space: nowrap;
+           background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary-deep); }
+  .ai-op.update { background: var(--amber-soft); color: var(--soon-ink); } .ai-op.delete { background: var(--over-soft); color: var(--over); }
+  .ai-acts { display: flex; gap: 8px; padding: 10px 14px 12px; border-top: 1px solid var(--line); }
+  .ai-acts .save { flex: 1; margin: 0; }
+  .ai-no { border: 1px solid var(--line-strong); background: none; color: var(--ink-soft); border-radius: 12px; padding: 0 16px; font: inherit; font-weight: 600; min-height: 44px; }
+  /* ---------- แอปแชท (หน้าตาแบบแอปแชท: หน้ารวมแชท + ห้องแชท) ---------- */
+  :root { --ig-out: linear-gradient(135deg, #7B5CFF 0%, #4C7DFF 55%, #2F9BFF 100%); --ig-in: var(--field); --ig-pl: linear-gradient(140deg, var(--primary) 0%, #2F80ED 100%); --ig-tr: linear-gradient(140deg, #F2994A 0%, #E2536B 100%); }
+  .ig-av { flex: none; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--ig-pl); }
+  .ig-av.tr { background: var(--ig-tr); }
+  .ig-av svg { width: 52%; height: 52%; }
+  .ig-av.xs { width: 28px; height: 28px; } .ig-av.sm { width: 36px; height: 36px; } .ig-av.md { width: 56px; height: 56px; }
+  .ig-av.lg { width: 64px; height: 64px; } .ig-av.xl { width: 88px; height: 88px; }
+  .ig-av.ghost { background: none; }
+  .ig-av.ring { box-shadow: 0 0 0 2.5px var(--card), 0 0 0 5px var(--primary); }
+  .ig-ic { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border: 0; background: none; color: var(--ink); border-radius: 50%; padding: 0; text-decoration: none; }
+  .ig-ic svg { width: 24px; height: 24px; } .ig-ic:active { background: var(--field); }
+
+  /* หน้ารวมแชท */
+  .ig-root { position: fixed; inset: 0; z-index: 5; background: var(--card); color: var(--ink); display: flex; flex-direction: column;
+             padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+  .ig-root > * { width: 100%; max-width: 640px; margin: 0 auto; }
+  .ig-ib { flex: 1; overflow-y: auto; padding-bottom: 24px; }
+  .ig-ib-hd { position: sticky; top: 0; z-index: 1; background: var(--card); display: flex; align-items: center; gap: 4px; padding: 10px 8px 6px 18px; }
+  .ig-ib-hd b { flex: 1; font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; }
+  .ig-notes { display: flex; align-items: flex-end; gap: 14px; padding: 10px 18px 14px; overflow-x: auto; scrollbar-width: none; }
+  .ig-note { position: relative; display: grid; justify-items: center; gap: 6px; align-content: end; width: 84px; flex: none; border: 0; background: none; padding: 0; color: var(--ink); font: inherit; }
+  .ig-note small { font-size: .76rem; color: var(--ink-soft); white-space: nowrap; }
+  .ig-bubble { position: relative; margin-bottom: -16px; max-width: 100px; padding: 0 10px; border-block: 6px solid transparent; border-radius: 14px; background: var(--card);
+               box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 0 0 1px var(--line); font-size: .72rem; line-height: 1.3; color: var(--ink);
+               display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-height: calc(2.6em + 12px); text-align: center; z-index: 1; }
+  .ig-note.soon .ig-av, .ig-ib-row.soon .ig-av { filter: saturate(.35); opacity: .75; }
+  .ig-ib-sec { display: flex; align-items: baseline; justify-content: space-between; padding: 8px 18px 6px; }
+  .ig-ib-sec b { font-size: 1rem; } .ig-ib-sec span { color: var(--ink-soft); font-size: .84rem; }
+  .ig-ib-row { width: 100%; display: flex; align-items: center; gap: 14px; padding: 9px 18px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; }
+  .ig-ib-row:active { background: var(--field); }
+  .ig-ib-t { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .ig-ib-t b { font-weight: 500; } .ig-ib-t > span { display: flex; min-width: 0; color: var(--ink-soft); font-size: .88rem; }
+  .ig-ib-p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; } .ig-ib-w { flex: none; white-space: pre; }
+  .ig-ib-row.unread b, .ig-ib-row.unread .ig-ib-p { font-weight: 700; color: var(--ink); }
+  .ig-dot { width: 9px; height: 9px; border-radius: 50%; background: #3B82F6; flex: none; }
+
+  /* ห้องแชท */
+  .ig-th { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--card-edge); border-radius: 22px; overflow: hidden; }
+  .ig-th.app { flex: 1; min-height: 0; border: 0; border-radius: 0; }
+  .ig-hd { display: flex; align-items: center; gap: 2px; padding: 8px 8px 8px 10px; border-bottom: 1px solid var(--line); background: var(--card); }
+  .ig-th.app .ig-hd { padding-left: 4px; }
+  .ig-who { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; padding: 2px 6px; border-radius: 12px; }
+  .ig-who-t { display: grid; min-width: 0; line-height: 1.25; }
+  .ig-who-t b { font-weight: 700; font-size: .98rem; } .ig-who-t small { color: var(--ink-soft); font-size: .76rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ig-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 12px 10px; display: flex; flex-direction: column; }
+  .ig-th:not(.app) .ig-log { flex: none; height: 460px; }   /* แอปหลัก: aiFit ตั้งความสูงให้พอดีจอ */
+  .ig-prof { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 22px 12px 26px; }
+  .ig-prof b { font-size: 1.12rem; margin-top: 4px; } .ig-prof > span { color: var(--ink-soft); font-size: .86rem; line-height: 1.55; max-width: 30rem; }
+  .ig-prof small { color: var(--ink-faint); font-size: .74rem; max-width: 26rem; line-height: 1.5; }
+  .ig-pbtn { margin: 4px 0 2px; padding: 6px 16px; border-radius: 10px; background: var(--field); color: var(--ink); text-decoration: none; font-weight: 600; font-size: .86rem; }
+  .ig-sep { align-self: center; color: var(--ink-faint); font-size: .74rem; font-weight: 600; margin: 14px 0 8px; }
+  .ig-row { display: flex; align-items: flex-end; gap: 8px; margin-top: 2px; max-width: 100%; }
+  .ig-row.end { margin-bottom: 8px; }
+  .ig-row.out { justify-content: flex-end; }
+  .ig-col { display: grid; gap: 6px; min-width: 0; max-width: min(78%, 34rem); justify-items: start; }
+  .ig-bub { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; padding: 9px 14px; border-radius: 22px; font-size: .95rem; max-width: 100%; }
+  .ig-row.in .ig-bub { background: var(--ig-in); color: var(--ink); }
+  .ig-row.out .ig-bub { background: var(--ig-out); color: #fff; max-width: min(78%, 34rem); }
+  .ig-row.in:not(.end) .ig-bub { border-bottom-left-radius: 6px; } .ig-row.in:not(.end) + .ig-row.in .ig-bub { border-top-left-radius: 6px; }
+  .ig-row.out:not(.end) .ig-bub { border-bottom-right-radius: 6px; } .ig-row.out:not(.end) + .ig-row.out .ig-bub { border-top-right-radius: 6px; }
+  .ig-tag { font-size: .72rem; font-weight: 600; color: var(--ink-soft); margin: 4px 0 -2px 6px; }
+  .ig-col .ai-card { width: min(100%, 26rem); }
+  .ig-sys { align-self: center; text-align: center; color: var(--over); font-size: .84rem; margin: 8px 0; max-width: 30rem; }
+  .ig-sys.card { color: var(--ink); background: var(--field); border-radius: 18px; padding: 14px 16px; display: grid; gap: 6px; justify-items: center; }
+  .ig-sys.card p { margin: 0; color: var(--ink-soft); line-height: 1.55; font-size: .86rem; }
+  .ig-seen { align-self: flex-end; color: var(--ink-faint); font-size: .72rem; margin: -4px 4px 6px; }
+  .ig-typing { display: flex; gap: 4px; align-items: center; padding: 13px 16px; }
+  .ig-typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-soft); opacity: .35; animation: igDot 1.2s infinite; }
+  .ig-typing i:nth-child(2) { animation-delay: .18s; } .ig-typing i:nth-child(3) { animation-delay: .36s; }
+  @keyframes igDot { 0%, 80%, 100% { opacity: .25; transform: none; } 40% { opacity: .9; transform: translateY(-3px); } }
+  .ig-onb { align-self: stretch; margin: 10px 0; padding: 16px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--line)); background: color-mix(in srgb, var(--primary) 6%, var(--card)); display: grid; gap: 6px; }
+  .ig-onb b { font-size: 1rem; } .ig-onb p { margin: 0; line-height: 1.7; font-size: .88rem; } .ig-onb small { color: var(--ink-soft); font-size: .8rem; }
+  .ig-onb-a { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .ig-onb-a button { border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: 12px; min-height: 40px; padding: 0 14px; font: inherit; font-weight: 600; font-size: .88rem; }
+  .ig-onb-a .ig-onb-yes { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .ig-chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 12px 8px; scrollbar-width: none; }
+  .ig-chip { flex: none; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: .86rem; white-space: nowrap; }
+  .ig-cmp { padding: 6px 10px 10px; }
+  .ig-th.app .ig-cmp { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .ig-pill { display: flex; align-items: flex-end; gap: 6px; border-radius: 24px; background: var(--field); padding: 4px 6px 4px 16px; }
+  .ig-pill textarea { flex: 1; min-width: 0; resize: none; border: 0; background: none; color: var(--ink); font: inherit; font-size: .95rem; line-height: 1.45; padding: 9px 0; max-height: 140px; outline: none; }
+  .ig-pill textarea::placeholder { color: var(--ink-faint); }
+  .ig-pill:focus-within { box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 45%, transparent); }
+  .ig-send { flex: none; border: 0; background: none; color: #3B82F6; font: inherit; font-weight: 700; font-size: .95rem; padding: 9px 10px; opacity: .45; }
+  .ig-send.on { opacity: 1; } .ig-send:disabled { opacity: .3; }
+  @media (prefers-reduced-motion: reduce) { .ig-typing i { animation: none; opacity: .6; } }
+  /* ตั้งค่า "ข้อความจาก AI" */
+  .ig-set-d { color: var(--ink-soft); margin: -4px 0 4px; line-height: 1.55; }
+  .ig-set-main { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .ig-set-list { display: grid; }
+  .ig-set-row { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .ig-set-row > span { flex: 1; min-width: 0; display: grid; gap: 2px; } .ig-set-row small { color: var(--ink-soft); font-size: .8rem; line-height: 1.45; }
+  .ig-time { width: auto; flex: none; padding: 8px 10px; min-height: 40px; }
+  .ig-set-note { color: var(--ink-soft); font-size: .8rem; line-height: 1.55; margin: 10px 0 2px; }
+  .ig-set-dev { border-bottom: 0; margin-top: 6px; }
+  .ig-set-btn { display: block; width: 100%; margin-top: 10px; min-height: 46px; border-radius: 14px; border: 1px solid var(--line-strong); background: none; color: var(--ink); font: inherit; font-weight: 600; }
+  .ig-set-btn.danger { color: var(--over); }
+  /* ปุ่ม AI บนหัวแอปหลัก: จุดข้อความใหม่ */
+  #aiBtn { position: relative; } #aiBtn.has-new::after { content: ''; position: absolute; top: 7px; right: 7px; width: 9px; height: 9px; border-radius: 50%; background: #3B82F6; box-shadow: 0 0 0 2px var(--card); }
+  /* แอปแชท: ซ่อนแอปตาราง (โชว์เฉพาะแชท) */
+  .ai-app .shell, .ai-app .tabs, .ai-app #fab { display: none !important; }
+  body:has(#view-ai.active) #fab { display: none !important; }   /* ปุ่ม + ลอยทับช่องพิมพ์ในมือถือ */
   .st-ready .hx { border: none; background: none; color: inherit; opacity: .6; padding: 4px 6px; flex: none; }
   #syncBtn { position: relative; }
   .bell.offline { background: var(--amber-soft); color: var(--soon-ink); }
@@ -1074,6 +1218,9 @@
     </div>
     <button type="button" class="hdr-note" id="hdrNote" hidden></button>
     <div class="hdr-actions">
+      <button class="bell" id="aiBtn" title="ผู้ช่วย AI" aria-label="ผู้ช่วย AI">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+      </button>
       <button class="bell" id="themeBtn" title="สลับโหมดมืด" aria-label="สลับโหมดมืด">
         <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
@@ -1134,6 +1281,9 @@
 
     <!-- นาฬิกาปลุก -->
     <section class="view" id="view-alarm"><div id="alarmContent"></div></section>
+
+    <!-- ผู้ช่วย AI -->
+    <section class="view" id="view-ai"><div id="aiContent"></div></section>
   </main>
 </div>
 </div>
@@ -1186,7 +1336,7 @@ const FIREBASE_CONFIG = {
 };
 */
 
-const COLLS = ['classes','routines','homework','appts','exams','projects','notes','occasions','topics','habits','prefs'];
+const COLLS = ['classes','routines','homework','appts','exams','projects','notes','occasions','topics','habits','prefs','ainudges'];
 /* ===== ② Push: วาง "Web Push certificate (VAPID key)" จาก Firebase Console ตรงนี้ (เว้นไว้ = ไม่เปิด push) ===== */
 const VAPID_KEY = 'BKbKwJGd7RSN5uwIkxQ96ANkSv7Ut1SoQb3qnwPb5aieHgtZR4aQKFMsocEcE3X-kYtDAfFwefjVuMYonsuhls4';
 const SYNC_CODE_KEY = 'planner.syncCode';
@@ -1199,7 +1349,7 @@ const LocalStore = (() => {
   const listeners = new Set();
   let data = load();
   function load() { try { return { ...base(), ...(JSON.parse(localStorage.getItem(KEY)) || {}) }; } catch { return base(); } }
-  function base() { return { classes: [], routines: [], homework: [], appts: [], exams: [], projects: [], notes: [], occasions: [], topics: [], habits: [], prefs: [] }; }
+  function base() { return { classes: [], routines: [], homework: [], appts: [], exams: [], projects: [], notes: [], occasions: [], topics: [], habits: [], prefs: [], ainudges: [] }; }
   function persist() { localStorage.setItem(KEY, JSON.stringify(data)); emit(); }
   function emit() { listeners.forEach(fn => fn(data)); }
   return {
@@ -1339,7 +1489,7 @@ function makeCloudStore(code) {
 
 /* ---------- มีรหัสซิงค์ แต่ Firebase โหลดไม่ขึ้น: ใช้สำเนาในเครื่อง + จดลงกล่องขาออก ---------- */
 function makeOfflineStore(code) {
-  const data = { classes:[], routines:[], homework:[], appts:[], exams:[], projects:[], notes:[], occasions:[], topics:[], habits:[], prefs:[], ...Net.mirrorLoad(code) };
+  const data = { classes:[], routines:[], homework:[], appts:[], exams:[], projects:[], notes:[], occasions:[], topics:[], habits:[], prefs:[], ainudges:[], ...Net.mirrorLoad(code) };
   const listeners = new Set();
   const emit = () => listeners.forEach(fn => fn(data));
   Net.start('sdk-missing', code);
@@ -3210,6 +3360,7 @@ function openQuickHelp(){
 const STATS_ICON_TAB = '<path d="M4 20V11M10 20V5M16 20v-8M21 20H3"/>';
 const HABIT_ICON_TAB = '<path d="M12 22c4.4 0 7-2.9 7-6.6 0-3-1.9-5.2-3.4-7-.5 1.9-1.6 3-3.1 3.2.3-3.3-.8-6.4-3.6-8.6.2 3.9-3.9 6.4-3.9 12.3C5 19.1 7.6 22 12 22z"/>';
 const ALARM_ICON_TAB = '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3 2 6M19 3l3 3"/>';
+const AI_ICON_TAB = '<path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>';
 const TABS = [
   { id:'today', label:'วันนี้',   icon:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>' },
   { id:'week',  label:'สัปดาห์',  icon:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11"/>' },
@@ -3222,8 +3373,9 @@ const TABS = [
   { id:'habit', label:'นิสัย',    icon: HABIT_ICON_TAB },
   { id:'alarm', label:'ปลุก',     icon: ALARM_ICON_TAB },
   { id:'stats', label:'สรุป',     icon: STATS_ICON_TAB },
+  { id:'ai',    label:'ผู้ช่วย AI', icon: AI_ICON_TAB },
 ];
-const TITLES = { today:'วันนี้', week:'สัปดาห์นี้', cal:'ปฏิทิน', class:'ตารางเรียน', hw:'การบ้าน', appt:'นัดหมาย', proj:'โปรเจกต์', note:'โน้ต', habit:'ติดตามนิสัย', alarm:'นาฬิกาปลุก', stats:'สรุป' };
+const TITLES = { today:'วันนี้', week:'สัปดาห์นี้', cal:'ปฏิทิน', class:'ตารางเรียน', hw:'การบ้าน', appt:'นัดหมาย', proj:'โปรเจกต์', note:'โน้ต', habit:'ติดตามนิสัย', alarm:'นาฬิกาปลุก', stats:'สรุป', ai:'ผู้ช่วย AI' };
 let curTab = 'today';
 
 const MAIN_TABS = ['today','week','cal','hw','appt'];
@@ -3258,6 +3410,7 @@ function openMoreSheet(){
     ['note',  `${Store.all('notes').filter(isRootNote).length} โน้ต · ${noteTopics().length} หัวข้อ`],
     ['habit', (() => { const t = new Date(), l = habitsActive().filter(x => habitDueToday(x, t)); return l.length ? `วันนี้ทำแล้ว ${l.filter(x => habitDone(x, t)).length}/${l.length}` : habitsActive().length ? 'วันนี้พักได้' : 'เริ่ม 7 วันแรก'; })()],
     ['stats', (() => { const c = statsCompute(statsRange('week', 0)); return 'สัปดาห์นี้ · ' + statsHeadline(c); })()],
+    ['ai', 'พิมพ์บอก แล้ว AI ร่างแผนให้ — วางแผนอ่านสอบ หาเวลาว่าง'],
     ['alarm', (() => { const n = Alarm.upcoming()[0]; return n ? `ปลุกถัดไป ${fmtTime(new Date(n.fire))} · ${n.title}` : 'ตั้งปลุก เรียน · กิจวัตร · นัด · สอบ'; })()],
   ];
   showRawSheet('<h2>เพิ่มเติม</h2><div class="more-list">' + items.map(([id, sub]) => {
@@ -3272,7 +3425,7 @@ function openMoreSheet(){
     $('#sheetBody .more-list').appendChild(r);
   }
 }
-const VIEW_W = { today:'narrow', hw:'narrow', appt:'narrow', cal:'wide', week:'wide', habit:'narrow', alarm:'narrow' };
+const VIEW_W = { today:'narrow', hw:'narrow', appt:'narrow', cal:'wide', week:'wide', habit:'narrow', alarm:'narrow', ai:'narrow' };
 function applyViewWidth(id){ const a = document.querySelector('.app'); if (a) a.dataset.w = VIEW_W[id] || ''; }
 function switchTab(id) {
   if (id === 'note' && curTab === 'note' && noteOpen) { noteOpen = null; noteQuery = ''; }
@@ -4058,8 +4211,9 @@ async function enablePush(){
     const messaging = firebase.messaging();
     const token = await messaging.getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
     if (!token) return warn('ขอ token ไม่สำเร็จ ลองใหม่อีกครั้ง');
+    try { localStorage.setItem('planner.pushToken', token); } catch (e) {}
     await _db.collection('spaces').doc(getSyncCode()).collection('_pushtokens').doc(token)
-      .set({ token, ua: navigator.userAgent.slice(0,140), ts: Date.now() });
+      .set({ token, ua: navigator.userAgent.slice(0,140), ts: Date.now() }, { merge: true });
     messaging.onMessage(p => { const n=p.notification||{}; fire(n.title||'แจ้งเตือน', n.body||''); });
     closeSheet();
     fire('เปิด Push สำเร็จ ✓', 'เครื่องนี้จะได้รับแจ้งเตือนแม้ปิดแอป');
@@ -4073,9 +4227,10 @@ async function enablePush(){
 function checkDue() {
   const now = Date.now(), seen = notified(), nd = new Date();
   const items = [];
-  Store.all('homework').filter(h=>!h.done).forEach(h => items.push({ id:h.id, at:h.dueAt, label:`การบ้าน: ${h.title}`, wins:[[24*3600000,'1วัน','ครบกำหนดพรุ่งนี้'], [3600000,'1ชม','อีก 1 ชั่วโมง'], [300000,'5น','อีก 5 นาที!']] }));
-  Store.all('appts').forEach(a => items.push({ id:a.id, at:a.at, label:`นัด: ${a.title}`, wins:[[24*3600000,'1วัน','นัดพรุ่งนี้'], [3600000,'1ชม','อีก 1 ชั่วโมง'], [300000,'5น','อีก 5 นาที!']] }));
-  Store.all('exams').forEach(e => items.push({ id:e.id, at:e.at, label:`📝 สอบ: ${e.subject}`, wins:[[7*86400000,'7วัน','สอบในอีก 1 สัปดาห์ เริ่มอ่านได้แล้ว'], [3*86400000,'3วัน','สอบในอีก 3 วัน'], [86400000,'1วัน','สอบพรุ่งนี้!'], [3600000,'1ชม','สอบในอีก 1 ชั่วโมง']] }));
+  const aiOn = !!(window.__aiNudgeOn && window.__aiNudgeOn());   // AI ทักแทน (ดูแชท)
+  if (!aiOn) Store.all('homework').filter(h=>!h.done).forEach(h => items.push({ id:h.id, at:h.dueAt, label:`การบ้าน: ${h.title}`, wins:[[24*3600000,'1วัน','ครบกำหนดพรุ่งนี้'], [3600000,'1ชม','อีก 1 ชั่วโมง'], [300000,'5น','อีก 5 นาที!']] }));
+  if (!aiOn) Store.all('appts').forEach(a => items.push({ id:a.id, at:a.at, label:`นัด: ${a.title}`, wins:[[24*3600000,'1วัน','นัดพรุ่งนี้'], [3600000,'1ชม','อีก 1 ชั่วโมง'], [300000,'5น','อีก 5 นาที!']] }));
+  if (!aiOn) Store.all('exams').forEach(e => items.push({ id:e.id, at:e.at, label:`📝 สอบ: ${e.subject}`, wins:[[7*86400000,'7วัน','สอบในอีก 1 สัปดาห์ เริ่มอ่านได้แล้ว'], [3*86400000,'3วัน','สอบในอีก 3 วัน'], [86400000,'1วัน','สอบพรุ่งนี้!'], [3600000,'1ชม','สอบในอีก 1 ชั่วโมง']] }));
   // วันสำคัญ — 3 วันก่อน + 1 วันก่อน (ช่วงเช้า ~9 โมง)
   Store.all('occasions').forEach(o => {
     const d = nextOccur(o); d.setHours(9,0,0,0);
@@ -4130,6 +4285,7 @@ function renderAll() {
   else if (curTab==='habit') renderHabit();
   else if (curTab==='alarm') renderAlarm();
   else if (curTab==='stats') renderStats();
+  else if (curTab==='ai') renderAI();
 }
 
 /* ===================== โหมดมืด ===================== */
@@ -4361,20 +4517,20 @@ const Alarm = (() => {
   const boot = Date.now();
   const GRACE = 5 * 60000;            // เครื่องหลับ/แท็บถูกพัก แล้วกลับมาภายใน 5 นาที → ยังปลุก
   let ring = null, vibT = 0, autoT = 0;
-  const setCfg = (patch) => { cfg = { ...cfg, ...patch }; put(KEY, cfg); };
+  const setCfg = (patch) => { cfg = { ...cfg, ...patch }; put(KEY, cfg); try { window.dispatchEvent(new Event('alarmcfg')); } catch (e) {} };
   const fired = () => { const o = get(FIRED, {}); const cut = Date.now() - 3 * 864e5; for (const k in o) if (o[k] < cut) delete o[k]; return o; };
   const markFired = (key) => { const o = fired(); o[key] = Date.now(); put(FIRED, o); };
   const atTime = (d, hm) => { const [h, m] = String(hm).split(':').map(Number); const x = new Date(d); x.setHours(h || 0, m || 0, 0, 0); return x.getTime(); };
   // ปลุกก่อนกี่นาที (null = ไม่ปลุก): ค่าในรายการชิ้นนั้นก่อน ถ้าไม่ตั้ง ใช้ค่าตามประเภทของเครื่องนี้
-  function before(type, item) {
+  function before(type, item, c = cfg) {
     if (type === 'habits') return item.remind && item.time ? 0 : null;
-    const v = item.alarm != null && item.alarm !== '' ? String(item.alarm) : cfg.types[type];
+    const v = item.alarm != null && item.alarm !== '' ? String(item.alarm) : (c.types || {})[type];
     return v == null || v === 'off' ? null : +v;
   }
-  function occurrences(from, to) {
+  function occurrences(from, to, c = cfg, snz = true) {   // c = ค่าตั้งของเครื่องที่จะปลุก · snz = รวมการเลื่อนปลุกของเครื่องนี้
     const out = [];
     const push = (type, item, at, title, sub) => {
-      const b = before(type, item); if (b == null || !isFinite(at)) return;
+      const b = before(type, item, c); if (b == null || !isFinite(at)) return;
       const fire = at - b * 60000;
       if (fire >= from && fire <= to) out.push({ key: `${type}:${item.id}:${at}`, type, id: item.id, item, at, fire, before: b, title, sub });
     };
@@ -4385,7 +4541,7 @@ const Alarm = (() => {
     }
     Store.all('appts').forEach((a) => push('appts', a, new Date(a.at).getTime(), a.title, 'นัด' + (a.place ? ' · ' + a.place : '')));
     Store.all('exams').forEach((e) => push('exams', e, new Date(e.at).getTime(), 'สอบ ' + e.subject, 'สอบ' + (e.room ? ' · ' + e.room : '')));
-    get(SNOOZE, []).forEach((s) => { if (s.fire >= from && s.fire <= to) out.push({ ...s, snoozed: true, item: (Store.all(s.type) || []).find((x) => x.id === s.id) || {} }); });
+    if (snz) get(SNOOZE, []).forEach((s) => { if (s.fire >= from && s.fire <= to) out.push({ ...s, snoozed: true, item: (Store.all(s.type) || []).find((x) => x.id === s.id) || {} }); });
     return out.sort((a, b) => a.fire - b.fire);
   }
   const upcoming = (ms = 2 * 864e5) => { const f = fired(); return occurrences(Date.now(), Date.now() + ms).filter((o) => !f[o.key]); };
@@ -4406,12 +4562,12 @@ const Alarm = (() => {
       navigator.serviceWorker && navigator.serviceWorker.getRegistration ? navigator.serviceWorker.getRegistration().then((r) => r ? r.showNotification(title, opts) : new Notification(title, opts)).catch(() => {}) : new Notification(title, opts);
     } catch (e) {}
   }
-  function start(list) {
+  function start(list, opts = {}) {   // opts.silent = เปิดหน้าปลุกจากการแตะแจ้งเตือน (เสียงดังไปแล้วจากเครื่อง)
     if (ring) { ring.list.push(...list); paint(); return; }
     ring = { list: [...list], t0: Date.now() };
-    AlarmSound.play(cfg.sound, cfg.volume, cfg.ramp).then((ok) => { if (ring) { ring.muted = !ok; paint(); } });
-    if (cfg.vibrate && navigator.vibrate) { const v = () => { try { navigator.vibrate([700, 300, 700, 300, 700]); } catch (e) {} }; v(); vibT = setInterval(v, 3200); }
-    sysNotify(list[0]);
+    if (!opts.silent) AlarmSound.play(cfg.sound, cfg.volume, cfg.ramp).then((ok) => { if (ring) { ring.muted = !ok; paint(); } });
+    if (!opts.silent && cfg.vibrate && navigator.vibrate) { const v = () => { try { navigator.vibrate([700, 300, 700, 300, 700]); } catch (e) {} }; v(); vibT = setInterval(v, 3200); }
+    if (!opts.silent) sysNotify(list[0]);
     autoT = setTimeout(() => { const t = ring && ring.list[0]; stop(); if (t) fire('ปิดเสียงปลุกอัตโนมัติ', `“${t.title}” ดังครบ 3 นาทีแล้ว`); }, 3 * 60000);
     paint();
   }
@@ -4426,6 +4582,7 @@ const Alarm = (() => {
     const t = Date.now() + cfg.snooze * 60000, list = get(SNOOZE, []);
     ring.list.forEach((o) => list.push({ key: `${o.key}:s${t}`, type: o.type, id: o.id, at: o.at, fire: t, before: o.before, title: o.title, sub: o.sub }));
     put(SNOOZE, list);
+    try { window.dispatchEvent(new Event('alarmcfg')); } catch (e) {}   // ให้แผนปลุกบนเซิร์ฟเวอร์รู้ด้วย (ปิดแอปก็ยังปลุก)
     const n = cfg.snooze; stop(); fire(`เลื่อนไป ${n} นาที`, 'จะปลุกอีกครั้งตอน ' + fmtTime(new Date(t)));
   }
   // ---------- หน้าจอปลุก ----------
@@ -4605,12 +4762,14 @@ function renderAlarm() {
 
   // ตอนปิดแอป
   const off = el('div', 'al-offline');
-  off.innerHTML = `<b>ถ้าปิดแอปอยู่ จะดังไหม?</b>
-    <p>เว็บแอปส่งเสียงได้เฉพาะตอน<b>เปิดอยู่</b> — ถ้าจะให้ปลุกแน่ๆ เปิด “โหมดนาฬิกาข้างเตียง” ทิ้งไว้ (ต่อสายชาร์จ) หรือส่งปลุกทั้งหมดไปที่ปฏิทินของเครื่อง ปฏิทินจะดังเตือนให้แม้ปิดแอป</p>
+  off.innerHTML = `<b>ทางสำรอง: ปฏิทินของเครื่อง</b>
+    <p>ส่งปลุกทั้งหมดไปที่ปฏิทินของเครื่อง ปฏิทินจะเตือนให้แม้ไม่ได้เปิด Push · อยากได้เสียงกริ่งยาวๆ ตอนนอน ใช้ “โหมดนาฬิกาข้างเตียง” (เปิดแอปค้างไว้ ต่อสายชาร์จ)</p>
     <button type="button" class="save" id="alIcs">ใส่ปลุกทั้งหมดลงปฏิทินเครื่อง (.ics)</button>
     <p class="al-note">ถ้าแก้ตารางทีหลัง ให้ส่งออกใหม่อีกครั้ง · iPhone เพิ่มลงปฏิทินได้ทันที · Android ขึ้นกับแอปปฏิทินของเครื่อง</p>`;
+  const pb = el('div', 'al-push'); pb.id = 'pushAlarmBox'; box.appendChild(pb);
   box.appendChild(off);
   off.querySelector('#alIcs').onclick = exportAlarmICS;
+  renderPushSection(); PushAlarm.load().then(renderPushSection);
 }
 
 /* ช่อง "ปลุก" ในฟอร์ม เรียน/กิจวัตร/นัด/สอบ: '' = ตามค่าปกติของประเภท, 'off' = ไม่ปลุก, ตัวเลข = ปลุกก่อนกี่นาที */
@@ -4638,7 +4797,7 @@ const HABIT_IDEAS = [
   { emoji: '🏀', title: 'เล่นบาส', tiny: 'ชู้ต 20 ลูก', anchor: 'หลังเลิกเรียน', freq: 'week', perWeek: 2, days: [] },
   { emoji: '🛹', title: 'สเก็ตบอร์ด', tiny: 'ไถ 10 นาที หรือซ้อมท่าเดียว', anchor: 'ตอนเย็นวันหยุด', freq: 'week', perWeek: 2, days: [] },
   { emoji: '🏋️', title: 'ยิม', tiny: 'ไปถึงยิม ทำ 1 ท่าก็นับ', anchor: 'หลังเลิกเรียน', freq: 'week', perWeek: 3, days: [] },
-  { emoji: '♟️', title: 'หมากรุก', tiny: 'แก้โจทย์ 3 ข้อ', anchor: 'ระหว่างพักเที่ยง', days: [0, 1, 2, 3, 4, 5, 6] },
+  { emoji: '♟️', title: 'หมากรุก', tiny: 'แก้โจทย์ 3 ข้อ', anchor: 'ระหว่างพักเที่ยง', days: [0, 1, 2, 3, 4, 5, 6], counted: true, unit: 'เกม' },
   { emoji: '📖', title: 'อ่านหนังสือ', tiny: 'อ่าน 2 หน้า', anchor: 'ก่อนนอน', days: [0, 1, 2, 3, 4, 5, 6] },
 ];
 const HABIT_EMOJI = ['🧵', '🗣️', '🏀', '🛹', '🏋️', '♟️', '📖', '🎸', '🏃', '🧘', '✍️', '🎨', '💧', '🛏️', '🍎', '💻'];
@@ -4649,6 +4808,12 @@ const habitsQueued = () => habitList().filter((h) => h.active === false);
 const habitDaysTxt = (days) => { const d = days || []; if (d.length === 7) return 'ทุกวัน'; if (!d.length) return 'ยังไม่ได้เลือกวัน';
   return 'ทุก ' + ORDER.filter((x) => d.includes(x)).map((x) => TH_DAY_S[x]).join(' '); };
 const habitDone = (h, d) => !!(h.log && h.log[typeof d === 'string' ? d : ymd(d)]);
+// นับครั้ง: log[วัน] = จำนวน (นิสัยปกติ = 1) · วันนั้นนับว่า "ทำแล้ว" ตั้งแต่ 1 ครั้ง
+const habitCounted = (h) => !!h.counted;
+const habitUnit = (h) => String(h.unit || '').trim() || 'ครั้ง';
+const habitN = (h, d) => +((h.log || {})[typeof d === 'string' ? d : ymd(d)]) || 0;
+const habitTotal = (h) => Object.values(h.log || {}).reduce((n, v) => n + (+v || 0), 0);
+const habitGoal = (h) => habitCounted(h) ? Math.max(0, Math.min(99, +h.perDay || 0)) : 0;
 const habitFlex = (h) => h.freq === 'week';                                    // วันไหนก็ได้ในสัปดาห์
 const habitTarget = (h) => Math.max(1, Math.min(7, +h.perWeek || 3));
 const habitStarted = (h, d) => !h.startedAt || ymd(d) >= h.startedAt;
@@ -4692,7 +4857,7 @@ function habitBest(h) {
 function habitSet(id, day, on, quiet) {
   const h = Store.all('habits').find((x) => x.id === id); if (!h) return;
   const wasMissed = (() => { const y = new Date(day + 'T00:00:00'); y.setDate(y.getDate() - 1); return habitPlanned(h, y) && !habitDone(h, y); })();
-  const log = { ...(h.log || {}), [day]: on ? 1 : 0 };
+  const log = { ...(h.log || {}), [day]: on ? (habitCounted(h) ? Math.max(1, habitN(h, day)) : 1) : 0 };
   Store.update('habits', id, { log });
   if (!on || quiet === 'silent') return;
   const nh = { ...h, log }, st = habitStreak(nh), today = day === ymd(new Date()), name = (h.emoji ? h.emoji + ' ' : '') + h.title;
@@ -4708,6 +4873,35 @@ function habitSet(id, day, on, quiet) {
   else if (today && wasMissed) fire('กลับมาแล้ว! 👏', 'ไม่ปล่อยให้พลาดสองวันติด — แบบนี้แหละที่ทำให้นิสัยติด');
   else if (st >= 3) fire(`ทำติดกัน ${st} วันแล้ว 🔥`, (h.emoji ? h.emoji + ' ' : '') + h.title);
   else fire(HABIT_CHEER[Math.floor(Math.random() * HABIT_CHEER.length)], (h.emoji ? h.emoji + ' ' : '') + h.title);
+}
+// +1 / −1 สำหรับนิสัยแบบนับครั้ง (ครั้งแรกของวัน = เหมือนติ๊ก ได้คำชมเดิม)
+function habitAdd(id, day, delta) {
+  const h = Store.all('habits').find((x) => x.id === id); if (!h) return;
+  const cur = habitN(h, day), n = Math.max(0, cur + delta);
+  if (cur === 0 && n > 0) return habitSet(id, day, true);
+  if (n === cur) return;
+  Store.update('habits', id, { log: { ...(h.log || {}), [day]: n } });
+  if (delta > 0 && day === ymd(new Date())) {
+    const g = habitGoal(h), name = (h.emoji ? h.emoji + ' ' : '') + h.title;
+    fire(g && n === g ? `ครบเป้าวันนี้ ${n} ${habitUnit(h)} 🎉` : `วันนี้ ${n} ${habitUnit(h)}แล้ว ✓`, name);
+  }
+}
+// แผ่นปรับจำนวนของวันใดวันหนึ่ง (แตะช่องในตาราง 7 วัน)
+function habitCountSheet(id, day) {
+  const paint = () => {
+    const h = Store.all('habits').find((x) => x.id === id); if (!h) return closeSheet();
+    const d = new Date(day + 'T00:00:00'), n = habitN(h, day), g = habitGoal(h);
+    showRawSheet(`<h2>${esc((h.emoji ? h.emoji + ' ' : '') + h.title)}</h2><p class="hb-step-d">${TH_DAY[d.getDay()]} ${d.getDate()} ${TH_MON[d.getMonth()]}</p>
+      <div class="hb-step"><button type="button" class="hb-sm" aria-label="ลด 1 ${attr(habitUnit(h))}"${n ? '' : ' disabled'}>−</button>
+        <output aria-live="polite"><b>${n}</b><small>${esc(habitUnit(h))}${g ? ' / เป้า ' + g : ''}</small></output>
+        <button type="button" class="hb-sp" aria-label="เพิ่ม 1 ${attr(habitUnit(h))}">+</button></div>
+      <button class="save" id="hbStepOk">เสร็จ</button>`);
+    const sb = $('#sheetBody');
+    sb.querySelector('.hb-sm').onclick = () => { habitAdd(id, day, -1); paint(); };
+    sb.querySelector('.hb-sp').onclick = () => { habitAdd(id, day, +1); paint(); };
+    sb.querySelector('#hbStepOk').onclick = closeSheet;
+  };
+  paint();
 }
 const tickSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 
@@ -4732,10 +4926,14 @@ function habitTodayCard() {
   list.forEach((h, i) => {
     if (habitFlex(h) && (i === 0 || !habitFlex(list[i - 1]))) wrap.appendChild(el('div', 'hb-sub', 'ทำวันไหนก็ได้ในสัปดาห์นี้'));
     const on = habitDone(h, now), r = el('div', 'card hb-trow' + (on ? ' done' : ''));
-    r.innerHTML = `<button type="button" class="hb-check${on ? ' on' : ''}" aria-pressed="${on}" aria-label="${on ? 'ยกเลิกติ๊ก' : 'ติ๊กว่าทำแล้ว'}: ${attr(h.title)}">${tickSvg}</button>
-      <div class="hb-tb"><div class="title">${h.emoji ? `<span class="hb-emo">${esc(h.emoji)}</span>` : ''}${esc(h.title)}${habitFlex(h) ? `<span class="pill hb-wk${habitWeekCount(h, now) >= habitTarget(h) ? ' full' : ''}">สัปดาห์นี้ ${habitWeekCount(h, now)}/${habitTarget(h)}</span>` : ''}${h.time ? `<span class="pill hb-time">${esc(h.time)}</span>` : ''}</div>
-      <div class="meta">${h.tiny ? `<span>แค่: ${esc(h.tiny)}</span>` : ''}${h.anchor ? `<span>${esc(h.anchor)}</span>` : ''}</div></div>`;
-    r.querySelector('.hb-check').onclick = (e) => { e.stopPropagation(); habitSet(h.id, ymd(now), !on); };
+    const cn = habitCounted(h), n = habitN(h, now), g = habitGoal(h);
+    r.innerHTML = (cn ? `<button type="button" class="hb-check cnt${on ? ' on' : ''}" aria-label="เพิ่ม 1 ${attr(habitUnit(h))}: ${attr(h.title)} (ตอนนี้ ${n})">${n ? `<b>${n}</b>` : '+'}</button>`
+      : `<button type="button" class="hb-check${on ? ' on' : ''}" aria-pressed="${on}" aria-label="${on ? 'ยกเลิกติ๊ก' : 'ติ๊กว่าทำแล้ว'}: ${attr(h.title)}">${tickSvg}</button>`) + `
+      <div class="hb-tb"><div class="title">${h.emoji ? `<span class="hb-emo">${esc(h.emoji)}</span>` : ''}${esc(h.title)}${habitFlex(h) ? `<span class="pill hb-wk${habitWeekCount(h, now) >= habitTarget(h) ? ' full' : ''}">สัปดาห์นี้ ${habitWeekCount(h, now)}/${habitTarget(h)}</span>` : ''}${h.time ? `<span class="pill hb-time">${esc(h.time)}</span>` : ''}${cn && (n || g) ? `<span class="pill hb-n${g && n >= g ? ' full' : ''}">${g ? `${n}/${g}` : n} ${esc(habitUnit(h))}</span>` : ''}</div>
+      <div class="meta">${cn && !n ? `<span>แตะ + ทุกครั้งที่${esc(h.title)}จบ 1 ${esc(habitUnit(h))}</span>` : ''}${h.tiny ? `<span>แค่: ${esc(h.tiny)}</span>` : ''}${h.anchor ? `<span>${esc(h.anchor)}</span>` : ''}</div></div>`
+      + (cn && n ? `<button type="button" class="hb-minus" aria-label="ลด 1 ${attr(habitUnit(h))}: ${attr(h.title)}">−</button>` : '');
+    r.querySelector('.hb-check').onclick = (e) => { e.stopPropagation(); cn ? habitAdd(h.id, ymd(now), +1) : habitSet(h.id, ymd(now), !on); };
+    const mn = r.querySelector('.hb-minus'); if (mn) mn.onclick = (e) => { e.stopPropagation(); habitAdd(h.id, ymd(now), -1); };
     r.onclick = () => openHabitSheet(h);
     wrap.appendChild(r);
   });
@@ -4807,11 +5005,12 @@ function habitGridEl(days, act, S) {
       days.map((d) => {
         const k = ymd(d), on = habitDone(h, d), pl = habitPlanned(h, d), fut = d > today, isT = sameYMD(d, today), before = h.startedAt && k < h.startedAt;
         const cls = ['hb-cell', on ? 'on' : '', pl ? 'pl' : 'free', isT ? 'today' : '', fut ? 'fut' : '', !on && pl && !fut && !isT ? 'miss' : '', before ? 'pre' : ''].filter(Boolean).join(' ');
-        const lbl = `${TH_DAY[d.getDay()]} ${d.getDate()} ${TH_MON[d.getMonth()]} — ${on ? 'ทำแล้ว' : pl ? 'ยังไม่ได้ทำ' : 'ไม่ได้ตั้งไว้'}`;
-        return `<button type="button" class="${cls}" data-k="${k}" aria-pressed="${on}" aria-label="${attr(h.title + ' ' + lbl)}"${fut || before ? ' disabled' : ''}>${on ? tickSvg : ''}</button>`;
+        const n = habitN(h, d), cn = habitCounted(h);
+        const lbl = `${TH_DAY[d.getDay()]} ${d.getDate()} ${TH_MON[d.getMonth()]} — ${on ? (cn ? n + ' ' + habitUnit(h) : 'ทำแล้ว') : pl ? 'ยังไม่ได้ทำ' : 'ไม่ได้ตั้งไว้'}`;
+        return `<button type="button" class="${cls}${cn && n > 1 ? ' num' : ''}" data-k="${k}" aria-pressed="${on}" aria-label="${attr(h.title + ' ' + lbl)}"${fut || before ? ' disabled' : ''}>${cn && n > 1 ? `<b>${n}</b>` : on ? tickSvg : ''}</button>`;
       }).join('') + `<span class="hb-cnt${planned && done >= planned ? ' full' : ''}">${done}/${planned || 0}</span>`;
     row.querySelector('.hb-name').onclick = () => openHabitSheet(h);
-    row.querySelectorAll('.hb-cell').forEach((b) => b.onclick = () => habitSet(h.id, b.dataset.k, !habitDone(h, b.dataset.k)));
+    row.querySelectorAll('.hb-cell').forEach((b) => b.onclick = () => habitCounted(h) ? habitCountSheet(h.id, b.dataset.k) : habitSet(h.id, b.dataset.k, !habitDone(h, b.dataset.k)));
     grid.appendChild(row);
   });
   return grid;
@@ -4888,10 +5087,10 @@ function renderHabitStarter(box) {
 function openHabitSheet(h) {
   const isNew = !h || !h.id;
   const v = { emoji: '✨', title: '', tiny: '', anchor: '', why: '', days: [0, 1, 2, 3, 4, 5, 6], time: '', remind: false, active: true, ...(h || {}) };
-  let days = [...(v.days || [])], remind = !!v.remind, active = v.active !== false, emoji = v.emoji, freq = v.freq === 'week' ? 'week' : 'days', perWeek = habitTarget(v);
+  let days = [...(v.days || [])], remind = !!v.remind, active = v.active !== false, emoji = v.emoji, freq = v.freq === 'week' ? 'week' : 'days', perWeek = habitTarget(v), counted = !!v.counted;
   const stats = !isNew ? (() => {
-    const total = Object.values(v.log || {}).filter(Boolean).length, wk = [...Array(28)].map((_, i) => { const d = startOfDay(new Date()); d.setDate(d.getDate() - 27 + i); return d; });
-    return `<div class="hb-stats"><div><b>${total}</b><small>ครั้งทั้งหมด</small></div><div><b>${habitStreak(v)}</b><small>${habitFlex(v) ? 'สัปดาห์ครบติดกัน' : 'ติดกันตอนนี้'}</small></div><div><b>${habitBest(v)}</b><small>${habitFlex(v) ? 'ครบติดกันนานสุด (สัปดาห์)' : 'ติดกันนานสุด'}</small></div></div>
+    const total = habitCounted(v) ? habitTotal(v) : Object.values(v.log || {}).filter(Boolean).length, wk = [...Array(28)].map((_, i) => { const d = startOfDay(new Date()); d.setDate(d.getDate() - 27 + i); return d; });
+    return `<div class="hb-stats"><div><b>${total}</b><small>${habitCounted(v) ? esc(habitUnit(v)) + 'ทั้งหมด' : 'ครั้งทั้งหมด'}</small></div><div><b>${habitStreak(v)}</b><small>${habitFlex(v) ? 'สัปดาห์ครบติดกัน' : 'ติดกันตอนนี้'}</small></div><div><b>${habitBest(v)}</b><small>${habitFlex(v) ? 'ครบติดกันนานสุด (สัปดาห์)' : 'ติดกันนานสุด'}</small></div></div>
       <div class="hb-4w" aria-label="4 สัปดาห์ล่าสุด">${wk.map((d) => `<i class="${habitDone(v, d) ? 'on' : habitPlanned(v, d) ? 'pl' : ''}" title="${d.getDate()} ${TH_MON[d.getMonth()]}"></i>`).join('')}</div>`;
   })() : '';
   let hh = `<h2>${isNew ? 'เพิ่มนิสัย' : 'แก้นิสัย'}</h2>${stats}`;
@@ -4903,6 +5102,8 @@ function openHabitSheet(h) {
     <div class="fld"><span>ทำแบบไหน</span><div class="seg" id="hbFreq"><button type="button" data-f="days" class="${freq === 'days' ? 'on' : ''}">ตามตาราง (วันที่กำหนด)</button><button type="button" data-f="week" class="${freq === 'week' ? 'on' : ''}">วันไหนก็ได้ในสัปดาห์</button></div></div>
     <div class="fld${freq === 'week' ? '' : ' hidden'}" id="hbPerWrap"><span>กี่ครั้งต่อสัปดาห์</span><div class="daypick" id="hbPer">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<button type="button" data-n="${n}" class="${n === perWeek ? 'on' : ''}">${n}</button>`).join('')}</div><p class="fld-hint">ขึ้นในหน้าวันนี้ทุกวันจนกว่าจะครบ — ครบแล้วพักได้ทั้งสัปดาห์</p></div>
     <div class="fld${freq === 'days' ? '' : ' hidden'}" id="hbDaysWrap"><span>วันที่ตั้งใจทำ</span><div class="daypick" id="hbDays">${ORDER.map((d) => `<button type="button" data-d="${d}" class="${days.includes(d) ? 'on' : ''}">${TH_DAY_S[d]}</button>`).join('')}<button type="button" data-all="1">ทุกวัน</button></div></div>
+    <label class="fld toggle-row"><span>นับจำนวนครั้งต่อวัน<small class="fld-sub">เช่น เล่นหมากรุกหลายเกม — แตะ + ทุกครั้งที่จบ 1 เกม</small></span><button type="button" id="hbCount" class="switch ${counted ? 'on' : ''}" role="switch" aria-checked="${counted}"><span class="knob"></span></button></label>
+    <div class="two${counted ? '' : ' hidden'}" id="hbCountWrap">${fld('เรียกว่า', `<input class="inp" id="hb_unit" value="${attr(v.unit || '')}" placeholder="เช่น เกม / รอบ / หน้า">`)}${fld('เป้าต่อวัน (ไม่ใส่ก็ได้)', `<input class="inp" id="hb_per" type="number" inputmode="numeric" min="0" max="99" value="${v.perDay ? +v.perDay : ''}" placeholder="เช่น 3">`)}</div>
     <div class="two">${fld('เวลาเตือน (ถ้ามี)', `<input class="inp" type="time" id="hb_time" value="${attr(v.time)}">`)}
       <label class="fld toggle-row"><span>ปลุกด้วยเสียง</span><button type="button" id="hbRemind" class="switch ${remind ? 'on' : ''}" role="switch" aria-checked="${remind}"><span class="knob"></span></button></label></div>
     ${fld('ทำไปเพื่ออะไร (จะขึ้นตอนเตือน ช่วยตอนไม่อยากทำ)', `<textarea class="inp" id="hb_why" rows="2" placeholder="เช่น อยากคุยกับเพื่อนชาวเยอรมันได้">${esc(v.why)}</textarea>`)}
@@ -4919,11 +5120,13 @@ function openHabitSheet(h) {
   sb.querySelectorAll('#hbPer button').forEach((b) => b.onclick = () => { perWeek = +b.dataset.n; sb.querySelectorAll('#hbPer button').forEach((x) => x.classList.toggle('on', x === b)); });
   sb.querySelectorAll('.hb-emopick button').forEach((b) => b.onclick = () => { emoji = b.dataset.e; sb.querySelectorAll('.hb-emopick button').forEach((x) => x.classList.toggle('on', x === b)); });
   const rm = sb.querySelector('#hbRemind'); rm.onclick = () => { remind = !remind; rm.classList.toggle('on', remind); rm.setAttribute('aria-checked', remind); if (remind && !sb.querySelector('#hb_time').value) sb.querySelector('#hb_time').value = '19:00'; };
+  const cb = sb.querySelector('#hbCount'); cb.onclick = () => { counted = !counted; cb.classList.toggle('on', counted); cb.setAttribute('aria-checked', counted); sb.querySelector('#hbCountWrap').classList.toggle('hidden', !counted); };
   sb.querySelectorAll('#hbAct button').forEach((b) => b.onclick = () => { active = b.dataset.a === '1'; sb.querySelectorAll('#hbAct button').forEach((x) => x.classList.toggle('on', x === b)); });
   sb.querySelectorAll('.hb-chips button').forEach((b) => b.onclick = () => {
     const it = HABIT_IDEAS[+b.dataset.i];
     sb.querySelector('#hb_title').value = it.title; sb.querySelector('#hb_tiny').value = it.tiny; sb.querySelector('#hb_anchor').value = it.anchor;
     days = [...it.days]; paintDays(); freq = it.freq === 'week' ? 'week' : 'days'; perWeek = it.perWeek || 3; paintFreq(); sb.querySelectorAll('#hbPer button').forEach((x) => x.classList.toggle('on', +x.dataset.n === perWeek)); emoji = it.emoji; sb.querySelectorAll('.hb-emopick button').forEach((x) => x.classList.toggle('on', x.dataset.e === emoji));
+    if (!!it.counted !== counted) cb.onclick(); sb.querySelector('#hb_unit').value = it.unit || '';
   });
   sb.querySelector('#hbSave').onclick = () => {
     const title = sb.querySelector('#hb_title').value.trim(), time = sb.querySelector('#hb_time').value;
@@ -4931,7 +5134,8 @@ function openHabitSheet(h) {
     if (freq === 'days' && !days.length) return warn('เลือกวันที่ตั้งใจทำอย่างน้อย 1 วัน');
     if (remind && !time) return warn('ตั้งเวลาเตือนก่อนนะ');
     const o = { emoji, title, tiny: sb.querySelector('#hb_tiny').value.trim(), anchor: sb.querySelector('#hb_anchor').value.trim(), why: sb.querySelector('#hb_why').value.trim(),
-                freq, perWeek, days: ORDER.filter((d) => days.includes(d)), time, remind: remind && !!time, active };
+                freq, perWeek, days: ORDER.filter((d) => days.includes(d)), time, remind: remind && !!time, active,
+                counted, unit: counted ? sb.querySelector('#hb_unit').value.trim() : (v.unit || ''), perDay: counted ? Math.max(0, Math.min(99, parseInt(sb.querySelector('#hb_per').value, 10) || 0)) : 0 };
     if (isNew) Store.add('habits', { ...o, startedAt: active ? ymd(new Date()) : '', log: {}, order: Store.all('habits').length, createdAt: new Date().toISOString() });
     else Store.update('habits', v.id, { ...o, ...(active && !v.startedAt ? { startedAt: ymd(new Date()) } : {}) });
     closeSheet();
@@ -5022,7 +5226,8 @@ function statsCompute(r) {
       const mondays = new Set(days.filter((d) => habitStarted(h, habitWeekDays(d)[6])).map((d) => ymd(mondayOf(d))));
       target = mondays.size * habitTarget(h);
     } else target = days.filter((d) => habitPlanned(h, d)).length;
-    return { h, done, target, rate: target ? Math.min(1, done / target) : null };
+    const count = habitCounted(h) ? days.reduce((n, d) => n + (habitStarted(h, d) ? habitN(h, d) : 0), 0) : 0;
+    return { h, done, target, count, rate: target ? Math.min(1, done / target) : null };
   });
   const tgt = hb.reduce((n, x) => n + x.target, 0), got = hb.reduce((n, x) => n + Math.min(x.done, x.target), 0);
   const ticks = hb.reduce((n, x) => n + x.done, 0);
@@ -5143,7 +5348,7 @@ function renderStats() {
       const w = x.target ? Math.min(100, (x.done / x.target) * 100) : 100;
       const row = el('div', 'st-brow');
       row.innerHTML = `<span class="st-bl">${esc(x.h.emoji || '•')} <span>${esc(x.h.title)}</span></span>
-        <span class="st-track" tabindex="0" data-tip="${attr(`${x.h.title}: ทำ ${x.done} ครั้ง จากเป้า ${x.target}${x.rate != null ? ` (${pct(x.rate)}%)` : ''}${habitFlex(x.h) ? ' · สัปดาห์ละ ' + habitTarget(x.h) + ' ครั้ง' : ''}`)}"><i style="width:${w}%"></i></span>
+        <span class="st-track" tabindex="0" data-tip="${attr(`${x.h.title}: ทำ ${x.done} ${habitCounted(x.h) ? 'วัน' : 'ครั้ง'} จากเป้า ${x.target}${x.rate != null ? ` (${pct(x.rate)}%)` : ''}${x.count ? ` · รวม ${x.count} ${habitUnit(x.h)}` : ''}${habitFlex(x.h) ? ' · สัปดาห์ละ ' + habitTarget(x.h) + ' ครั้ง' : ''}`)}"><i style="width:${w}%"></i></span>
         <span class="st-bv">${x.done}/${x.target}</span>`;
       bars.appendChild(row);
     });
@@ -5227,6 +5432,576 @@ function statsWireTips(root) {
   root.addEventListener('focusin', (e) => { const t = e.target.closest('[data-tip]'); if (!t) return; const b = t.getBoundingClientRect(); show(t.dataset.tip, b.left + b.width / 2, b.top); });
   root.addEventListener('focusout', hide);
 }
+
+/* ===================== ปลุกตอนปิดแอป (push ตรงนาทีจากเซิร์ฟเวอร์) =====================
+   - แอปคำนวณ "แผนปลุก" 8 วันข้างหน้า แยกตามเครื่อง → เก็บที่ spaces/{code}/_alarmplan/plan
+   - เซิร์ฟเวอร์ปลุก (Cloudflare Worker ทำงานทุกนาที — ดูโฟลเดอร์ worker/) อ่านแผน แล้วส่ง push ไปเครื่องที่เปิดไว้ ตรงนาที
+   - ตั้งค่ารายเครื่องเก็บใน _pushtokens/{token}: name, alarmsOn (ปลุกตอนปิดแอปไหม), alarm { on, types }
+   - เครื่องไหนเปิดแอป เครื่องนั้นช่วยอัปเดตแผนให้ทุกเครื่อง (ใช้ค่าที่แต่ละเครื่องตั้งไว้) */
+const PushAlarm = (() => {
+  const TOK = 'planner.pushToken', HASH = 'planner.alarmPlanHash', HORIZON = 8 * 864e5;
+  let devices = [], meta = null, timer = 0, busy = false, testItem = null;
+  const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+  const myToken = () => ls(TOK) || '';
+  const space = () => (Store.__cloud && !Store.__offline && fbReady && _db && getSyncCode()) ? _db.collection('spaces').doc(getSyncCode()) : null;
+  const devName = (ua = navigator.userAgent) => /iphone/i.test(ua) ? 'iPhone' : /ipad/i.test(ua) ? 'iPad' : /android/i.test(ua) ? (/mobile/i.test(ua) ? 'มือถือ Android' : 'แท็บเล็ต Android')
+    : /macintosh|mac os/i.test(ua) ? 'Mac' : /windows/i.test(ua) ? 'คอม Windows' : /linux|cros/i.test(ua) ? 'คอม' : 'อุปกรณ์';
+  async function load() {
+    const sp = space(); if (!sp) { devices = []; meta = null; return; }
+    try { const s = await sp.collection('_pushtokens').get(); devices = s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.ts || 0) - (b.ts || 0)); } catch (e) {}
+    try { const p = await sp.collection('_alarmplan').doc('plan').get(); meta = p.exists ? p.data() : null; } catch (e) {}
+  }
+  function build() {
+    const now = Date.now(), map = new Map(), me = myToken();
+    devices.filter((d) => d.alarmsOn).forEach((d) => {
+      const mine = d.id === me, base = mine ? Alarm.cfg : (d.alarm || Alarm.cfg);
+      if (base.on === false) return;
+      const c = { on: true, types: { ...(base.types || {}) } };
+      Alarm.occurrences(now, now + HORIZON, c, mine).forEach((o) => {
+        const k = o.key + '@' + o.fire;
+        if (!map.has(k)) map.set(k, { at: o.fire, key: o.key, id: o.id || '', type: o.type, title: o.title,
+          body: (o.before ? beforeLabel(o.before).replace('ก่อน', 'อีก') + ' · ' : '') + (o.sub || ''), tokens: [] });
+        map.get(k).tokens.push(d.id);
+      });
+    });
+    if (testItem && testItem.at > now) map.set('test', testItem);
+    return [...map.values()].sort((a, b) => a.at - b.at).slice(0, 400);
+  }
+  // เขียนแผนเมื่อเปลี่ยน หรือทุก 12 ชม. (ให้ขอบ 8 วันเลื่อนตามเวลา) — ไม่รอผล (ออฟไลน์ก็เข้าคิวไว้ก่อน)
+  async function sync(force) {
+    const sp = space(); if (!sp || busy) return;
+    busy = true;
+    try {
+      await load();
+      if (devices.some((d) => d.alarmsOn)) {
+        const items = build();
+        const hash = JSON.stringify(items.map((i) => [i.at, i.key, i.tokens.join(','), i.title]));
+        const stale = !meta || !meta.updatedAt || Date.now() - meta.updatedAt > 12 * 3600e3;
+        if (force || stale || hash !== ls(HASH)) {
+          const doc = { v: 1, updatedAt: Date.now(), items };
+          sp.collection('_alarmplan').doc('plan').set(doc, { merge: true }).catch((e) => console.warn('แผนปลุก', e));
+          meta = { ...(meta || {}), ...doc }; ls(HASH, hash);
+        }
+      }
+    } catch (e) { console.warn('แผนปลุก', e); }
+    busy = false;
+    if (curTab === 'alarm') renderPushSection();
+  }
+  const schedule = (ms = 4000) => { clearTimeout(timer); timer = setTimeout(() => sync(false), ms); };
+  function saveMyCfg() {
+    const sp = space(), t = myToken(); if (!sp || !t) return;
+    sp.collection('_pushtokens').doc(t).set({ alarm: { on: Alarm.cfg.on, types: Alarm.cfg.types } }, { merge: true }).catch(() => {});
+  }
+  async function enableHere() {
+    if (!space()) return warn('ต้องตั้งค่าซิงค์ก่อน (ปุ่มเมฆ)');
+    await enablePush();                     // ขออนุญาตแจ้งเตือน + ลงทะเบียนเครื่อง (เก็บ token ไว้ใน planner.pushToken)
+    const t = myToken(); if (!t) return;
+    await space().collection('_pushtokens').doc(t).set({ alarmsOn: true, name: devName(), alarm: { on: Alarm.cfg.on, types: Alarm.cfg.types } }, { merge: true }).catch(() => {});
+    await sync(true);
+    fire('เปิดปลุกตอนปิดแอปแล้ว ✓', 'เครื่องนี้จะได้รับ push ตรงเวลาปลุก');
+  }
+  function setDevice(id, patch) {
+    const sp = space(); if (!sp) return;
+    sp.collection('_pushtokens').doc(id).set(patch, { merge: true }).catch(() => {});
+    const d = devices.find((x) => x.id === id); if (d) Object.assign(d, patch);
+    ls(HASH, ''); schedule(300); renderPushSection();
+  }
+  function test(min = 2) {
+    const t = myToken(); if (!t) return warn('เปิดปลุกตอนปิดแอปบนเครื่องนี้ก่อน');
+    const at = Math.ceil((Date.now() + min * 60000) / 60000) * 60000;
+    testItem = { at, key: 'test:' + at, id: '', type: 'test', title: 'ทดสอบปลุกตอนปิดแอป', body: 'ถ้าเห็นข้อความนี้ = ปลุกตอนปิดแอปใช้ได้แล้ว ✓', tokens: [t] };
+    sync(true);
+    fire(`จะปลุกตอน ${fmtTime(new Date(at))}`, 'ปิดแอป (หรือปิดหน้าจอ) แล้วรอได้เลย');
+  }
+  Store.subscribe(() => schedule());
+  window.addEventListener('alarmcfg', () => { saveMyCfg(); ls(HASH, ''); schedule(1000); });
+  window.addEventListener('online', () => schedule(2000));
+  setInterval(() => schedule(100), 3600e3);
+  schedule(3000);
+  return { myToken, devices: () => devices, meta: () => meta, enableHere, setDevice, test, sync, devName, build, load };
+})();
+
+function renderPushSection() {
+  const box = document.getElementById('pushAlarmBox'); if (!box) return;
+  const ok = Store.__cloud && !Store.__offline && fbReady && getSyncCode();
+  const me = PushAlarm.myToken(), devs = PushAlarm.devices(), meta = PushAlarm.meta();
+  const last = meta && meta.lastRun ? +meta.lastRun : 0, live = last && Date.now() - last < 30 * 60e3;
+  let h = `<div class="ap-h"><b>ปลุกตอนปิดแอป</b><span class="ap-srv ${live ? 'ok' : 'warn'}">${live ? '● เซิร์ฟเวอร์ปลุกทำงานอยู่ · ล่าสุด ' + fmtTime(new Date(last)) : '● ยังไม่ได้ต่อเซิร์ฟเวอร์ปลุก'}</span></div>`;
+  if (!ok) h += '<p class="al-note">ต้องตั้งค่าซิงค์ก่อน (ปุ่มเมฆ) — ทุกเครื่องในบัญชีจะใช้แผนปลุกชุดเดียวกัน</p>';
+  else {
+    const mine = devs.find((d) => d.id === me);
+    h += mine && mine.alarmsOn ? '<p class="ap-me">✓ เครื่องนี้จะได้รับ push ตรงเวลาปลุก แม้ปิดแอปอยู่</p>'
+      : '<button type="button" class="save ap-en" id="apEnable">เปิดปลุกตอนปิดแอปบนเครื่องนี้</button>';
+    if (devs.length) h += '<div class="ap-devs"><span class="ap-cap">เครื่องในบัญชีนี้ — เลือกได้ว่าเครื่องไหนปลุก</span>' + devs.map((d) => `<label class="al-row"><span><b>${esc(d.name || PushAlarm.devName(d.ua || ''))}${d.id === me ? ' · เครื่องนี้' : ''}</b>
+      <small>${d.alarmsOn ? 'ปลุกตอนปิดแอป + แจ้งเตือน' : 'แจ้งเตือนอย่างเดียว (ไม่ปลุก)'}${d.ts ? ' · ลงทะเบียน ' + new Date(d.ts).getDate() + ' ' + TH_MON[new Date(d.ts).getMonth()] : ''}</small></span>
+      <button type="button" class="switch ap-sw ${d.alarmsOn ? 'on' : ''}" data-id="${attr(d.id)}" role="switch" aria-checked="${!!d.alarmsOn}" aria-label="ปลุก ${attr(d.name || '')}"><span class="knob"></span></button></label>`).join('') + '</div>';
+    if (mine && mine.alarmsOn) h += '<button type="button" class="ap-test" id="apTest">ทดสอบปลุกตอนปิดแอป (อีก 2 นาที)</button>';
+    if (!live) h += '<p class="al-note ap-warn">ต้องตั้งเซิร์ฟเวอร์ปลุกครั้งเดียวก่อน (ฟรี ไม่ต้องใช้บัตร) — ดูวิธีในโฟลเดอร์ <b>worker</b> ของโปรเจกต์บน GitHub</p>';
+    h += '<p class="al-note">ตอนปิดแอป เสียงจะเป็นเสียงแจ้งเตือนของเครื่อง (สั้นๆ + สั่น) ไม่ใช่เสียงกริ่งยาว — แตะแจ้งเตือนเพื่อเปิดหน้าปลุก หรือกด “เลื่อน 5 นาที” ได้เลย · iPhone ต้องติดตั้งแอปลงหน้าจอโฮมก่อน</p>';
+  }
+  box.innerHTML = h;
+  const en = box.querySelector('#apEnable'); if (en) en.onclick = () => PushAlarm.enableHere();
+  const ts = box.querySelector('#apTest'); if (ts) ts.onclick = () => PushAlarm.test(2);
+  box.querySelectorAll('.ap-sw').forEach((b) => b.onclick = (e) => { e.preventDefault(); const d = devs.find((x) => x.id === b.dataset.id); PushAlarm.setDevice(b.dataset.id, { alarmsOn: !(d && d.alarmsOn) }); });
+}
+
+/* ---------- แตะแจ้งเตือนปลุก → เปิดหน้าปลุก (ไม่มีเสียงซ้ำ) ---------- */
+function openAlarmFromPush(a) {
+  if (!a || !a.title) return;
+  const at = +a.at || Date.now();
+  Alarm.start([{ key: a.key || 'push:' + at, type: a.type || 'push', id: a.id || '', item: {}, at, fire: at, before: 0, title: a.title, sub: a.body || '' }], { silent: true });
+}
+try {
+  const q = new URLSearchParams(location.search).get('alarm');
+  if (q) { const a = JSON.parse(q); history.replaceState(null, '', location.pathname + location.hash); setTimeout(() => openAlarmFromPush(a), 600); }
+} catch (e) {}
+try { navigator.serviceWorker && navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.alarm) openAlarmFromPush(e.data.alarm); }); } catch (e) {}
+
+
+/* ===================== ผู้ช่วย AI (แอปแชท) =====================
+   แชทกับ Claude ผ่านเซิร์ฟเวอร์ของเรา (Cloudflare Worker — key อยู่ที่เซิร์ฟเวอร์ ไม่อยู่ในหน้าเว็บ)
+   - หน้าตาแบบแอปแชท: หน้ารวมแชท (ตารางของฉัน · เทรด) → ห้องแชท · AI ทักมาเองตามเวลา (เซิร์ฟเวอร์เขียนลง ainudges)
+   - AI เห็นตารางล่าสุด (ส่งไปเฉพาะตอนถาม และเฉพาะเมื่อมีอะไรเปลี่ยน)
+   - AI ไม่แก้ตารางเอง: ส่ง "ร่างแผน" มาเป็นการ์ด → ผู้ใช้ติ๊กเลือก → กดใช้ → บันทึก (ย้อนกลับได้)
+   - ประวัติแชทเก็บในเครื่องนี้เท่านั้น (ส่งต่อท้ายทุกครั้ง ไม่แก้ของเก่า — Claude ต้องการแบบนี้) */
+const AI_URL = 'https://planner-alarm.wiritphonweber.workers.dev/ai';
+const AI_STORE = 'planner.ai.chat';
+const AI_MAX_TURNS = 30;
+const AI_KINDS = {   // ชนิด → [ชื่อ, ไอคอน, สี, คอลเลกชัน]
+  homework: ['การบ้าน', 'hw', 'var(--c-hw)', 'homework'], appt: ['นัด', 'appt', 'var(--c-appt)', 'appts'], exam: ['สอบ', 'exam', 'var(--exam)', 'exams'],
+  routine: ['สิ่งที่ต้องทำ', 'todo', 'var(--routine)', 'routines'], class: ['คาบเรียน', 'class', 'var(--primary)', 'classes'], habit: ['นิสัย', 'habit', 'var(--c-habit)', 'habits'],
+};
+const AI_IDEAS = ['สอบวันเสาร์ ช่วยวางแผนอ่านหนังสือให้หน่อย', 'สัปดาห์นี้การบ้านเยอะ ทำอันไหนก่อนดี', 'หาเวลาไปยิม 3 วันในสัปดาห์นี้', 'สรุปสัปดาห์นี้ให้หน่อย ทำได้ดีแค่ไหน'];
+
+const aiLoad = () => { try { const v = JSON.parse(localStorage.getItem(AI_STORE) || 'null'); if (v && Array.isArray(v.msgs) && Array.isArray(v.api)) return v; } catch (e) {} return { msgs: [], api: [], snap: '', nudgeSeen: 0 }; };
+let aiChat = aiLoad(), aiBusy = false, aiDraft = '', aiState = '';   // aiState: '' | 'setup' | 'offline'
+const aiSave = () => { try { localStorage.setItem(AI_STORE, JSON.stringify(aiChat)); } catch (e) { /* เต็ม → เริ่มแชทใหม่ได้ */ } };
+const aiPad = (n) => String(n).padStart(2, '0');
+const aiLocal = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : `${ymd(d)} ${aiPad(d.getHours())}:${aiPad(d.getMinutes())}`; };
+const aiNowTxt = () => { const d = new Date(); return `${TH_DAY[d.getDay()]} ${ymd(d)} ${aiPad(d.getHours())}:${aiPad(d.getMinutes())} (เวลาไทย)`; };
+const aiHash = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) | 0; return String(h >>> 0); };
+
+// ตารางที่ส่งให้ AI ดู (ย้อน 14 วัน – ล่วงหน้า 120 วัน) — ไม่ส่งโน้ต/โปรเจกต์
+function aiSnapshot() {
+  const now = new Date(), D = 864e5, lo = +now - 14 * D, hi = +now + 120 * D, loD = ymd(new Date(lo));
+  const inWin = (iso) => { const t = +new Date(iso); return t >= lo && t <= hi; };
+  const clean = (o) => { Object.keys(o).forEach((k) => (o[k] === '' || o[k] == null || (Array.isArray(o[k]) && !o[k].length)) && delete o[k]); return o; };
+  const last14 = (h) => [...Array(14)].map((_, i) => { const d = new Date(now); d.setDate(d.getDate() - 13 + i); return habitN(h, d); }).join(',');
+  return JSON.stringify({
+    classes: Store.all('classes').map((c) => clean({ id: c.id, subject: c.subject, day: c.day, start: c.start, end: c.end, room: c.room })),
+    routines: Store.all('routines').filter((r) => r.repeat !== 'once' || !r.date || r.date >= loD).map((r) => clean({ id: r.id, title: r.title, repeat: r.repeat, date: r.date, days: r.days, dom: r.dom, time: r.time, allDay: r.allDay || undefined, done: r.done || undefined })),
+    homework: Store.all('homework').filter((h) => !h.done || inWin(h.dueAt)).map((h) => clean({ id: h.id, title: h.title, subject: h.subject, due: aiLocal(h.dueAt), done: !!h.done })),
+    appts: Store.all('appts').filter((a) => inWin(a.at) || (a.endDate && a.endDate >= ymd(now))).map((a) => clean({ id: a.id, title: a.title, at: aiLocal(a.at), end: a.end, endDate: a.endDate, place: a.place })),
+    exams: Store.all('exams').filter((e) => inWin(e.at)).map((e) => clean({ id: e.id, subject: e.subject, at: aiLocal(e.at), room: e.room })),
+    habits: habitsActive().map((h) => clean({ id: h.id, title: h.title, freq: habitFlex(h) ? `week:${habitTarget(h)}` : 'days', days: habitFlex(h) ? [] : h.days, time: h.time, unit: habitCounted(h) ? habitUnit(h) : '', last14: last14(h) })),
+    occasions: Store.all('occasions').filter((o) => o.date && (o.repeat === 'yearly' || o.date >= ymd(now))).map((o) => clean({ title: o.title, date: o.date, repeat: o.repeat })),
+  });
+}
+
+/* ---------- ร่างแผน → รายการในแอป ---------- */
+const AI_DATE = /^\d{4}-\d{2}-\d{2}$/, AI_TIME = /^\d{2}:\d{2}$/;
+const aiIso = (date, time) => new Date(`${date}T${time}`).toISOString();
+const aiDays = (a) => [...new Set((a || []).map(Number).filter((d) => d >= 0 && d <= 6))].sort((x, y) => ORDER.indexOf(x) - ORDER.indexOf(y));
+function aiCheck(c) {   // คืนข้อความปัญหา (ว่าง = ใช้ได้)
+  const K = AI_KINDS[c.kind]; if (!K) return 'ไม่รู้จักชนิดนี้';
+  if (c.date && !AI_DATE.test(c.date)) return 'วันที่ไม่ถูกต้อง';
+  if (c.time && !AI_TIME.test(c.time)) return 'เวลาไม่ถูกต้อง';
+  if (c.op !== 'add') return Store.all(K[3]).some((x) => x.id === c.id) ? '' : 'ไม่เจอรายการเดิมแล้ว';
+  if (!String(c.title || c.subject || '').trim()) return 'ไม่มีชื่อ';
+  if (['homework', 'appt', 'exam'].includes(c.kind) && !c.date) return 'ไม่มีวันที่';
+  if (c.kind === 'routine' && c.repeat === 'weekly' ? !aiDays(c.days).length : c.kind === 'routine' && !c.date) return 'ไม่มีวัน';
+  if (c.kind === 'class' && (!aiDays(c.days).length || !c.time || !AI_TIME.test(c.end || ''))) return 'ไม่มีวันหรือเวลาเรียน';
+  return '';
+}
+function aiAdds(c) {   // [{ coll, item }]
+  const t = String(c.title || '').trim(), note = String(c.note || '').trim(), place = String(c.place || '').trim();
+  if (c.kind === 'homework') return [{ coll: 'homework', item: { title: t || c.subject, subject: String(c.subject || '').trim(), note, dueAt: aiIso(c.date, c.time || '23:59'), done: false } }];
+  if (c.kind === 'appt') { const trip = c.end_date && AI_DATE.test(c.end_date) && c.end_date > c.date;
+    return [{ coll: 'appts', item: { title: t, place, note, online: false, link: '', at: aiIso(c.date, c.time || '09:00'), end: !trip && AI_TIME.test(c.end || '') ? c.end : '', endDate: trip ? c.end_date : '', alarm: '' } }]; }
+  if (c.kind === 'exam') return [{ coll: 'exams', item: { subject: t || c.subject, room: place, note, at: aiIso(c.date, c.time || '09:00'), alarm: '' } }];
+  if (c.kind === 'routine') return [{ coll: 'routines', item: c.repeat === 'weekly'
+    ? { title: t, time: c.time || '', allDay: !c.time, countdown: false, checklist: [], repeat: 'weekly', days: aiDays(c.days), alarm: '' }
+    : { title: t, time: c.time || '', allDay: !c.time, countdown: false, checklist: [], repeat: 'once', date: c.date, done: false, alarm: '' } }];
+  if (c.kind === 'class') { const n = Store.all('classes').length;
+    return aiDays(c.days).map((day) => ({ coll: 'classes', item: { subject: t || c.subject, start: c.time, end: c.end, room: place, color: COLOR_OPTS[n % COLOR_OPTS.length], online: false, link: '', day, alarm: '' } })); }
+  if (c.kind === 'habit') { const pw = Math.max(0, Math.min(7, +c.per_week || 0));
+    return [{ coll: 'habits', item: { emoji: '✨', title: t, tiny: note, anchor: '', why: '', freq: pw ? 'week' : 'days', perWeek: pw || 3, days: pw ? [] : (aiDays(c.days).length ? aiDays(c.days) : [0, 1, 2, 3, 4, 5, 6]),
+      time: AI_TIME.test(c.time || '') ? c.time : '', remind: false, active: true, startedAt: ymd(new Date()), log: {}, order: Store.all('habits').length, createdAt: new Date().toISOString() } }]; }
+  return [];
+}
+function aiPatch(c, cur) {   // เฉพาะช่องที่ AI ใส่มา
+  const p = {}, t = String(c.title || '').trim(), place = String(c.place || '').trim(), note = String(c.note || '').trim(), days = aiDays(c.days);
+  const joinAt = (iso) => { const o = new Date(iso); return aiIso(c.date || ymd(o), c.time || `${aiPad(o.getHours())}:${aiPad(o.getMinutes())}`); };
+  if (c.kind === 'homework') { if (t) p.title = t; if (c.subject) p.subject = c.subject; if (note) p.note = note; if (c.date || c.time) p.dueAt = joinAt(cur.dueAt); }
+  if (c.kind === 'appt') { if (t) p.title = t; if (place) p.place = place; if (note) p.note = note; if (c.date || c.time) p.at = joinAt(cur.at); if (AI_TIME.test(c.end || '')) p.end = c.end; if (AI_DATE.test(c.end_date || '')) p.endDate = c.end_date; }
+  if (c.kind === 'exam') { if (t) p.subject = t; if (place) p.room = place; if (note) p.note = note; if (c.date || c.time) p.at = joinAt(cur.at); }
+  if (c.kind === 'routine') { if (t) p.title = t; if (c.time) { p.time = c.time; p.allDay = false; } if (c.date) p.date = c.date; if (days.length && cur.repeat === 'weekly') p.days = days; }
+  if (c.kind === 'class') { if (t) p.subject = t; if (place) p.room = place; if (c.time) p.start = c.time; if (AI_TIME.test(c.end || '')) p.end = c.end; if (days.length === 1) p.day = days[0]; }
+  if (c.kind === 'habit') { if (t) p.title = t; if (AI_TIME.test(c.time || '')) p.time = c.time; if (days.length && !habitFlex(cur)) p.days = days; if (+c.per_week > 0) { p.freq = 'week'; p.perWeek = Math.min(7, +c.per_week); } }
+  return p;
+}
+// ใช้ร่าง → คืนฟังก์ชันย้อนกลับ
+function aiApply(list) {
+  const undo = [];
+  list.forEach((c) => {
+    const coll = AI_KINDS[c.kind][3];
+    if (c.op === 'add') aiAdds(c).forEach(({ coll: cl, item }) => { const id = Store.add(cl, item); undo.push(() => Store.remove(cl, id)); });
+    else {
+      const cur = Store.all(coll).find((x) => x.id === c.id); if (!cur) return;
+      if (c.op === 'delete') { const copy = JSON.parse(JSON.stringify(cur)); Store.remove(coll, c.id); undo.push(() => Store.add(coll, copy)); }
+      else { const p = aiPatch(c, cur), old = {}; Object.keys(p).forEach((k) => { old[k] = cur[k] === undefined ? '' : JSON.parse(JSON.stringify(cur[k])); }); if (Object.keys(p).length) { Store.update(coll, c.id, p); undo.push(() => Store.update(coll, c.id, old)); } }
+    }
+  });
+  return () => undo.reverse().forEach((f) => f());
+}
+function aiWhen(c) {
+  const d = c.date && AI_DATE.test(c.date) ? new Date(c.date + 'T00:00:00') : null;
+  const dTxt = d ? `${TH_DAY_S[d.getDay()]} ${d.getDate()} ${TH_MON[d.getMonth()]}` : '';
+  const days = aiDays(c.days).map((x) => TH_DAY_S[x]).join(' ');
+  if (c.kind === 'class') return [days && 'ทุก ' + days, c.time && `${c.time}${c.end ? '–' + c.end : ''}`].filter(Boolean).join(' · ');
+  if (c.kind === 'routine' && c.repeat === 'weekly') return ['ทุก ' + days, c.time].filter(Boolean).join(' · ');
+  if (c.kind === 'habit') return [+c.per_week ? `สัปดาห์ละ ${c.per_week} ครั้ง` : days && 'ทุก ' + days, c.time].filter(Boolean).join(' · ');
+  const end = c.end_date && AI_DATE.test(c.end_date) && c.end_date > c.date ? (() => { const e = new Date(c.end_date + 'T00:00:00'); return ` – ${e.getDate()} ${TH_MON[e.getMonth()]}`; })() : c.end ? '–' + c.end : '';
+  return [dTxt && dTxt + (c.end_date ? end : ''), c.time && (c.kind === 'homework' ? 'ส่ง ' + c.time : c.time + (c.end_date ? '' : end))].filter(Boolean).join(' · ');
+}
+function aiOldTitle(c) {
+  const cur = Store.all(AI_KINDS[c.kind][3]).find((x) => x.id === c.id);
+  return cur ? (cur.title || cur.subject || '') : '';
+}
+
+/* ---------- ข้อความที่ AI ทักมาเอง (เซิร์ฟเวอร์เขียนลงคอลเลกชัน ainudges) + การตั้งค่า (prefs/ainudge) ---------- */
+const NUDGE_DEF = { kind: 'ainudge', on: false, morning: '07:00', morningOn: true, evening: '19:00', eveningOn: true, weeklyOn: true };
+const NUDGE_TAG = { morning: '☀️ ข้อความเช้า', evening: '🌙 เตือนของพรุ่งนี้', weekly: '📊 สรุปสัปดาห์', test: 'ข้อความทดลอง' };
+const nudgeDoc = () => Store.all('prefs').find((p) => p.id === 'ainudge');
+const nudgePrefs = () => ({ ...NUDGE_DEF, ...(nudgeDoc() || {}) });
+const nudgeOn = () => !!(nudgeDoc() || {}).on;
+window.__aiNudgeOn = nudgeOn;   // checkDue (แจ้งเตือนในแอป) ใช้ปิดเตือนการบ้าน/สอบ/นัดแบบเดิม
+function nudgeSet(patch) { if (nudgeDoc()) Store.update('prefs', 'ainudge', patch); else Store.add('prefs', { id: 'ainudge', ...NUDGE_DEF, ...patch }); }
+const aiNudges = () => (Store.all('ainudges') || []).filter((n) => n && n.text).sort((a, b) => (+a.ts || 0) - (+b.ts || 0));
+const aiUnread = () => aiNudges().filter((n) => !n.read);
+
+/* ---------- คุยกับเซิร์ฟเวอร์ ---------- */
+async function aiSend(text) {
+  text = String(text || '').trim(); if (!text || aiBusy) return;
+  if (!navigator.onLine) { aiState = 'offline'; renderAI(); return; }
+  const code = getSyncCode();
+  // บอก AI ว่า: ร่างก่อนหน้าผู้ใช้ทำอะไรไป · ข้อความที่ AI ทักไปเอง · ตารางล่าสุด (ถ้าเปลี่ยน)
+  const notes = [], marked = [];
+  aiChat.msgs.forEach((m) => { if (m.role === 'ai' && m.changes && m.changes.length && !m.told) { marked.push(m); notes.push(m.status === 'applied' ? `ผู้ใช้กดใช้ร่างก่อนหน้า ${m.used}/${m.changes.length} รายการ` : m.status === 'undone' ? 'ผู้ใช้ใช้ร่างก่อนหน้าแล้วกดย้อนกลับ' : m.status === 'dismissed' ? 'ผู้ใช้ไม่เอาร่างก่อนหน้า' : 'ผู้ใช้ยังไม่ได้ตัดสินใจเรื่องร่างก่อนหน้า'); m.told = true; } });
+  const prevSeen = aiChat.nudgeSeen || 0, fresh = aiNudges().filter((n) => +n.ts > prevSeen).slice(-3);
+  if (fresh.length) { notes.push('ก่อนหน้านี้คุณ (ผู้ช่วย) ทักผู้ใช้ไปเอง:\n' + fresh.map((n) => `[${aiLocal(new Date(+n.ts).toISOString())}] ${n.text}`).join('\n')); aiChat.nudgeSeen = Math.max(...fresh.map((n) => +n.ts)); }
+  const snap = aiSnapshot(), h = aiHash(snap), blocks = [];
+  if (h !== aiChat.snap) blocks.push({ type: 'text', text: `<schedule>\n${snap}\n</schedule>` });
+  blocks.push({ type: 'text', text: `ตอนนี้: ${aiNowTxt()}${notes.length ? '\n' + notes.join('\n') : ''}\n\n${text}` });
+  const api = [...aiChat.api, { role: 'user', content: blocks }];
+  aiChat.msgs.push({ role: 'user', text, ts: Date.now() });
+  aiBusy = true; aiDraft = ''; aiState = ''; aiSave(); renderAI();
+  let res = null, err = '';
+  try {
+    if (window.__aiMock) res = await window.__aiMock({ code, messages: api });
+    else {
+      const r = await fetch(AI_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code, messages: api }) });
+      res = await r.json().catch(() => ({ error: 'bad_response' }));
+      if (!r.ok && !res.error) res.error = 'http_' + r.status;
+    }
+  } catch (e) { err = 'network'; }
+  aiBusy = false;
+  if (!err && res && res.error) err = res.error;
+  if (!err && res && res.stop_reason === 'refusal') err = 'refusal';
+  let out = null;
+  if (!err) {
+    const tb = (res.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
+    try { out = JSON.parse(tb); } catch (e) { out = tb.trim() ? { reply: tb.trim(), changes: [] } : null; }
+    if (!out) err = res.stop_reason === 'max_tokens' ? 'too_long' : 'bad_response';
+  }
+  if (err) {
+    aiChat.msgs.pop(); aiDraft = text;   // คืนข้อความให้ส่งใหม่ได้ (ไม่เก็บรอบที่ล้มลงประวัติ)
+    marked.forEach((m) => { m.told = false; }); aiChat.nudgeSeen = prevSeen;
+    if (err === 'not_configured' || err === 'not_allowed') aiState = 'setup:' + err;
+    else aiChat.msgs.push({ role: 'err', text: AI_ERR[err] || AI_ERR.other + ` (${err})`, ts: Date.now(), temp: true });
+    aiSave(); renderAI(); return;
+  }
+  aiChat.msgs = aiChat.msgs.filter((m) => !m.temp);
+  aiChat.api = [...api, { role: 'assistant', content: res.content }];   // เก็บครบทุกบล็อก (รวม thinking) ตามที่ API ต้องการ
+  aiChat.snap = h;
+  const changes = (Array.isArray(out.changes) ? out.changes : []).slice(0, 20).map((c) => ({ ...c, bad: aiCheck(c), on: !aiCheck(c) }));
+  aiChat.msgs.push({ role: 'ai', text: String(out.reply || ''), changes, status: changes.length ? 'pending' : '', ts: Date.now(), usage: res.usage || null });
+  aiSave(); renderAI();
+  if (!aiThreadVisible()) fire('ตารางของฉัน', String(out.reply || '').slice(0, 80));
+}
+const AI_ERR = {
+  network: 'ส่งไม่ออก — เช็กเน็ตแล้วลองใหม่', rate_limited: 'วันนี้ใช้ครบโควตาแล้ว (กันค่าใช้จ่ายบานปลาย) — พรุ่งนี้ใช้ได้ใหม่',
+  refusal: 'AI ตอบเรื่องนี้ไม่ได้ ลองถามแบบอื่นดูนะ', too_long: 'คำตอบยาวเกินไป ลองถามให้แคบลงหน่อย', bad_response: 'AI ตอบกลับมาไม่ครบ ลองส่งใหม่อีกครั้ง',
+  overloaded: 'AI คนใช้เยอะอยู่ ลองใหม่อีกสักครู่', bad_request: 'คำขอไม่ผ่าน — อาจเพราะเครดิต API หมด/ถึงเพดานที่ตั้งไว้ (ดูที่ console.anthropic.com) หรือแชทยาวเกิน ลองล้างแชทในตั้งค่า', too_big: 'แชทนี้ยาวมากแล้ว ล้างแชทในตั้งค่าก่อนนะ',
+  other: 'มีปัญหาฝั่งเซิร์ฟเวอร์ ลองใหม่อีกครั้ง',
+};
+
+/* ===================== หน้าตาแบบแอปแชท =====================
+   แอปแชท (/ai/): หน้ารวมแชท (ตารางของฉัน · เทรด) → แตะเข้าแชท · แชทตารางมีปุ่มเปิดแอปตารางเต็ม
+   แอปหลัก: แท็บ "ผู้ช่วย AI" = แชทตารางอันเดียวกัน (ข้อความชุดเดียวกัน) */
+const IG_APP = window.APP_MODE === 'ai';
+const IG = {
+  back: '<path d="M15 18l-6-6 6-6"/>', cal: '<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M7.5 14h3M7.5 17.5h6"/>',
+  chart: '<path d="M4 19V5"/><path d="M4 19h16"/><path d="M7.5 15l3.5-4 3 2.5L19 8"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  open: '<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+};
+const IG_CHATS = { planner: { name: 'ตารางของฉัน', icon: IG.cal, cls: 'pl' }, trade: { name: 'เทรด', icon: IG.chart, cls: 'tr' } };
+let igView = IG_APP ? (['planner', 'trade'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'inbox') : 'planner';
+const igAv = (chat, size, extra = '') => `<span class="ig-av ${size} ${IG_CHATS[chat].cls}${extra}">${svgI(IG_CHATS[chat].icon)}</span>`;
+const aiThreadVisible = () => document.visibilityState === 'visible' && curTab === 'ai' && igView === 'planner';
+const aiClock = (t) => { const d = new Date(t); return `${aiPad(d.getHours())}:${aiPad(d.getMinutes())}`; };
+function aiSep(t) {
+  const d = new Date(t), dd = Math.round((startOfDay(new Date()) - startOfDay(d)) / 864e5);
+  return `${dd === 0 ? 'วันนี้' : dd === 1 ? 'เมื่อวาน' : dd > 1 && dd < 7 ? 'วัน' + TH_DAY[d.getDay()] : `${d.getDate()} ${TH_MON[d.getMonth()]}`} ${aiClock(t)}`;
+}
+function aiAgo(t) { const s = (Date.now() - t) / 1000; return s < 60 ? 'ตอนนี้' : s < 3600 ? Math.floor(s / 60) + ' นาที' : s < 86400 ? Math.floor(s / 3600) + ' ชม.' : s < 604800 ? Math.floor(s / 86400) + ' วัน' : Math.floor(s / 604800) + ' สัปดาห์'; }
+function aiTimeline() {
+  const items = aiChat.msgs.map((m, i) => ({ ...m, i, ts: +m.ts || 0 }));
+  aiNudges().forEach((n) => items.push({ role: 'nudge', text: n.text, ts: +n.ts || 0, chips: n.chips || [], slot: n.slot, id: n.id }));
+  return items.sort((a, b) => a.ts - b.ts);
+}
+// "โน้ต" เหนือรูปแชท (เหมือนสถานะสั้นๆ): เรื่องที่ใกล้ที่สุด
+function aiPlannerNote() {
+  const now = new Date(), days = (iso) => Math.round((startOfDay(new Date(iso)) - startOfDay(now)) / 864e5);
+  const ex = Store.all('exams').filter((e) => new Date(e.at) > now).sort((a, b) => new Date(a.at) - new Date(b.at))[0];
+  if (ex && days(ex.at) <= 7) { const d = days(ex.at); return d === 0 ? `วันนี้สอบ${ex.subject}` : d === 1 ? `พรุ่งนี้สอบ${ex.subject}` : `สอบ${ex.subject}อีก ${d} วัน`; }
+  const hw = Store.all('homework').filter((x) => !x.done && new Date(x.dueAt) > now).sort((a, b) => new Date(a.dueAt) - new Date(b.dueAt))[0];
+  if (hw && days(hw.dueAt) <= 3) { const d = days(hw.dueAt); return `ส่ง${hw.title}${d === 0 ? 'วันนี้' : d === 1 ? 'พรุ่งนี้' : ` อีก ${d} วัน`}`; }
+  const n = Store.all('classes').filter((c) => +c.day === now.getDay()).length;
+  return n ? `วันนี้เรียน ${n} คาบ` : 'วันนี้ว่าง ✨';
+}
+
+function renderAI() {
+  if (IG_APP) {
+    let root = document.getElementById('igRoot');
+    if (!root) { root = el('div', 'ig-root'); root.id = 'igRoot'; document.body.appendChild(root); }
+    igPaint(root, () => (igView === 'inbox' ? aiInboxHTML() : aiThreadHTML(igView, true)));
+  } else { const box = $('#aiContent'); if (box) igPaint(box, () => aiThreadHTML('planner', false)); }
+  if (aiThreadVisible() && aiUnread().length) aiUnread().forEach((n) => Store.update('ainudges', n.id, { read: true }));   // เปิดแชทอยู่ = อ่านแล้ว
+  aiBadge();
+}
+// วาดใหม่โดยไม่ทำให้พิมพ์ค้าง: คงตำแหน่งเลื่อน + โฟกัส/เคอร์เซอร์ในช่องพิมพ์
+function igPaint(box, html) {
+  const log0 = box.querySelector('#aiLog'), stick = !log0 || log0.scrollHeight - log0.scrollTop - log0.clientHeight < 80, keep = log0 ? log0.scrollTop : 0;
+  const ae = document.activeElement, focused = ae && ae.id === 'aiInput' && box.contains(ae), sel = focused ? [ae.selectionStart, ae.selectionEnd] : null;
+  box.innerHTML = html();
+  if (igView === 'inbox' && IG_APP) return igWireInbox(box);
+  igWireThread(box);
+  const log = box.querySelector('#aiLog'); if (log) log.scrollTop = stick ? log.scrollHeight : keep;
+  if (focused) { const ta = box.querySelector('#aiInput'); if (ta && !ta.disabled) { ta.focus(); try { ta.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
+}
+
+/* ---------- หน้ารวมแชท ---------- */
+function aiInboxHTML() {
+  const tl = aiTimeline(), last = tl[tl.length - 1], unread = aiUnread().length;
+  const first = (t) => String(t || '').split('\n').find((x) => x.trim()) || '';
+  const prev = !last ? 'แตะเพื่อเริ่มคุย — วางแผนอ่านสอบ หาเวลาว่าง' : unread > 1 ? `ข้อความใหม่ ${unread} ข้อความ`
+    : last.role === 'user' ? 'คุณ: ' + first(last.text) : first(last.text) || (last.changes && last.changes.length ? 'ส่งร่างแผนมาให้ดู' : '');
+  const row = (chat, preview, when, opts = {}) => `<button type="button" class="ig-ib-row${opts.unread ? ' unread' : ''}${opts.soon ? ' soon' : ''}" data-open="${chat}">
+      ${igAv(chat, 'md', opts.unread ? ' ring' : '')}<span class="ig-ib-t"><b>${IG_CHATS[chat].name}</b><span><span class="ig-ib-p">${esc(preview)}</span>${when ? `<span class="ig-ib-w"> · ${when}</span>` : ''}</span></span>${opts.unread ? '<i class="ig-dot" aria-label="ยังไม่ได้อ่าน"></i>' : ''}</button>`;
+  return `<div class="ig-ib">
+    <header class="ig-ib-hd"><b>แชท</b><a class="ig-ic" href="./" aria-label="เปิดแอปตารางเต็ม" title="เปิดแอปตารางเต็ม">${svgI(IG.cal)}</a><button type="button" class="ig-ic" id="aiSet" aria-label="ตั้งค่าข้อความจาก AI">${svgI(IG.gear)}</button></header>
+    <div class="ig-notes">
+      <button type="button" class="ig-note" data-open="planner"><span class="ig-bubble">${esc(aiPlannerNote())}</span>${igAv('planner', 'lg')}<small>ตารางของฉัน</small></button>
+      <button type="button" class="ig-note soon" data-open="trade"><span class="ig-bubble">เร็วๆ นี้</span>${igAv('trade', 'lg')}<small>เทรด</small></button>
+    </div>
+    <div class="ig-ib-sec"><b>ข้อความ</b>${unread ? `<span>ยังไม่ได้อ่าน ${unread}</span>` : ''}</div>
+    ${row('planner', prev, last ? aiAgo(last.ts) : '', { unread: !!unread })}
+    ${row('trade', 'ยังไม่เปิด · จะต่อกับโปรเจกต์เทรดหุ้น', '', { soon: true })}
+  </div>`;
+}
+function igWireInbox(box) {
+  box.querySelectorAll('[data-open]').forEach((b) => b.onclick = () => igOpen(b.dataset.open));
+  const st = box.querySelector('#aiSet'); if (st) st.onclick = aiSettings;
+}
+function igOpen(v) { if (v === igView) return; igView = v; if (IG_APP && v !== 'inbox') history.pushState({ ig: v }, '', location.pathname + location.search + '#' + v); renderAI(); }
+function igBack() {
+  if (history.state && history.state.ig) history.back();
+  else { igView = 'inbox'; history.replaceState(null, '', location.pathname + location.search); renderAI(); }
+}
+window.addEventListener('popstate', () => { if (!IG_APP) return; const h = location.hash.slice(1); igView = ['planner', 'trade'].includes(h) ? h : 'inbox'; renderAI(); });
+
+/* ---------- ห้องแชท ---------- */
+function aiThreadHTML(chat, app) {
+  const P = chat === 'planner', C = IG_CHATS[chat];
+  const who = `${igAv(chat, 'sm')}<span class="ig-who-t"><b>${C.name}</b><small>${P ? (app ? 'ผู้ช่วย AI · แตะเพื่อเปิดตารางเต็ม' : 'ผู้ช่วย AI · ข้อความเดียวกับในแอปแชท') : 'เร็วๆ นี้'}</small></span>`;
+  let h = `<div class="ig-th${app ? ' app' : ''}"><header class="ig-hd">`;
+  if (app) h += `<button type="button" class="ig-ic" id="igBack" aria-label="กลับไปหน้าแชท">${svgI(IG.back)}</button>`;
+  h += P && app ? `<a class="ig-who" href="./" title="เปิดแอปตารางเต็ม">${who}</a>` : `<div class="ig-who">${who}</div>`;
+  if (P) h += app ? `<a class="ig-ic" href="./" aria-label="เปิดแอปตารางเต็ม" title="เปิดแอปตารางเต็ม">${svgI(IG.cal)}</a>`
+    : `<a class="ig-ic" href="ai/" aria-label="เปิดในแอปแชท" title="เปิดในแอปแชท">${svgI(IG.open)}</a>`;
+  if (P) h += `<button type="button" class="ig-ic" id="aiSet" aria-label="ตั้งค่าข้อความจาก AI">${svgI(IG.gear)}</button>`;
+  h += `</header><div class="ig-log" id="aiLog" aria-live="polite">
+    <div class="ig-prof">${igAv(chat, 'xl')}<b>${C.name}</b><span>${P ? 'ผู้ช่วย AI ของตารางคุณ — เห็นตารางเรียน การบ้าน นัด สอบ และนิสัย ร่างแผนมาให้ดูก่อน กดใช้เองถึงจะบันทึก' : 'แชทเทรด'}</span>
+      ${P && app ? '<a class="ig-pbtn" href="./">ดูตาราง</a>' : ''}${P ? '<small>ตารางของคุณจะถูกส่งไปให้ Claude (Anthropic) อ่านเฉพาะตอนถาม · ประวัติแชทเก็บในเครื่องนี้</small>' : ''}</div>`;
+  if (!P) {
+    h += `<div class="ig-sys card"><b>แชทเทรดยังไม่เปิด</b><p>จะต่อกับโปรเจกต์เทรดหุ้นทีหลัง: บอทรายงานในแชทนี้เมื่อมีอัปเดต หรือเมื่อกฎของคุณบอกว่าถึงจังหวะซื้อ/ขาย — AI แค่สรุปให้ คุณเป็นคนตัดสินใจและกดสั่งเองเสมอ</p></div></div>
+      <form class="ig-cmp"><div class="ig-pill"><textarea rows="1" placeholder="ยังไม่เปิดใช้" aria-label="พิมพ์ข้อความ" disabled></textarea><button type="button" class="ig-send" disabled>ส่ง</button></div></form></div>`;
+    return h;
+  }
+  const tl = aiTimeline(), side = (x) => (!x ? '' : x.role === 'user' ? 'out' : x.role === 'err' ? 'sys' : 'in');
+  let prevTs = 0;
+  tl.forEach((m, k) => {
+    if (!prevTs || m.ts - prevTs > 30 * 60e3) h += `<div class="ig-sep">${aiSep(m.ts)}</div>`;
+    prevTs = m.ts;
+    const nx = tl[k + 1], s = side(m), end = !nx || side(nx) !== s || nx.ts - m.ts > 30 * 60e3;
+    if (s === 'out') h += `<div class="ig-row out${end ? ' end' : ''}"><div class="ig-bub">${esc(m.text)}</div></div>`;
+    else if (s === 'sys') h += `<div class="ig-sys">${esc(m.text)}</div>`;
+    else {
+      let body = m.role === 'nudge' ? `<span class="ig-tag">${NUDGE_TAG[m.slot] || 'ทักมา'}</span>` : '';
+      if (m.text) body += `<div class="ig-bub">${esc(m.text)}</div>`;
+      if (m.role === 'ai' && m.changes && m.changes.length) body += aiCardHTML(m, m.i);
+      h += `<div class="ig-row in${end ? ' end' : ''}${m.role === 'nudge' ? ' nudge' : ''}">${end ? igAv('planner', 'xs') : '<span class="ig-av xs ghost"></span>'}<div class="ig-col">${body}</div></div>`;
+    }
+  });
+  if (!nudgeDoc()) h += `<div class="ig-onb"><b>ให้ AI ทักมาไหม?</b>
+      <p>☀️ เช้า 07:00 สรุปวันนี้ (สอบที่เหลือ 7 หรือ 3 วันด้วย)<br>🌙 19:00 ถ้าพรุ่งนี้ต้องส่งงาน สอบ หรือมีนัด<br>📊 คืนวันอาทิตย์ 20:00 สรุปสัปดาห์</p>
+      <small>แจ้งเตือนการบ้าน/สอบ/นัดแบบเดิมจะหยุด — นาฬิกาปลุกยังอยู่เหมือนเดิม</small>
+      <div class="ig-onb-a"><button type="button" class="ig-onb-yes">เปิดเลย</button><button type="button" class="ig-onb-set">ตั้งเวลาเอง</button><button type="button" class="ig-onb-no">ไม่ตอนนี้</button></div></div>`;
+  if (aiState.startsWith('setup')) h += `<div class="ig-sys card"><b>${aiState === 'setup:not_allowed' ? 'รหัสซิงค์นี้ยังไม่ได้เปิดใช้ AI' : 'ยังไม่ได้ต่อ AI'}</b>
+      <p>${aiState === 'setup:not_allowed' ? 'ต้องเพิ่มรหัสซิงค์ของเครื่องนี้ในเซิร์ฟเวอร์ก่อน (ครั้งเดียว) — กันคนอื่นมาใช้ AI ด้วยเงินของคุณ' : 'ต้องมี API key ของ Anthropic ที่เซิร์ฟเวอร์ (ครั้งเดียว) — ดูขั้นตอนในไฟล์ worker/README.md'}</p>
+      <button type="button" class="ig-chip" id="aiSetupX">โอเค</button></div>`;
+  if (aiBusy) {
+    if (tl.length && tl[tl.length - 1].role === 'user') h += '<div class="ig-seen">อ่านแล้ว</div>';
+    h += `<div class="ig-row in end">${igAv('planner', 'xs')}<div class="ig-bub ig-typing" aria-label="กำลังพิมพ์"><i></i><i></i><i></i></div></div>`;
+  }
+  h += '</div>';
+  const last = tl[tl.length - 1], chips = aiBusy ? [] : !tl.length ? AI_IDEAS : last.role === 'nudge' ? (last.chips || []) : [];
+  if (chips.length) h += `<div class="ig-chips">${chips.map((c) => `<button type="button" class="ig-chip" data-q="${attr(c)}">${esc(c)}</button>`).join('')}</div>`;
+  const full = aiChat.msgs.filter((m) => m.role === 'user').length >= AI_MAX_TURNS;
+  h += `<form class="ig-cmp" id="aiForm"><div class="ig-pill"><textarea id="aiInput" rows="1" placeholder="${full ? 'แชทนี้ยาวแล้ว — ล้างแชทในตั้งค่า (เฟือง)' : aiState === 'offline' ? 'ออฟไลน์อยู่ — AI ต้องใช้เน็ต' : 'ข้อความ…'}" aria-label="พิมพ์ถึงผู้ช่วย AI"${full ? ' disabled' : ''}></textarea>
+    <button type="submit" class="ig-send" aria-label="ส่ง"${aiBusy || full ? ' disabled' : ''}>ส่ง</button></div></form></div>`;
+  return h;
+}
+function igWireThread(box) {
+  const back = box.querySelector('#igBack'); if (back) back.onclick = igBack;
+  const st = box.querySelector('#aiSet'); if (st) st.onclick = aiSettings;
+  const ta = box.querySelector('#aiInput');
+  if (ta) {
+    const go = box.querySelector('.ig-send');
+    ta.value = aiDraft;
+    const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(140, ta.scrollHeight) + 'px'; go.classList.toggle('on', !!ta.value.trim()); }; grow();
+    ta.oninput = () => { aiDraft = ta.value; grow(); };
+    ta.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); box.querySelector('#aiForm').requestSubmit(); } };
+    box.querySelector('#aiForm').onsubmit = (e) => { e.preventDefault(); const v = ta.value; if (v.trim()) aiSend(v); };
+  }
+  box.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => aiSend(b.dataset.q));
+  const sx = box.querySelector('#aiSetupX'); if (sx) sx.onclick = () => { aiState = ''; renderAI(); };
+  const oy = box.querySelector('.ig-onb-yes'); if (oy) oy.onclick = () => { nudgeSet({ on: true }); fire('เปิดแล้ว ✓', 'AI จะทักมาตามเวลา — แจ้งเตือนการบ้าน/สอบ/นัดแบบเดิมหยุดแล้ว'); };
+  const os = box.querySelector('.ig-onb-set'); if (os) os.onclick = aiSettings;
+  const on = box.querySelector('.ig-onb-no'); if (on) on.onclick = () => nudgeSet({ on: false });
+  box.querySelectorAll('.ai-card').forEach((c) => aiCardWire(c));
+  if (!IG_APP) aiFit();
+}
+// แอปหลัก: ช่องแชทพอดีจอ (ช่องพิมพ์อยู่เหนือแถบเมนูล่างเสมอ)
+function aiFit() {
+  const log = $('#aiContent #aiLog'), wrap = $('#aiContent .ig-th'); if (!log || !wrap || curTab !== 'ai') return;
+  const bar = $('#tabBar'), barH = bar && getComputedStyle(bar).display !== 'none' && getComputedStyle(bar.parentElement).position === 'fixed' ? bar.parentElement.getBoundingClientRect().height : 0;
+  const below = wrap.getBoundingClientRect().bottom - log.getBoundingClientRect().bottom;
+  const top = log.getBoundingClientRect().top + window.scrollY;
+  log.style.height = Math.max(240, Math.floor(window.innerHeight - top - below - barH - 14)) + 'px';
+}
+window.addEventListener('resize', () => { if (curTab === 'ai' && !IG_APP) aiFit(); });
+
+/* ---------- ร่างแผน (การ์ดในแชท) ---------- */
+function aiCardHTML(m, i) {
+  const on = m.changes.filter((c) => c.on).length, done = m.status === 'applied', closed = m.status && m.status !== 'pending';
+  const OP = { add: ['+', 'เพิ่ม'], update: ['✎', 'แก้'], delete: ['−', 'ลบ'] };
+  let h = `<div class="ai-card${closed ? ' closed' : ''}" data-i="${i}"><div class="ai-ch"><b>ร่างแผน</b><span>${m.changes.length} รายการ${done ? ` · ใช้แล้ว ${m.used}` : m.status === 'dismissed' ? ' · ไม่เอา' : m.status === 'undone' ? ' · ย้อนกลับแล้ว' : ''}</span></div>`;
+  m.changes.forEach((c, k) => {
+    const K = AI_KINDS[c.kind] || ['?', 'todo', 'var(--ink-faint)'], [sym, opTxt] = OP[c.op] || OP.add;
+    const name = c.op === 'add' ? (c.title || c.subject) : (c.title || aiOldTitle(c) || c.subject);
+    h += `<div class="ai-it${c.on ? '' : ' off'}${c.bad ? ' bad' : ''}">
+      <button type="button" class="q-tick${c.on ? ' on' : ''}" data-k="${k}" aria-pressed="${!!c.on}" aria-label="${c.on ? 'ไม่เอารายการนี้' : 'เอารายการนี้'}"${closed || c.bad ? ' disabled' : ''}>${ICON.tick}</button>
+      <span class="kind-tile sm" style="--c:${K[2]}">${svgI(KIND_ICON[K[1]] || HABIT_ICON_TAB)}</span>
+      <div class="ai-it-t"><b><span class="ai-op ${c.op}">${sym} ${opTxt}${K[0]}</span> ${esc(name || '')}</b>
+        <span>${esc(aiWhen(c) || (c.op === 'delete' ? 'ลบออกจากตาราง' : ''))}${c.place ? ' · ' + esc(c.place) : ''}</span>
+        ${c.bad ? `<small class="ai-bad">ข้าม: ${esc(c.bad)}</small>` : c.why ? `<small>${esc(c.why)}</small>` : ''}</div></div>`;
+  });
+  if (!closed) h += `<div class="ai-acts"><button type="button" class="save ai-use"${on ? '' : ' disabled'}>${on ? `ใช้ ${on} รายการ` : 'เลือกอย่างน้อย 1 รายการ'}</button><button type="button" class="ai-no">ไม่เอา</button></div>`;
+  else if (done && m.canUndo) h += `<div class="ai-acts"><button type="button" class="ai-no ai-undo">ย้อนกลับ</button></div>`;
+  return h + '</div>';
+}
+const aiUndoFns = {};
+function aiCardWire(card) {
+  const i = +card.dataset.i, m = aiChat.msgs[i]; if (!m) return;
+  card.querySelectorAll('.q-tick[data-k]').forEach((b) => b.onclick = () => { const c = m.changes[+b.dataset.k]; c.on = !c.on; aiSave(); renderAI(); });
+  const use = card.querySelector('.ai-use');
+  if (use) use.onclick = () => {
+    const list = m.changes.filter((c) => c.on && !aiCheck(c)); if (!list.length) return;
+    const undo = aiApply(list); aiUndoFns[i] = undo;
+    m.status = 'applied'; m.used = list.length; m.canUndo = true; m.told = false; aiSave(); renderAI();
+    fireUndo(`ใช้ร่างแล้ว ${list.length} รายการ`, list.map((c) => c.title || c.subject || aiOldTitle(c)).filter(Boolean).slice(0, 4).join(', '), () => { undo(); m.status = 'undone'; m.canUndo = false; m.told = false; aiSave(); renderAI(); });
+  };
+  const no = card.querySelector('.ai-no:not(.ai-undo)'); if (no) no.onclick = () => { m.status = 'dismissed'; m.told = false; aiSave(); renderAI(); };
+  const un = card.querySelector('.ai-undo');
+  if (un) { if (!aiUndoFns[i]) un.remove(); else un.onclick = () => { aiUndoFns[i](); delete aiUndoFns[i]; m.status = 'undone'; m.canUndo = false; m.told = false; aiSave(); renderAI(); fire('ย้อนกลับแล้ว', 'ตารางกลับเป็นเหมือนก่อนใช้ร่าง'); }; }
+}
+
+/* ---------- ตั้งค่า "ข้อความจาก AI" ---------- */
+function aiSettings() {
+  const p = nudgePrefs(), code = getSyncCode();
+  const times = (a, b) => { const o = []; for (let m = a * 60; m <= b * 60; m += 30) o.push(`${aiPad(Math.floor(m / 60))}:${aiPad(m % 60)}`); return o; };
+  const sel = (id, val, list) => `<select class="inp ig-time" id="${id}" aria-label="เวลา">${list.map((t) => `<option${t === val ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
+  const sw = (id, on, label) => `<button type="button" class="switch${on ? ' on' : ''}" id="${id}" role="switch" aria-checked="${on}" aria-label="${label}"><span class="knob"></span></button>`;
+  const perm = 'Notification' in window ? Notification.permission : 'unsupported';
+  const tok = (() => { try { return localStorage.getItem('planner.pushToken') || ''; } catch (e) { return ''; } })();
+  const dev = !code ? ['ต้องตั้งค่าซิงค์ก่อน (ปุ่มเมฆในแอปตาราง)', false] : perm === 'granted' && tok ? ['เปิดอยู่ ✓ จะเด้งแม้ปิดแอป', false]
+    : perm === 'denied' ? ['ถูกบล็อกไว้ในเบราว์เซอร์ — เปิดในตั้งค่าของเบราว์เซอร์/เครื่อง', false] : perm === 'unsupported' ? ['เครื่องนี้ไม่รองรับ (iPhone: ติดตั้งลงหน้าจอโฮมก่อน)', false] : ['ยังไม่เปิด — ข้อความยังขึ้นในแชท แต่ไม่เด้ง', true];
+  showRawSheet(`<h2>ข้อความจาก AI</h2>
+    <p class="ig-set-d">ให้ผู้ช่วยทักมาในแชท (และเด้งแจ้งเตือน) แทนแจ้งเตือนการบ้าน/สอบ/นัดแบบเดิม</p>
+    <label class="fld toggle-row ig-set-main"><span>ให้ AI ทักมา</span>${sw('ngOn', p.on, 'ให้ AI ทักมา')}</label>
+    <div id="ngWrap" class="ig-set-list${p.on ? '' : ' hidden'}">
+      <div class="ig-set-row"><span><b>☀️ ข้อความเช้า</b><small>วันนี้เรียนอะไร ส่งอะไร มีนัด/สอบไหม + สอบที่เหลือ 7 หรือ 3 วัน</small></span>${sel('ngMorning', p.morning, times(5, 10))}${sw('ngMorningOn', p.morningOn !== false, 'ข้อความเช้า')}</div>
+      <div class="ig-set-row"><span><b>🌙 เตือนของพรุ่งนี้</b><small>พรุ่งนี้ต้องส่งการบ้าน สอบ หรือมีนัด (ไม่มีอะไรจะไม่ทัก)</small></span>${sel('ngEvening', p.evening, times(17, 22))}${sw('ngEveningOn', p.eveningOn !== false, 'เตือนของพรุ่งนี้')}</div>
+      <div class="ig-set-row"><span><b>📊 สรุปคืนวันอาทิตย์ 20:00</b><small>สัปดาห์นี้ทำได้แค่ไหน + สัปดาห์หน้ามีอะไร</small></span>${sw('ngWeeklyOn', p.weeklyOn !== false, 'สรุปคืนวันอาทิตย์')}</div>
+      <p class="ig-set-note">เปิดอยู่: แจ้งเตือนการบ้าน/สอบ/นัดแบบเดิมหยุด · นาฬิกาปลุก วันสำคัญ และสิ่งที่ต้องทำในสัปดาห์ยังเตือนเหมือนเดิม · อยากให้เตือนก่อนนัด 1 ชม. ตั้งปลุกที่นัดนั้นได้</p>
+    </div>
+    <div class="ig-set-row ig-set-dev"><span><b>แจ้งเตือนบนเครื่องนี้</b><small>${dev[0]}</small></span>${dev[1] ? '<button type="button" class="ig-chip" id="ngPush">เปิด</button>' : ''}</div>
+    <button type="button" class="ig-set-btn" id="ngTest">ลองให้ทักตอนนี้</button>
+    ${aiChat.msgs.length ? '<button type="button" class="ig-set-btn danger" id="aiNew">ล้างแชท (ของที่บันทึกลงตารางแล้วยังอยู่)</button>' : ''}
+    <button type="button" class="save" id="ngDone">เสร็จ</button>`);
+  const sb = $('#sheetBody'), tg = (id, key, after) => { const b = sb.querySelector('#' + id); b.onclick = () => { const v = !b.classList.contains('on'); b.classList.toggle('on', v); b.setAttribute('aria-checked', v); nudgeSet({ [key]: v }); if (after) after(v); }; };
+  tg('ngOn', 'on', (v) => { sb.querySelector('#ngWrap').classList.toggle('hidden', !v); fire(v ? 'เปิดแล้ว ✓' : 'ปิดแล้ว', v ? 'AI จะทักมาตามเวลา — แจ้งเตือนการบ้าน/สอบ/นัดแบบเดิมหยุด' : 'กลับไปใช้แจ้งเตือนการบ้าน/สอบ/นัดแบบเดิม'); });
+  tg('ngMorningOn', 'morningOn'); tg('ngEveningOn', 'eveningOn'); tg('ngWeeklyOn', 'weeklyOn');
+  sb.querySelector('#ngMorning').onchange = (e) => nudgeSet({ morning: e.target.value });
+  sb.querySelector('#ngEvening').onchange = (e) => nudgeSet({ evening: e.target.value });
+  const pb = sb.querySelector('#ngPush'); if (pb) pb.onclick = () => enablePush();
+  sb.querySelector('#ngTest').onclick = aiNudgeTest;
+  const nw = sb.querySelector('#aiNew'); if (nw) nw.onclick = () => askConfirm('ล้างแชทนี้? (ของที่บันทึกลงตารางแล้วยังอยู่)', 'ล้างแชท', () => { aiChat = { msgs: [], api: [], snap: '', nudgeSeen: Date.now() }; aiState = ''; aiSave(); closeSheet(); renderAI(); });
+  sb.querySelector('#ngDone').onclick = closeSheet;
+}
+const NUDGE_ERR = { not_configured: 'เซิร์ฟเวอร์ยังไม่ได้ตั้ง AI_CODES — ดู worker/README.md', not_allowed: 'รหัสซิงค์นี้ยังไม่ได้อยู่ใน AI_CODES ของเซิร์ฟเวอร์', rate_limited: 'วันนี้ใช้ครบโควตาแล้ว', origin: 'ต้องเปิดจากเว็บของแอป' };
+async function aiNudgeTest() {
+  const code = getSyncCode(); if (!code) return warn('ต้องตั้งค่าซิงค์ก่อน (ปุ่มเมฆในแอปตาราง)');
+  closeSheet();
+  try {
+    if (window.__aiNudgeMock) await window.__aiNudgeMock(code);
+    else {
+      const r = await fetch(AI_URL + '/nudge', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }) });
+      const j = await r.json().catch(() => ({ error: 'bad_response' }));
+      if (!j.ok) return warn(NUDGE_ERR[j.error] || 'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง');
+    }
+    fire('ส่งแล้ว ✓', 'ข้อความจะขึ้นในแชทภายในไม่กี่วินาที');
+  } catch (e) { warn('ส่งไม่ออก — เช็กเน็ตแล้วลองใหม่'); }
+}
+
+/* ---------- จุดแจ้งข้อความใหม่ + เด้งในแอปเมื่อมีข้อความใหม่ระหว่างเปิดหน้าอื่น ---------- */
+let aiKnown = null;
+function aiBadge() {
+  const n = aiUnread().length, b = document.getElementById('aiBtn');
+  if (b) { b.classList.toggle('has-new', n > 0); b.setAttribute('aria-label', n ? `ผู้ช่วย AI (ข้อความใหม่ ${n})` : 'ผู้ช่วย AI'); }
+  const ids = aiNudges().map((x) => x.id);
+  if (aiKnown) aiUnread().filter((x) => !aiKnown.has(x.id) && +x.ts > Date.now() - 10 * 60e3).forEach((x) => { if (!aiThreadVisible() && !(IG_APP && document.visibilityState === 'visible')) fire('ตารางของฉัน · ' + (NUDGE_TAG[x.slot] || 'ข้อความใหม่'), String(x.text).split('\n')[0].slice(0, 90)); });
+  if (ids.length || Store.__cloud) aiKnown = new Set(ids);
+}
+Store.subscribe(() => { if (curTab !== 'ai') aiBadge(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && curTab === 'ai') renderAI(); });
+const aiBtn = document.getElementById('aiBtn'); if (aiBtn) aiBtn.onclick = () => switchTab('ai');
+window.addEventListener('online', () => { if (aiState === 'offline') { aiState = ''; if (curTab === 'ai') renderAI(); } });
+// แอปแชท (/ai/): เปิดมาที่หน้ารวมแชท (หรือห้องที่ลิงก์บอก เช่น #planner จากแจ้งเตือน)
+if (IG_APP) { document.body.classList.add('ai-app'); switchTab('ai'); }
+aiBadge();
 
 Store.subscribe(renderAll);
 refreshBell();

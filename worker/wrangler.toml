@@ -1,0 +1,29 @@
+# เซิร์ฟเวอร์ของ my-planner (Cloudflare Workers — แพ็กเกจฟรีพอ)
+#   1) ปลุกตอนปิดแอป: ทำงานทุกนาที (alarm-worker.js)
+#   2) ผู้ช่วย AI: POST https://planner-alarm.<subdomain>.workers.dev/ai (ai.js)
+name = "planner-alarm"
+main = "alarm-worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+# เก็บ log ไว้ดูในหน้า Cloudflare
+[observability]
+enabled = true
+
+# ทำงานทุกนาที
+[triggers]
+crons = ["* * * * *"]
+
+# นับจำนวนครั้งที่ใช้ AI ต่อวัน (กันค่าใช้จ่ายบานปลาย)
+[[kv_namespaces]]
+binding = "AI_KV"
+id = "ae77089789094da7a5d4b27c2778c0e1"
+
+[vars]
+AI_DAILY_LIMIT = "40"
+
+# ความลับ (ไม่อยู่ในไฟล์นี้ ตั้งด้วยคำสั่งใน README.md):
+#   FCM_SERVICE_ACCOUNT = กุญแจ Firebase (ปลุก)
+#   ANTHROPIC_API_KEY   = API key ของ Anthropic (AI)
+#   AI_CODES            = รหัสซิงค์ที่อนุญาตให้ใช้ AI (คั่นด้วยจุลภาค)

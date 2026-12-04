@@ -1,7 +1,8 @@
 /* ตัวส่ง push แจ้งเตือน — รันโดย GitHub Actions ตามรอบเวลา
    เตือน: การบ้าน / สอบ / นัด (ตามเวลา) + วันสำคัญ (3วัน/1วัน/วันนั้น) + สิ่งที่ต้องทำภายในสัปดาห์ (ทุกเย็น)
    ส่งครั้งเดียวต่อ (รายการ × ระยะเตือน) โดยจดไว้ใน _pushlog กันส่งซ้ำ
-   ใช้เวลาไทย (UTC+7) ในการตัดสินวัน/ช่วงเช้า-เย็น */
+   ใช้เวลาไทย (UTC+7) ในการตัดสินวัน/ช่วงเช้า-เย็น
+   บัญชีที่เปิด "ให้ AI ทักมา" (prefs/ainudge.on) → ไม่ส่งเตือนการบ้าน/สอบ/นัด (เซิร์ฟเวอร์ AI ทักแทน) แต่ยังเตือนวันสำคัญ + สิ่งที่ต้องทำในสัปดาห์ */
 
 const admin = require('firebase-admin');
 
@@ -74,8 +75,10 @@ function nextOccurTS(o) {
     let tokens = tokSnap.docs.map((d) => d.id);
     if (!tokens.length) continue;
 
-    // ===== การบ้าน / สอบ / นัด (ตามเวลา) =====
-    for (const coll of ['homework', 'exams', 'appts']) {
+    // ===== การบ้าน / สอบ / นัด (ตามเวลา) — ข้ามถ้าให้ AI ทักแทน =====
+    const nudge = await sp.collection('prefs').doc('ainudge').get().catch(() => null);
+    const aiTakesOver = !!(nudge && nudge.exists && nudge.data().on);
+    for (const coll of aiTakesOver ? [] : ['homework', 'exams', 'appts']) {
       const snap = await sp.collection(coll).get();
       for (const doc of snap.docs) {
         const it = doc.data();

@@ -1,0 +1,4 @@
+worker/node_modules/
+worker/.wrangler/
+worker/package-lock.json
+notify/node_modules/

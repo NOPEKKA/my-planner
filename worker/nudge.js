@@ -4,9 +4,11 @@
    - คืนวันอาทิตย์ 20:00: สรุปสัปดาห์ + สัปดาห์หน้ามีอะไร
    ตั้งค่าในแอป: spaces/{code}/prefs/ainudge  { kind:'ainudge', on, morning, morningOn, evening, eveningOn, weeklyOn }
    ผล: spaces/{code}/ainudges/{id} (แอปโชว์ในแชท) + push ไปเครื่องที่เปิดแจ้งเตือนไว้
-   ข้อความเขียนโดย Claude Haiku เฉพาะรหัสใน AI_CODES (มี API key) — ไม่งั้น/เรียกไม่สำเร็จ ใช้ข้อความสำเร็จรูป (เตือนไม่หายแน่นอน) */
+   ข้อความเขียนโดย Claude Haiku เฉพาะรหัสใน AI_CODES (มี API key)
+   ไม่มี key แต่คอมที่จับคู่ไว้เปิดอยู่ (DeskLayer → aibridge, ดู _aibridge/beat): เขียนเอกสาร status 'wait' + ข้อเท็จจริง → คอมเขียนข้อความให้ (ready) ภายใน ~50 วิ
+   ไม่งั้น/เรียกไม่สำเร็จ ใช้ข้อความสำเร็จรูป (เตือนไม่หายแน่นอน) */
 import Anthropic from '@anthropic-ai/sdk';
-import { queryGroup, listColl, putDoc, codeOf, spacePath, decodeDoc } from './firestore.js';
+import { queryGroup, listColl, putDoc, getDoc, codeOf, spacePath, decodeDoc } from './firestore.js';
 
 export const NUDGE_MODEL = 'claude-haiku-5-5';
 const BKK = 7 * 3600e3, DAY = 864e5;
@@ -62,9 +64,10 @@ export function buildFacts(slot, data, t) {
   if (slot === 'weekly') {
     const days7 = [...Array(7)].map((_, i) => addDays(today, i - 6));
     const habits = D.habits.filter((h) => h.active !== false).map((h) => {
-      const done = days7.filter((d) => +((h.log || {})[d]) > 0).length;
-      const target = h.freq === 'week' ? Math.min(7, +h.perWeek || 3) : days7.filter((d) => (h.days || []).map(Number).includes(dowOf(d))).length;
-      return { title: h.title, done, target };
+      const wg = h.counted && h.freq === 'week' ? Math.max(1, Math.min(999, +h.weekGoal || +h.perWeek || 7)) : 0;   // นับครั้ง: เป้าเป็นจำนวนต่อสัปดาห์
+      const done = wg ? days7.reduce((n, d) => n + (+((h.log || {})[d]) || 0), 0) : days7.filter((d) => +((h.log || {})[d]) > 0).length;
+      const target = wg || (h.freq === 'week' ? Math.min(7, +h.perWeek || 3) : days7.filter((d) => (h.days || []).map(Number).includes(dowOf(d))).length);
+      return { title: h.title, done, target, unit: wg ? String(h.unit || '').trim() || 'ครั้ง' : 'วัน' };
     });
     const next = (n) => { const lo = addDays(today, 1), hi = addDays(today, n); return (x) => x >= lo && x <= hi; };
     const in7 = next(7), byAt = (k) => (x, y) => String(x[k]).localeCompare(String(y[k]));
@@ -119,7 +122,7 @@ export function templateText(f) {
   } else if (f.slot === 'weekly') {
     L.push(`สรุปสัปดาห์นี้ 📊`);
     L.push(`• การบ้านเสร็จ ${f.homework_done} ชิ้น · ค้าง ${f.homework_open} ชิ้น`);
-    f.habits.slice(0, 3).forEach((h) => L.push(`• ${h.title} ${h.done}/${h.target} วัน`));
+    f.habits.slice(0, 3).forEach((h) => L.push(`• ${h.title} ${h.done}/${h.target} ${h.unit || 'วัน'}`));
     const n = f.next_week;
     if (n.exams.length || n.homework_due.length || n.appts.length) {
       L.push('สัปดาห์หน้า:');
@@ -149,6 +152,23 @@ export async function composeAI(env, facts, f) {
   return res.content.filter((b) => b.type === 'text').map((b) => b.text).join('').trim().slice(0, 1200);
 }
 
+/* ---------- คอมที่จับคู่ไว้ (ฟรี: ใช้ Claude ที่ล็อกอินบนคอม) ---------- */
+export const PC_FRESH = 25 * 60e3;   // คอมเขียน beat ทุก 10 นาที
+export async function pcFresh(path, H, f, now) {
+  try { const d = await getDoc(`${path}/_aibridge/beat`, H, f); return !!d && d.on !== false && now - (+d.lastSeen || 0) < PC_FRESH; } catch (e) { return false; }
+}
+// เขียน "รอคอม" แล้วดูทุก step ms (สูงสุด tries ครั้ง) ว่าคอมเขียนข้อความให้หรือยัง · ได้ = ข้อความ, ไม่ได้ = ''
+export async function pcCompose(url, doc, facts, H, f, o = {}) {
+  await putDoc(url, { ...doc, status: 'wait', facts: JSON.stringify(facts) }, H, f);
+  const step = o.step ?? 5000, tries = o.tries ?? 10;
+  for (let i = 0; i < tries; i++) {
+    await new Promise((r) => setTimeout(r, step));
+    const d = await getDoc(url, H, f).catch(() => null);
+    if (d && d.status === 'ready' && d.text) return String(d.text).slice(0, 1200);
+  }
+  return '';
+}
+
 export const aiAllowed = (env, code) => !!env.ANTHROPIC_API_KEY && String(env.AI_CODES || '').split(/[\s,]+/).filter(Boolean).includes(code);
 
 /* ---------- ส่ง 1 ข้อความ: อ่านตาราง → เขียนข้อความ → เก็บในแชท → push ---------- */
@@ -165,9 +185,13 @@ export async function sendNudge(env, ctx, code, slot, when, { test = false } = {
   const facts = buildFacts(test ? 'test' : slot, data, when);
   if (!facts) return { id, skipped: 'empty' };
   let text = '', by = 'template';
+  const doc = { slot: test ? 'test' : slot, ts: when, at: new Date(when).toISOString(), read: false, chips: chipsFor(facts) }, url = `${path}/ainudges/${id}`;
   if (aiAllowed(env, code)) { try { text = await composeAI(env, facts, ctx.aiFetch); if (text) by = 'ai'; } catch (e) { console.log('nudge AI', String(e).slice(0, 200)); } }
+  else if (await pcFresh(path, H, f, when)) {
+    try { text = await pcCompose(url, { ...doc, text: templateText(facts), by: 'template' }, facts, H, f, ctx.pcWait); if (text) by = 'pc'; } catch (e) { console.log('nudge PC', String(e).slice(0, 200)); }
+  }
   if (!text) text = templateText(facts);
-  await putDoc(`${path}/ainudges/${id}`, { text, slot: test ? 'test' : slot, ts: when, at: new Date(when).toISOString(), read: false, chips: chipsFor(facts), by }, H, f);
+  await putDoc(url, { text, ...doc, by, status: 'sent' }, H, f);
   // push ไปทุกเครื่องที่เปิดแจ้งเตือน (ยกเว้นเครื่องที่ปิด "ข้อความจาก AI")
   let sent = 0;
   const toks = (await listColl(path, '_pushtokens', H, f)).filter((d) => d.ai !== false).map((d) => d.id);

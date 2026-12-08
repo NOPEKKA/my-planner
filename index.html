@@ -1046,6 +1046,7 @@
   .ig-tag { font-size: .72rem; font-weight: 600; color: var(--ink-soft); margin: 4px 0 -2px 6px; }
   .ig-col .ai-card { width: min(100%, 26rem); }
   .ig-sys { align-self: center; text-align: center; color: var(--over); font-size: .84rem; margin: 8px 0; max-width: 30rem; }
+  .ig-sys.wait { color: var(--ink-soft); }
   .ig-sys.card { color: var(--ink); background: var(--field); border-radius: 18px; padding: 14px 16px; display: grid; gap: 6px; justify-items: center; }
   .ig-sys.card p { margin: 0; color: var(--ink-soft); line-height: 1.55; font-size: .86rem; }
   .ig-seen { align-self: flex-end; color: var(--ink-faint); font-size: .72rem; margin: -4px 4px 6px; }
@@ -1085,6 +1086,66 @@
   /* แอปแชท: ซ่อนแอปตาราง (โชว์เฉพาะแชท) */
   .ai-app .shell, .ai-app .tabs, .ai-app #fab { display: none !important; }
   body:has(#view-ai.active) #fab { display: none !important; }   /* ปุ่ม + ลอยทับช่องพิมพ์ในมือถือ */
+  /* ===== รอบ 14 ===== */
+  /* หน้าสัปดาห์บนมือถือ: ดูทีละวัน */
+  .wd { display: grid; gap: 12px; }
+  .wd-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; background: var(--card); border: 1px solid var(--card-edge);
+              border-radius: 18px; padding: 6px; box-shadow: var(--shadow); }
+  .wd-d { border: 0; background: none; border-radius: 13px; padding: 7px 0 6px; display: grid; justify-items: center; gap: 1px; color: var(--ink); font: inherit; cursor: pointer; min-width: 0; }
+  .wd-d small { font-size: .7rem; color: var(--ink-soft); }
+  .wd-d b { font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.25; }
+  .wd-d.today b { color: var(--primary-deep); }
+  .wd-d.on { background: var(--primary); color: #fff; }
+  .wd-d.on small, .wd-d.on.today b { color: #fff; }
+  .wd-dots { display: flex; gap: 3px; height: 5px; }
+  .wd-dots i { width: 5px; height: 5px; border-radius: 50%; }
+  .wd-d.on .wd-dots i { box-shadow: 0 0 0 1px #fff; }
+  .wd-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 2px 4px 0; }
+  .wd-head b { font-family: var(--display); font-weight: 500; font-size: 1.1rem; }
+  .wd-head span { font-size: .8rem; color: var(--ink-soft); }
+  .wd-list { display: grid; gap: 8px; min-height: 140px; align-content: start; }
+  .wd-it { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 12px; align-items: stretch; text-align: left; font: inherit; color: var(--ink);
+           background: var(--card); border: 1px solid var(--card-edge); border-radius: 16px; padding: 11px 13px 11px 12px; box-shadow: var(--shadow); cursor: pointer; }
+  .wd-it:active { transform: scale(.99); }
+  .wd-t { display: grid; align-content: start; gap: 1px; font-variant-numeric: tabular-nums; }
+  .wd-t b { font-size: .95rem; font-weight: 600; }
+  .wd-t small { font-size: .75rem; color: var(--ink-faint); }
+  .wd-b { display: grid; align-content: start; gap: 3px; min-width: 0; border-left: 4px solid var(--c); padding-left: 11px; }
+  .wd-b > b { font-size: .98rem; font-weight: 600; overflow-wrap: anywhere; }
+  .wd-b > small { font-size: .8rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+  .wd-b .exam-tag { justify-self: start; background: linear-gradient(135deg, var(--exam-a), var(--exam-b)); color: var(--on-exam); font-size: .7rem; font-weight: 700;
+                    border-radius: 20px; padding: 2px 9px; margin-top: 2px; }
+  .wd-it.done { opacity: .55; }
+  .wd-it.is-exam { background: color-mix(in srgb, var(--exam) 10%, var(--card)); }
+  .wd-it.is-exam .wd-b > b { color: var(--exam); }
+  .wd-it.has-exam { box-shadow: inset 0 0 0 2px var(--exam), var(--shadow); }
+  .wd-it.cur { border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 35%, transparent), var(--shadow); }
+  .wd-cur { justify-self: start; font-size: .7rem; font-weight: 700; color: var(--primary-deep); background: color-mix(in srgb, var(--primary) 14%, var(--card)); border-radius: 20px; padding: 1px 8px; }
+  .wd-now { display: flex; align-items: center; gap: 8px; color: var(--exam); font-size: .74rem; font-weight: 700; }
+  .wd-now::before, .wd-now::after { content: ''; height: 2px; background: var(--exam); border-radius: 2px; }
+  .wd-now::before { width: 10px; } .wd-now::after { flex: 1; }
+  .wd-empty { text-align: center; color: var(--ink-soft); padding: 28px 8px; background: var(--card); border: 1px dashed var(--line-strong); border-radius: 16px; }
+  .cal-head button.wk-mode { width: auto; border-radius: 20px; padding: 0 12px; gap: 6px; display: inline-flex; align-items: center; font-size: .8rem; font-weight: 600; color: var(--ink); }
+
+  /* โปรเจกต์ ทำเรื่อยๆ */
+  .proj-card.og .og-ideas { margin: 10px 0 0; padding: 10px 0 0 18px; border-top: 1px solid var(--line); display: grid; gap: 4px; font-size: .86rem; color: var(--ink); }
+  .proj-card.og .og-ideas li { overflow-wrap: anywhere; word-break: break-word; }
+  .proj-card.og .og-ideas li::marker { color: var(--c-habit); }
+  .og-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; margin-top: 10px; font-size: .78rem; color: var(--ink-soft); }
+  .og-foot span { white-space: nowrap; }
+  .og-foot b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .og-add { border: 0; background: color-mix(in srgb, var(--c-habit) 14%, var(--card)); color: var(--c-habit); font: inherit; font-weight: 700; font-size: .8rem; border-radius: 20px; padding: 5px 12px; cursor: pointer; white-space: nowrap; }
+  .idea-item.og { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: start; }
+  .idea-item.og .idea-btns { grid-column: 2; }
+  .idea-tick { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line-strong); background: none; color: transparent; display: grid; place-items: center; padding: 0; cursor: pointer; margin-top: -2px; }
+  .idea-tick svg { width: 16px; height: 16px; }
+  .idea-tick.on { background: var(--c-habit); border-color: var(--c-habit); color: #fff; }
+  .idea-item.og.done .idea-text { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--ink-faint); }
+  .idea-sec { font-size: .8rem; font-weight: 700; color: var(--ink-soft); margin: 16px 2px 8px; }
+  .proj-seg button { padding-inline: 8px; }
+  .ig-set-pc { border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 4px; }
+  .ig-set-pc .ig-chip { white-space: nowrap; }
+  .ig-sys-a { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
   .st-ready .hx { border: none; background: none; color: inherit; opacity: .6; padding: 4px 6px; flex: none; }
   #syncBtn { position: relative; }
   .bell.offline { background: var(--amber-soft); color: var(--soon-ink); }
@@ -1184,7 +1245,7 @@
     .cc.done { text-decoration: line-through; opacity: .6; }
     .cc.more { background: none; color: var(--ink-soft); padding-left: 2px; }
     .proj-seg { display: none; }
-    .proj-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    .proj-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
     .proj-col { display: block; background: color-mix(in srgb, var(--field) 50%, var(--paper)); border-radius: 18px; padding: 12px 10px; min-height: 180px; }
     .proj-col-head { display: flex; }
     .cal-right > .cal-day-head:first-child { margin-top: 6px; }
@@ -1336,7 +1397,7 @@ const FIREBASE_CONFIG = {
 };
 */
 
-const COLLS = ['classes','routines','homework','appts','exams','projects','notes','occasions','topics','habits','prefs','ainudges'];
+const COLLS = ['classes','routines','homework','appts','exams','projects','notes','occasions','topics','habits','prefs','ainudges','aiq'];   // aiq = คำถามที่รอคอมตอบ
 /* ===== ② Push: วาง "Web Push certificate (VAPID key)" จาก Firebase Console ตรงนี้ (เว้นไว้ = ไม่เปิด push) ===== */
 const VAPID_KEY = 'BKbKwJGd7RSN5uwIkxQ96ANkSv7Ut1SoQb3qnwPb5aieHgtZR4aQKFMsocEcE3X-kYtDAfFwefjVuMYonsuhls4';
 const SYNC_CODE_KEY = 'planner.syncCode';
@@ -2127,11 +2188,14 @@ function buildWeekGrid(types, extraChrome, showLegend, rerender) {
   const a=days[0], b=days[6];
   const range = a.getMonth()===b.getMonth() ? `${a.getDate()}–${b.getDate()} ${TH_MON[b.getMonth()]}`
                 : `${a.getDate()} ${TH_MON[a.getMonth()]} – ${b.getDate()} ${TH_MON[b.getMonth()]}`;
-  const swap=el('button','', SWAP_ICON); swap.title='สลับแกน เวลา/วัน';
-  swap.onclick=()=>{ weekOrient = weekOrient==='dayRows' ? 'timeRows' : 'dayRows'; rerender(); };
-  const tb=el('button','','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/></svg>'); tb.title='สัปดาห์นี้'; tb.onclick=()=>{ weekStart=mondayOf(new Date()); rerender(); };
+  const phone = wkPhone() && types.length > 1, dayMode = phone && weekView === 'day';   // เฉพาะหน้าสัปดาห์ (หน้าตารางเรียนมีรายวันของตัวเองอยู่แล้ว)
+  const swap=el('button', phone ? 'wk-mode' : '', phone ? (dayMode ? GRID_ICON + 'ทั้งสัปดาห์' : DAY_ICON + 'ทีละวัน') : SWAP_ICON);
+  swap.title = phone ? (dayMode ? 'ดูตารางทั้งสัปดาห์' : 'ดูทีละวัน') : 'สลับแกน เวลา/วัน';
+  swap.onclick = phone ? () => weekSetView(dayMode ? 'grid' : 'day', rerender) : () => { weekOrient = weekOrient==='dayRows' ? 'timeRows' : 'dayRows'; rerender(); };
+  const tb=el('button','','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/></svg>'); tb.title = dayMode ? 'วันนี้' : 'สัปดาห์นี้'; tb.onclick=()=>{ weekStart=mondayOf(new Date()); weekDayIdx = null; rerender(); };
   head.append(prev, el('div','mo', range), next, swap, tb);
   container.appendChild(head);
+  if (dayMode) { container.appendChild(weekDayView(days, perDay, rerender)); return container; }
 
   if (showLegend) {
     const legend = el('div','wk-legend');
@@ -2214,12 +2278,100 @@ function buildWeekGrid(types, extraChrome, showLegend, rerender) {
   return container;
 }
 function toH(t){ const [h,m]=t.split(':').map(Number); return h + m/60; }
+/* ===================== รอบ 14 ===================== */
+/* ---------- หน้าสัปดาห์บนมือถือ: ดูทีละวัน + แถบ 7 วัน (ปัดซ้าย-ขวาเปลี่ยนวัน) ---------- */
+let weekView = (() => { try { return localStorage.getItem('planner.weekView') || 'day'; } catch (e) { return 'day'; } })();
+let weekDayIdx = null;   // 0 = จันทร์ … 6 = อาทิตย์ · null = วันนี้ (ถ้าอยู่ในสัปดาห์ที่ดู) ไม่งั้นจันทร์
+const wkPhone = () => !!(window.matchMedia && matchMedia('(max-width: 699px)').matches);
+const wkHM = (x) => { let h = Math.floor(x + 1e-6), m = Math.round((x - h) * 60); if (m === 60) { h++; m = 0; } return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`; };
+const DAY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M8 14h8M8 17h5"/></svg>';
+const GRID_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11M15 9v11"/></svg>';
+function weekSetView(v, rerender) { weekView = v; try { localStorage.setItem('planner.weekView', v); } catch (e) {} rerender(); }
+function weekPickIdx(days) {
+  if (weekDayIdx != null) return Math.max(0, Math.min(6, weekDayIdx));
+  const t = days.findIndex((d) => sameYMD(d, new Date()));
+  return t >= 0 ? t : 0;
+}
+function weekDayView(days, perDay, rerender) {
+  const box = el('div', 'wd');
+  const idx = weekPickIdx(days), day = days[idx], items = perDay[idx].slice().sort((a, b) => a.s - b.s || a.e - b.e);
+  const today = new Date(), isToday = sameYMD(day, today);
+  const go = (i) => {
+    if (i < 0) { weekStart = new Date(weekStart); weekStart.setDate(weekStart.getDate() - 7); i = 6; }
+    else if (i > 6) { weekStart = new Date(weekStart); weekStart.setDate(weekStart.getDate() + 7); i = 0; }
+    weekDayIdx = i; rerender();
+  };
+  // แถบ 7 วัน
+  const strip = el('div', 'wd-strip'); strip.setAttribute('role', 'tablist');
+  days.forEach((d, i) => {
+    const n = perDay[i].length, cols = [...new Set(perDay[i].map((it) => it.color))].slice(0, 3);
+    const b = el('button', 'wd-d' + (i === idx ? ' on' : '') + (sameYMD(d, today) ? ' today' : ''),
+      `<small>${TH_DAY_S[d.getDay()]}</small><b>${d.getDate()}</b><span class="wd-dots">${cols.map((c) => `<i style="background:${c}"></i>`).join('')}</span>`);
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === idx);
+    b.setAttribute('aria-label', `${TH_DAY[d.getDay()]} ${d.getDate()} ${TH_MON[d.getMonth()]} · ${n ? n + ' รายการ' : 'ว่าง'}`);
+    b.onclick = () => go(i);
+    strip.appendChild(b);
+  });
+  box.appendChild(strip);
+  box.appendChild(el('div', 'wd-head', `<b>${isToday ? 'วันนี้ · ' : ''}${TH_DAY[day.getDay()]} ${day.getDate()} ${TH_MON[day.getMonth()]}</b><span>${items.length ? items.length + ' รายการ' : ''}</span>`));
+  // รายการของวัน เรียงตามเวลา
+  const list = el('div', 'wd-list');
+  if (!items.length) list.appendChild(el('div', 'wd-empty', isToday ? '✨ วันนี้ว่าง ไม่มีเรียน/นัด' : '✨ ว่างทั้งวัน'));
+  const nowH = today.getHours() + today.getMinutes() / 60;
+  let nowPut = !isToday;
+  items.forEach((it) => {
+    if (!nowPut && it.s > nowH) { list.appendChild(el('div', 'wd-now', `<span>ตอนนี้ ${wkHM(nowH)}</span>`)); nowPut = true; }
+    const cur = isToday && it.s <= nowH && nowH < it.e;
+    const b = el('button', 'wd-it' + (it.done ? ' done' : '') + (it.data[0] === 'exams' ? ' is-exam' : '') + (it.exam ? ' has-exam' : '') + (cur ? ' cur' : ''));
+    b.type = 'button'; b.style.setProperty('--c', it.color);
+    b.innerHTML = `<span class="wd-t"><b>${wkHM(it.s)}</b><small>${wkHM(it.e)}</small></span><span class="wd-b"><b>${it.title}</b><small>${it.sub}</small>${it.exam ? `<span class="exam-tag">📝 สอบ ${it.examTime || ''}</span>` : ''}${cur ? '<span class="wd-cur">กำลังเกิดขึ้น</span>' : ''}</span>`;
+    b.onclick = () => it.exam ? openSheet('exams', it.examData[1]) : it.data[0] === 'habits' ? openHabitSheet(it.data[1]) : openSheet(it.data[0], it.data[1]);
+    list.appendChild(b);
+  });
+  if (!nowPut && items.length) list.appendChild(el('div', 'wd-now', `<span>ตอนนี้ ${wkHM(nowH)}</span>`));
+  // ปัดซ้าย-ขวา = วันถัดไป/ก่อนหน้า
+  let sx = 0, sy = 0, st = 0;
+  list.addEventListener('touchstart', (e) => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
+  list.addEventListener('touchend', (e) => {
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 45 && Date.now() - st < 700) go(idx + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  box.appendChild(list);
+  return box;
+}
+
+/* ---------- โปรเจกต์ "ทำเรื่อยๆ": การ์ดที่จดไอเดียต่อได้ไม่มีวันจบ ---------- */
+function projOngoingCard(card, p, ideas, q) {
+  const open = ideas.filter((x) => !x.done), done = ideas.filter((x) => x.done);
+  const shown = (q ? open.filter((x) => matchQ(q, x.text)) : []).concat(open.slice().reverse()).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3);
+  if (shown.length) {
+    const ul = el('ul', 'og-ideas');
+    ul.innerHTML = shown.map((x) => `<li>${linkifyNote(x.text)}</li>`).join('');
+    card.appendChild(ul);
+  } else card.appendChild(el('div', 'plast', `<span style="color:var(--ink-soft)">${ideas.length ? 'ทำครบทุกไอเดียแล้ว — จดเพิ่มได้เรื่อยๆ' : 'ยังไม่มีไอเดีย — แตะ + เพื่อจด'}</span>`));
+  const foot = el('div', 'og-foot');
+  foot.innerHTML = `<span>ยังไม่ทำ <b>${open.length}</b> · ทำแล้ว <b>${done.length}</b></span>`;
+  const add = el('button', 'og-add', '+ ไอเดีย'); add.type = 'button';
+  add.onclick = (e) => { e.stopPropagation(); openProjectSheet(p.id, true); };
+  foot.appendChild(add);
+  card.appendChild(foot);
+  card.classList.add('og');
+  card.onclick = () => openProjectSheet(p.id);
+  return card;
+}
+
+/* ---------- นิสัยแบบนับครั้ง: ป้าย "สัปดาห์นี้ a/b" ---------- */
+function habitWkPill(h, d) {
+  const [a, b] = habitWeekProg(h, d), wg = habitWeekGoal(h);
+  return `<span class="pill hb-wk${a >= b ? ' full' : ''}">สัปดาห์นี้ ${a}/${b}${wg ? ' ' + esc(habitUnit(h)) : ''}</span>`;
+}
+
 
 function renderWeekTab(){
   const box = $('#weekContent'); box.innerHTML = '';
   const act = habitsActive(), timed = act.some(h => h.time);
   // มีนิสัย → ย่อตารางเวลาลงให้เห็นตารางติ๊กนิสัยด้านล่างโดยไม่ต้องเลื่อน (เท่าที่ทำได้)
-  const extra = 262 + (act.length ? Math.min(360, 110 + 52 * act.length) : 0);
+  const extra = 262 + (act.length ? Math.min(360, 110 + 52 * act.length) : 0);   // (โหมดทีละวันบนมือถือไม่ใช้ค่านี้)
   box.appendChild(buildWeekGrid(['classes','routines','appts','exams', ...(timed ? ['habits'] : [])], extra, true, renderWeekTab));
   const days = [...Array(7)].map((_, i) => { const d = new Date(weekStart); d.setDate(weekStart.getDate() + i); return d; });
   const hs = habitWeekSection(days); if (hs) box.appendChild(hs);
@@ -2299,7 +2451,7 @@ function renderAppt() {
 }
 
 /* ---------- โปรเจกต์ ---------- */
-const PSTAT = { idea:['idea','💡 ไอเดีย'], doing:['doing','🔨 กำลังทำ'], done:['done','✅ เสร็จ'] };
+const PSTAT = { idea:['idea','💡 ไอเดีย'], doing:['doing','🔨 กำลังทำ'], done:['done','✅ เสร็จ'], ongoing:['ongoing','♾️ ทำเรื่อยๆ'] };
 let projQuery = '';
 function renderProj() {
   const box = $('#projContent'); const focus = keepFocus('projSearch'); box.innerHTML = '';
@@ -2311,7 +2463,8 @@ function renderProj() {
 }
 // กลุ่มโปรเจกต์: มือถือ = แถบสลับทีละกลุ่ม · คอม = 3 คอลัมน์เรียงกัน
 const PGROUPS = [['idea','ไอเดีย','var(--routine)','ยังไม่มีไอเดีย','+ เพิ่มไอเดีย'], ['doing','กำลังทำ','var(--soon)','ยังไม่มีงานที่กำลังทำ','+ เพิ่มงานที่กำลังทำ'],
-                 ['done','เสร็จแล้ว','var(--primary)','ยังไม่มีงานที่เสร็จ','+ เพิ่มงานที่เสร็จแล้ว']];
+                 ['done','เสร็จแล้ว','var(--primary)','ยังไม่มีงานที่เสร็จ','+ เพิ่มงานที่เสร็จแล้ว'],
+                 ['ongoing','ทำเรื่อยๆ','var(--c-habit)','เรื่องที่ไม่มีวันเสร็จ — จดไอเดียเพิ่มไปเรื่อยๆ','+ เพิ่มเรื่องที่ทำเรื่อยๆ']];
 let projCol = (() => { try { return localStorage.getItem('planner.projCol') || 'doing'; } catch { return 'doing'; } })();
 const projGroupOf = p => PSTAT[p.status] ? p.status : 'idea';
 function renderProjList() {
@@ -2359,6 +2512,7 @@ function projCard(p, q, inBoard) {
   if (!inBoard) head.appendChild(el('span','pstat '+k, l));   // ในคอลัมน์รู้สถานะอยู่แล้ว
   card.appendChild(head);
   if (p.note) card.appendChild(el('div','pnote', esc(p.note)));
+  if (projGroupOf(p) === 'ongoing') return projOngoingCard(card, p, ideas, q);
   if (ideas.length){
     // ตอนค้นหา: โชว์บันทึกล่าสุดที่ตรงคำค้น แทนบันทึกล่าสุด
     const last = (q && [...ideas].reverse().find(x => matchQ(q, x.text))) || ideas[ideas.length-1];
@@ -2371,31 +2525,34 @@ function projCard(p, q, inBoard) {
   card.onclick = () => openProjectSheet(p.id);
   return card;
 }
-function openProjectSheet(id) {
+function openProjectSheet(id, focus) {
   const p = Store.all('projects').find(x=>x.id===id);
-  if (p) renderProjectSheet(p);
+  if (p) { renderProjectSheet(p); if (focus) { const i = $('#ideaInput'); if (i) i.focus(); } }
 }
 function renderProjectSheet(p, editIdx) {
   const id = p.id;
   const [k,l] = PSTAT[p.status] || PSTAT.idea;
   const noteArr = p.ideas || [];
-  const ideas = noteArr.slice().reverse();
+  const og = projGroupOf(p) === 'ongoing';   // ทำเรื่อยๆ: ติ๊กไอเดียที่ทำแล้ว · ยังไม่ทำอยู่บน ทำแล้วอยู่ล่าง
+  const ideas = noteArr.map((x, j) => ({ ...x, _j: j })).reverse().sort((a, b) => og ? (!!a.done - !!b.done) || (a.done ? String(b.doneAt || '').localeCompare(String(a.doneAt || '')) : 0) : 0);
   let h = `<h2 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap${p.color?';color:'+p.color:''}">${esc(p.title)}</h2>`;
   if (p.note) h += `<p class="sync-note">${esc(p.note)}</p>`;
   h += `<div class="seg" id="projStatusSeg" role="group" aria-label="สถานะ">${PGROUPS.map(([s]) =>
          `<button type="button" data-s="${s}" class="${projGroupOf(p) === s ? 'on' : ''}">${PSTAT[s][1]}</button>`).join('')}</div>`;
 
-  h += `<div class="idea-add"><textarea id="ideaInput" placeholder="สะสมไอเดีย / จดเพิ่ม / วางลิงก์ได้..." rows="2" maxlength="1000"></textarea><button id="ideaAdd">+ เพิ่มบันทึก</button></div>`;
+  h += og ? `<div class="idea-add"><textarea id="ideaInput" placeholder="ไอเดียใหม่… (กด Enter เพื่อเพิ่ม)" rows="2" maxlength="1000"></textarea><button id="ideaAdd">+ เพิ่มไอเดีย</button></div>`
+          : `<div class="idea-add"><textarea id="ideaInput" placeholder="สะสมไอเดีย / จดเพิ่ม / วางลิงก์ได้..." rows="2" maxlength="1000"></textarea><button id="ideaAdd">+ เพิ่มบันทึก</button></div>`;
   h += `<div id="ideaList">`;
-  if (!ideas.length) h += `<p class="sync-note" style="text-align:center;padding:18px 0">ยังไม่มีบันทึก — จดไอเดียหรือลิงก์ไว้ได้เลย</p>`;
+  if (!ideas.length) h += `<p class="sync-note" style="text-align:center;padding:18px 0">${og ? 'ยังไม่มีไอเดีย — จดไว้ก่อน ทำเมื่อไหร่ก็ติ๊ก' : 'ยังไม่มีบันทึก — จดไอเดียหรือลิงก์ไว้ได้เลย'}</p>`;
   ideas.forEach((u, i) => {
-    const realIdx = (noteArr.length-1) - i;
+    const realIdx = u._j;
+    if (og && u.done && !(i && ideas[i - 1].done)) h += `<p class="idea-sec">ทำแล้ว ${ideas.filter(x => x.done).length}</p>`;
     if (realIdx === editIdx) {
       h += `<div class="idea-item editing">
         <textarea class="inp idea-edit" rows="3">${esc(u.text)}</textarea>
         <div class="idea-btns"><button class="idea-cancel">ยกเลิก</button><button class="idea-save primary" data-i="${realIdx}">บันทึก</button></div></div>`;
     } else {
-      h += `<div class="idea-item">
+      h += `<div class="idea-item${og ? ' og' : ''}${og && u.done ? ' done' : ''}">${og ? `<button type="button" class="idea-tick${u.done ? ' on' : ''}" data-i="${realIdx}" aria-pressed="${!!u.done}" aria-label="${u.done ? 'ยังไม่ได้ทำ' : 'ทำแล้ว'}: ${attr(u.text.slice(0, 40))}">${tickSvg}</button>` : ''}
         <div class="idea-text">${linkifyNote(u.text)}</div>
         <div class="idea-btns"><button class="idea-edit-btn" data-i="${realIdx}">แก้ไข</button><button class="idea-del" data-i="${realIdx}">ลบ</button></div></div>`;
     }
@@ -2415,8 +2572,15 @@ function renderProjectSheet(p, editIdx) {
     const ideasNew = [...noteArr, { at:new Date().toISOString(), text:t }];
     Store.update('projects', id, { ideas: ideasNew });
     renderProjectSheet({ ...p, ideas: ideasNew });
+    if (og) { const i = $('#ideaInput'); if (i) i.focus(); }
   };
   $('#ideaAdd').onclick = addIdea;
+  if (og) $('#ideaInput').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); addIdea(); } });
+  $('#ideaList').querySelectorAll('.idea-tick').forEach(b => b.onclick = () => {
+    const j = +b.dataset.i, ideasNew = noteArr.map((x, k) => k === j ? { ...x, done: !x.done, doneAt: x.done ? '' : new Date().toISOString() } : x);
+    Store.update('projects', id, { ideas: ideasNew });
+    renderProjectSheet({ ...p, ideas: ideasNew });
+  });
 
   $('#ideaList').querySelectorAll('.idea-edit-btn').forEach(b => b.onclick = () => renderProjectSheet(p, +b.dataset.i));
   const cancel = $('#ideaList').querySelector('.idea-cancel'); if (cancel) cancel.onclick = () => renderProjectSheet(p);
@@ -3610,7 +3774,7 @@ function renderSheet(item) {
 }
 
 function fld(label, inner){ return `<label class="fld"><span>${label}</span>${inner}</label>`; }
-const STATUS = [['idea','💡 ไอเดีย'],['doing','🔨 กำลังทำ'],['done','✅ เสร็จแล้ว']];
+const STATUS = [['idea','💡 ไอเดีย'],['doing','🔨 กำลังทำ'],['done','✅ เสร็จแล้ว'],['ongoing','♾️ ทำเรื่อยๆ']];
 function statusPickHTML(){
   return `<div class="seg" id="statusPick">${STATUS.map(([k,l])=>`<button type="button" data-s="${k}" class="${sheetState.status===k?'on':''}">${l}</button>`).join('')}</div>`;
 }
@@ -4816,20 +4980,25 @@ const habitTotal = (h) => Object.values(h.log || {}).reduce((n, v) => n + (+v ||
 const habitGoal = (h) => habitCounted(h) ? Math.max(0, Math.min(99, +h.perDay || 0)) : 0;
 const habitFlex = (h) => h.freq === 'week';                                    // วันไหนก็ได้ในสัปดาห์
 const habitTarget = (h) => Math.max(1, Math.min(7, +h.perWeek || 3));
+// นับครั้ง + วันไหนก็ได้ = เป้าเป็น "จำนวนต่อสัปดาห์" (weekGoal) เช่น 14 เกม — วันไหนเล่นเยอะก็นับรวม เกินเป้าได้
+const habitWeekGoal = (h) => habitCounted(h) && h.freq === 'week' ? Math.max(1, Math.min(999, +h.weekGoal || +h.perWeek || 7)) : 0;
 const habitStarted = (h, d) => !h.startedAt || ymd(d) >= h.startedAt;
 const habitPlanned = (h, d) => !habitFlex(h) && (h.days || []).includes(d.getDay()) && habitStarted(h, d);   // ตามตาราง: วันที่กำหนด
 const habitWeekDays = (d) => { const m = mondayOf(d); return [...Array(7)].map((_, i) => { const x = new Date(m); x.setDate(m.getDate() + i); return x; }); };
 const habitWeekCount = (h, d) => habitWeekDays(d).filter((x) => habitDone(h, x) && habitStarted(h, x)).length;
+const habitWeekSum = (h, d) => habitWeekDays(d).reduce((n, x) => n + (habitStarted(h, x) ? habitN(h, x) : 0), 0);
+const habitWeekProg = (h, d) => habitWeekGoal(h) ? [habitWeekSum(h, d), habitWeekGoal(h)] : [habitWeekCount(h, d), habitTarget(h)];   // [ทำแล้ว, เป้า] ของสัปดาห์
+const habitWeekFull = (h, d) => { const [a, b] = habitWeekProg(h, d); return a >= b; };
 // วันนี้ต้องขึ้นให้ติ๊กไหม: ตามตาราง = วันที่กำหนด · วันไหนก็ได้ = ทุกวันจนกว่าจะครบจำนวนของสัปดาห์ (วันที่ทำแล้วยังโชว์ติ๊กไว้)
-const habitDueToday = (h, d) => habitDone(h, d) || (habitFlex(h) ? habitStarted(h, d) && habitWeekCount(h, d) < habitTarget(h) : habitPlanned(h, d));
-const habitFreqTxt = (h) => habitFlex(h) ? `สัปดาห์ละ ${habitTarget(h)} ครั้ง วันไหนก็ได้` : habitDaysTxt(h.days);
+const habitDueToday = (h, d) => habitDone(h, d) || (habitFlex(h) ? habitStarted(h, d) && !habitWeekFull(h, d) : habitPlanned(h, d));
+const habitFreqTxt = (h) => habitWeekGoal(h) ? `สัปดาห์ละ ${habitWeekGoal(h)} ${habitUnit(h)} วันไหนก็ได้` : habitFlex(h) ? `สัปดาห์ละ ${habitTarget(h)} ครั้ง วันไหนก็ได้` : habitDaysTxt(h.days);
 // สำหรับนาฬิกาปลุก: นิสัยที่ตั้งเตือนไว้ วันนั้นต้องทำ และยังไม่ได้ทำ
 function habitsDueOn(d) { return habitsActive().filter((h) => h.remind && h.time && !habitDone(h, d) && habitDueToday(h, d)); }
 function habitStreak(h) {   // ตามตาราง: วันที่ตั้งใจทำติดกัน · วันไหนก็ได้: สัปดาห์ที่ทำครบติดกัน (ช่วงที่ยังไม่จบไม่ตัดสาย)
   if (habitFlex(h)) {
     let n = 0; const d = startOfDay(new Date());
-    if (habitWeekCount(h, d) < habitTarget(h)) d.setDate(d.getDate() - 7);
-    for (let i = 0; i < 80; i++) { if (h.startedAt && ymd(habitWeekDays(d)[6]) < h.startedAt) break; if (habitWeekCount(h, d) >= habitTarget(h)) n++; else break; d.setDate(d.getDate() - 7); }
+    if (!habitWeekFull(h, d)) d.setDate(d.getDate() - 7);
+    for (let i = 0; i < 80; i++) { if (h.startedAt && ymd(habitWeekDays(d)[6]) < h.startedAt) break; if (habitWeekFull(h, d)) n++; else break; d.setDate(d.getDate() - 7); }
     return n;
   }
   let n = 0; const d = startOfDay(new Date());
@@ -4846,7 +5015,7 @@ function habitBest(h) {
   const keys = Object.keys(h.log || {}).filter((k) => h.log[k]).sort(); if (!keys.length) return 0;
   if (habitFlex(h)) {
     let best = 0, cur = 0; const d = mondayOf(new Date(keys[0] + 'T00:00:00')), end = startOfDay(new Date());
-    for (; d <= end; d.setDate(d.getDate() + 7)) { if (habitWeekCount(h, d) >= habitTarget(h)) best = Math.max(best, ++cur); else if (habitWeekDays(d)[6] < end) cur = 0; }
+    for (; d <= end; d.setDate(d.getDate() + 7)) { if (habitWeekFull(h, d)) best = Math.max(best, ++cur); else if (habitWeekDays(d)[6] < end) cur = 0; }
     return best;
   }
   let best = 0, cur = 0; const d = new Date(keys[0] + 'T00:00:00'), end = startOfDay(new Date());
@@ -4865,9 +5034,9 @@ function habitSet(id, day, on, quiet) {
   const allDone = today && todayList.length > 1 && todayList.every((x) => habitDone(x, new Date()));
   if (allDone) fire('ครบทุกอย่างของวันนี้แล้ว 🎉', 'เก่งมาก — พรุ่งนี้ทำต่ออีกนิดนะ');
   else if (habitFlex(h)) {
-    const c = habitWeekCount(nh, new Date(day + 'T00:00:00')), t = habitTarget(h);
-    if (c === t) fire(`ครบ ${t}/${t} ของสัปดาห์นี้แล้ว 🎉`, st >= 2 ? `${name} — ครบติดกัน ${st} สัปดาห์` : name + ' — ที่เหลือของสัปดาห์พักได้');
-    else if (c < t) fire(`สัปดาห์นี้ ${c}/${t} ✓`, `${name} — อีก ${t - c} ครั้ง วันไหนก็ได้`);
+    const [c, t] = habitWeekProg(nh, new Date(day + 'T00:00:00')), u = habitWeekGoal(h) ? ' ' + habitUnit(h) : '';
+    if (c === t) fire(`ครบ ${t}/${t}${u} ของสัปดาห์นี้แล้ว 🎉`, st >= 2 ? `${name} — ครบติดกัน ${st} สัปดาห์` : name + ' — ที่เหลือของสัปดาห์พักได้');
+    else if (c < t) fire(`สัปดาห์นี้ ${c}/${t}${u} ✓`, `${name} — อีก ${t - c}${u || ' ครั้ง'} วันไหนก็ได้`);
     else fire('เกินเป้าแล้ว 💪', name + ' — ถือเป็นโบนัส');
   }
   else if (today && wasMissed) fire('กลับมาแล้ว! 👏', 'ไม่ปล่อยให้พลาดสองวันติด — แบบนี้แหละที่ทำให้นิสัยติด');
@@ -4883,6 +5052,10 @@ function habitAdd(id, day, delta) {
   Store.update('habits', id, { log: { ...(h.log || {}), [day]: n } });
   if (delta > 0 && day === ymd(new Date())) {
     const g = habitGoal(h), name = (h.emoji ? h.emoji + ' ' : '') + h.title;
+    if (habitWeekGoal(h)) {
+      const [c, t] = habitWeekProg({ ...h, log: { ...(h.log || {}), [day]: n } }, new Date(day + 'T00:00:00')), u = habitUnit(h);
+      return fire(c === t ? `ครบเป้าสัปดาห์นี้ ${t} ${u} 🎉` : c > t ? `สัปดาห์นี้ ${c} ${u} — เกินเป้าแล้ว 💪` : `สัปดาห์นี้ ${c}/${t} ${u} ✓`, `${name} · วันนี้ ${n} ${u}`);
+    }
     fire(g && n === g ? `ครบเป้าวันนี้ ${n} ${habitUnit(h)} 🎉` : `วันนี้ ${n} ${habitUnit(h)}แล้ว ✓`, name);
   }
 }
@@ -4929,7 +5102,7 @@ function habitTodayCard() {
     const cn = habitCounted(h), n = habitN(h, now), g = habitGoal(h);
     r.innerHTML = (cn ? `<button type="button" class="hb-check cnt${on ? ' on' : ''}" aria-label="เพิ่ม 1 ${attr(habitUnit(h))}: ${attr(h.title)} (ตอนนี้ ${n})">${n ? `<b>${n}</b>` : '+'}</button>`
       : `<button type="button" class="hb-check${on ? ' on' : ''}" aria-pressed="${on}" aria-label="${on ? 'ยกเลิกติ๊ก' : 'ติ๊กว่าทำแล้ว'}: ${attr(h.title)}">${tickSvg}</button>`) + `
-      <div class="hb-tb"><div class="title">${h.emoji ? `<span class="hb-emo">${esc(h.emoji)}</span>` : ''}${esc(h.title)}${habitFlex(h) ? `<span class="pill hb-wk${habitWeekCount(h, now) >= habitTarget(h) ? ' full' : ''}">สัปดาห์นี้ ${habitWeekCount(h, now)}/${habitTarget(h)}</span>` : ''}${h.time ? `<span class="pill hb-time">${esc(h.time)}</span>` : ''}${cn && (n || g) ? `<span class="pill hb-n${g && n >= g ? ' full' : ''}">${g ? `${n}/${g}` : n} ${esc(habitUnit(h))}</span>` : ''}</div>
+      <div class="hb-tb"><div class="title">${h.emoji ? `<span class="hb-emo">${esc(h.emoji)}</span>` : ''}${esc(h.title)}${habitFlex(h) ? habitWkPill(h, now) : ''}${h.time ? `<span class="pill hb-time">${esc(h.time)}</span>` : ''}${cn && (n || g) ? `<span class="pill hb-n${g && n >= g ? ' full' : ''}">${g ? `${n}/${g}` : n} ${esc(habitUnit(h))}</span>` : ''}</div>
       <div class="meta">${cn && !n ? `<span>แตะ + ทุกครั้งที่${esc(h.title)}จบ 1 ${esc(habitUnit(h))}</span>` : ''}${h.tiny ? `<span>แค่: ${esc(h.tiny)}</span>` : ''}${h.anchor ? `<span>${esc(h.anchor)}</span>` : ''}</div></div>`
       + (cn && n ? `<button type="button" class="hb-minus" aria-label="ลด 1 ${attr(habitUnit(h))}: ${attr(h.title)}">−</button>` : '');
     r.querySelector('.hb-check').onclick = (e) => { e.stopPropagation(); cn ? habitAdd(h.id, ymd(now), +1) : habitSet(h.id, ymd(now), !on); };
@@ -5000,7 +5173,8 @@ function habitGridEl(days, act, S) {
   if (!act.length) grid.insertAdjacentHTML('beforeend', `<p class="hb-empty">ยังไม่มีนิสัยที่กำลังทำ — กด “เริ่ม” ในรอคิวด้านล่าง</p>`);
   act.forEach((h) => {
     const row = el('div', 'hb-row');
-    const planned = habitFlex(h) ? habitTarget(h) : days.filter((d) => habitPlanned(h, d)).length, done = days.filter((d) => habitDone(h, d) && habitStarted(h, d)).length;
+    const wg = habitWeekGoal(h), planned = wg || (habitFlex(h) ? habitTarget(h) : days.filter((d) => habitPlanned(h, d)).length),
+      done = wg ? days.reduce((n, d) => n + (habitStarted(h, d) ? habitN(h, d) : 0), 0) : days.filter((d) => habitDone(h, d) && habitStarted(h, d)).length;
     row.innerHTML = `<button type="button" class="hb-name"><span class="hb-emo">${esc(h.emoji || '•')}</span><span class="hb-nt"><b>${esc(h.title)}</b><small>${esc(habitFlex(h) ? habitFreqTxt(h) : h.tiny ? 'แค่: ' + h.tiny : habitDaysTxt(h.days))}</small></span></button>` +
       days.map((d) => {
         const k = ymd(d), on = habitDone(h, d), pl = habitPlanned(h, d), fut = d > today, isT = sameYMD(d, today), before = h.startedAt && k < h.startedAt;
@@ -5036,6 +5210,7 @@ function habitReviewCard(S, act, queued) {
   const rows = act.map((h) => {
     let pl = 0, dn = 0; for (let i = 0; i < 7; i++) { const d = new Date(S); d.setDate(S.getDate() + i); if (habitPlanned(h, d)) pl++; if (habitDone(h, d)) dn++; }
     if (habitFlex(h)) pl = habitTarget(h);
+    if (habitWeekGoal(h)) { pl = habitWeekGoal(h); dn = 0; for (let i = 0; i < 7; i++) { const d = new Date(S); d.setDate(S.getDate() + i); dn += habitN(h, d); } }
     const r = pl ? dn / pl : 0;
     const tip = r >= 0.8 ? 'ไปได้สวย — คงไว้แบบนี้' : r >= 0.4 ? 'ดีแล้ว ทำต่อแบบเดิมอีกสัปดาห์' : 'ยากไปหน่อย — ลองทำให้เล็กลง หรือย้ายไปช่วงที่ว่างกว่า';
     return `<div class="hr-row"><span>${esc(h.emoji || '•')} ${esc(h.title)}</span><b>${dn}/${pl}</b><small>${tip}</small></div>`;
@@ -5087,7 +5262,7 @@ function renderHabitStarter(box) {
 function openHabitSheet(h) {
   const isNew = !h || !h.id;
   const v = { emoji: '✨', title: '', tiny: '', anchor: '', why: '', days: [0, 1, 2, 3, 4, 5, 6], time: '', remind: false, active: true, ...(h || {}) };
-  let days = [...(v.days || [])], remind = !!v.remind, active = v.active !== false, emoji = v.emoji, freq = v.freq === 'week' ? 'week' : 'days', perWeek = habitTarget(v), counted = !!v.counted;
+  let days = [...(v.days || [])], remind = !!v.remind, active = v.active !== false, emoji = v.emoji, freq = v.freq === 'week' ? 'week' : 'days', perWeek = habitTarget(v), counted = !!v.counted, perDayV = v.perDay ? +v.perDay : '', weekGoalV = +v.weekGoal || (v.perDay ? +v.perDay * 7 : '');
   const stats = !isNew ? (() => {
     const total = habitCounted(v) ? habitTotal(v) : Object.values(v.log || {}).filter(Boolean).length, wk = [...Array(28)].map((_, i) => { const d = startOfDay(new Date()); d.setDate(d.getDate() - 27 + i); return d; });
     return `<div class="hb-stats"><div><b>${total}</b><small>${habitCounted(v) ? esc(habitUnit(v)) + 'ทั้งหมด' : 'ครั้งทั้งหมด'}</small></div><div><b>${habitStreak(v)}</b><small>${habitFlex(v) ? 'สัปดาห์ครบติดกัน' : 'ติดกันตอนนี้'}</small></div><div><b>${habitBest(v)}</b><small>${habitFlex(v) ? 'ครบติดกันนานสุด (สัปดาห์)' : 'ติดกันนานสุด'}</small></div></div>
@@ -5102,8 +5277,9 @@ function openHabitSheet(h) {
     <div class="fld"><span>ทำแบบไหน</span><div class="seg" id="hbFreq"><button type="button" data-f="days" class="${freq === 'days' ? 'on' : ''}">ตามตาราง (วันที่กำหนด)</button><button type="button" data-f="week" class="${freq === 'week' ? 'on' : ''}">วันไหนก็ได้ในสัปดาห์</button></div></div>
     <div class="fld${freq === 'week' ? '' : ' hidden'}" id="hbPerWrap"><span>กี่ครั้งต่อสัปดาห์</span><div class="daypick" id="hbPer">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<button type="button" data-n="${n}" class="${n === perWeek ? 'on' : ''}">${n}</button>`).join('')}</div><p class="fld-hint">ขึ้นในหน้าวันนี้ทุกวันจนกว่าจะครบ — ครบแล้วพักได้ทั้งสัปดาห์</p></div>
     <div class="fld${freq === 'days' ? '' : ' hidden'}" id="hbDaysWrap"><span>วันที่ตั้งใจทำ</span><div class="daypick" id="hbDays">${ORDER.map((d) => `<button type="button" data-d="${d}" class="${days.includes(d) ? 'on' : ''}">${TH_DAY_S[d]}</button>`).join('')}<button type="button" data-all="1">ทุกวัน</button></div></div>
-    <label class="fld toggle-row"><span>นับจำนวนครั้งต่อวัน<small class="fld-sub">เช่น เล่นหมากรุกหลายเกม — แตะ + ทุกครั้งที่จบ 1 เกม</small></span><button type="button" id="hbCount" class="switch ${counted ? 'on' : ''}" role="switch" aria-checked="${counted}"><span class="knob"></span></button></label>
-    <div class="two${counted ? '' : ' hidden'}" id="hbCountWrap">${fld('เรียกว่า', `<input class="inp" id="hb_unit" value="${attr(v.unit || '')}" placeholder="เช่น เกม / รอบ / หน้า">`)}${fld('เป้าต่อวัน (ไม่ใส่ก็ได้)', `<input class="inp" id="hb_per" type="number" inputmode="numeric" min="0" max="99" value="${v.perDay ? +v.perDay : ''}" placeholder="เช่น 3">`)}</div>
+    <label class="fld toggle-row"><span>นับเป็นจำนวนครั้ง<small class="fld-sub">เช่น เล่นหมากรุกหลายเกม — แตะ + ทุกครั้งที่จบ 1 เกม</small></span><button type="button" id="hbCount" class="switch ${counted ? 'on' : ''}" role="switch" aria-checked="${counted}"><span class="knob"></span></button></label>
+    <div class="two${counted ? '' : ' hidden'}" id="hbCountWrap">${fld('เรียกว่า', `<input class="inp" id="hb_unit" value="${attr(v.unit || '')}" placeholder="เช่น เกม / รอบ / หน้า">`)}<label class="fld"><span id="hbPerLbl">${freq === 'week' ? 'เป้าต่อสัปดาห์' : 'เป้าต่อวัน (ไม่ใส่ก็ได้)'}</span><input class="inp" id="hb_per" type="number" inputmode="numeric" min="0" max="999" value="${freq === 'week' ? weekGoalV : perDayV}" placeholder="${freq === 'week' ? 'เช่น 14' : 'เช่น 3'}"></label></div>
+    <p class="fld-hint${counted && freq === 'week' ? '' : ' hidden'}" id="hbWkHint">วันไหนเล่นเยอะก็นับรวม เช่น วันละ 2 เกม = 14 ต่อสัปดาห์ · เกินเป้าก็นับต่อได้</p>
     <div class="two">${fld('เวลาเตือน (ถ้ามี)', `<input class="inp" type="time" id="hb_time" value="${attr(v.time)}">`)}
       <label class="fld toggle-row"><span>ปลุกด้วยเสียง</span><button type="button" id="hbRemind" class="switch ${remind ? 'on' : ''}" role="switch" aria-checked="${remind}"><span class="knob"></span></button></label></div>
     ${fld('ทำไปเพื่ออะไร (จะขึ้นตอนเตือน ช่วยตอนไม่อยากทำ)', `<textarea class="inp" id="hb_why" rows="2" placeholder="เช่น อยากคุยกับเพื่อนชาวเยอรมันได้">${esc(v.why)}</textarea>`)}
@@ -5115,12 +5291,22 @@ function openHabitSheet(h) {
   const paintDays = () => sb.querySelectorAll('#hbDays [data-d]').forEach((b) => b.classList.toggle('on', days.includes(+b.dataset.d)));
   sb.querySelectorAll('#hbDays [data-d]').forEach((b) => b.onclick = () => { const d = +b.dataset.d; days = days.includes(d) ? days.filter((x) => x !== d) : [...days, d]; paintDays(); });
   sb.querySelector('#hbDays [data-all]').onclick = () => { days = [0, 1, 2, 3, 4, 5, 6]; paintDays(); };
-  const paintFreq = () => { sb.querySelectorAll('#hbFreq button').forEach((b) => b.classList.toggle('on', b.dataset.f === freq)); sb.querySelector('#hbPerWrap').classList.toggle('hidden', freq !== 'week'); sb.querySelector('#hbDaysWrap').classList.toggle('hidden', freq !== 'days'); };
+  const perIn = sb.querySelector('#hb_per'), savePer = () => { if (freq === 'week') weekGoalV = perIn.value; else perDayV = perIn.value; };
+  perIn.addEventListener('input', savePer);
+  const paintCount = () => {   // นับครั้ง + วันไหนก็ได้ → ไม่ต้องเลือก 1–7 วัน ใช้ตัวเลขเป้าต่อสัปดาห์แทน
+    const wk = counted && freq === 'week';
+    sb.querySelector('#hbPerWrap').classList.toggle('hidden', freq !== 'week' || counted);
+    sb.querySelector('#hbPerLbl').textContent = freq === 'week' ? 'เป้าต่อสัปดาห์' : 'เป้าต่อวัน (ไม่ใส่ก็ได้)';
+    perIn.placeholder = freq === 'week' ? 'เช่น 14' : 'เช่น 3'; perIn.value = freq === 'week' ? weekGoalV : perDayV;
+    sb.querySelector('#hbWkHint').classList.toggle('hidden', !wk);
+  };
+  const paintFreq = () => { sb.querySelectorAll('#hbFreq button').forEach((b) => b.classList.toggle('on', b.dataset.f === freq)); sb.querySelector('#hbDaysWrap').classList.toggle('hidden', freq !== 'days'); paintCount(); };
+  paintCount();
   sb.querySelectorAll('#hbFreq button').forEach((b) => b.onclick = () => { freq = b.dataset.f; paintFreq(); });
   sb.querySelectorAll('#hbPer button').forEach((b) => b.onclick = () => { perWeek = +b.dataset.n; sb.querySelectorAll('#hbPer button').forEach((x) => x.classList.toggle('on', x === b)); });
   sb.querySelectorAll('.hb-emopick button').forEach((b) => b.onclick = () => { emoji = b.dataset.e; sb.querySelectorAll('.hb-emopick button').forEach((x) => x.classList.toggle('on', x === b)); });
   const rm = sb.querySelector('#hbRemind'); rm.onclick = () => { remind = !remind; rm.classList.toggle('on', remind); rm.setAttribute('aria-checked', remind); if (remind && !sb.querySelector('#hb_time').value) sb.querySelector('#hb_time').value = '19:00'; };
-  const cb = sb.querySelector('#hbCount'); cb.onclick = () => { counted = !counted; cb.classList.toggle('on', counted); cb.setAttribute('aria-checked', counted); sb.querySelector('#hbCountWrap').classList.toggle('hidden', !counted); };
+  const cb = sb.querySelector('#hbCount'); cb.onclick = () => { counted = !counted; cb.classList.toggle('on', counted); cb.setAttribute('aria-checked', counted); sb.querySelector('#hbCountWrap').classList.toggle('hidden', !counted); paintCount(); };
   sb.querySelectorAll('#hbAct button').forEach((b) => b.onclick = () => { active = b.dataset.a === '1'; sb.querySelectorAll('#hbAct button').forEach((x) => x.classList.toggle('on', x === b)); });
   sb.querySelectorAll('.hb-chips button').forEach((b) => b.onclick = () => {
     const it = HABIT_IDEAS[+b.dataset.i];
@@ -5133,9 +5319,13 @@ function openHabitSheet(h) {
     if (!title) return warn('บอกหน่อยว่าอยากทำอะไร');
     if (freq === 'days' && !days.length) return warn('เลือกวันที่ตั้งใจทำอย่างน้อย 1 วัน');
     if (remind && !time) return warn('ตั้งเวลาเตือนก่อนนะ');
+    savePer();
+    const wkGoal = counted && freq === 'week' ? Math.max(0, Math.min(999, parseInt(weekGoalV, 10) || 0)) : 0;
+    if (counted && freq === 'week' && !wkGoal) return warn('ใส่เป้าต่อสัปดาห์ก่อนนะ เช่น 14');
     const o = { emoji, title, tiny: sb.querySelector('#hb_tiny').value.trim(), anchor: sb.querySelector('#hb_anchor').value.trim(), why: sb.querySelector('#hb_why').value.trim(),
                 freq, perWeek, days: ORDER.filter((d) => days.includes(d)), time, remind: remind && !!time, active,
-                counted, unit: counted ? sb.querySelector('#hb_unit').value.trim() : (v.unit || ''), perDay: counted ? Math.max(0, Math.min(99, parseInt(sb.querySelector('#hb_per').value, 10) || 0)) : 0 };
+                counted, unit: counted ? sb.querySelector('#hb_unit').value.trim() : (v.unit || ''), perDay: counted && freq === 'days' ? Math.max(0, Math.min(99, parseInt(perDayV, 10) || 0)) : 0,
+                weekGoal: wkGoal || +v.weekGoal || 0 };
     if (isNew) Store.add('habits', { ...o, startedAt: active ? ymd(new Date()) : '', log: {}, order: Store.all('habits').length, createdAt: new Date().toISOString() });
     else Store.update('habits', v.id, { ...o, ...(active && !v.startedAt ? { startedAt: ymd(new Date()) } : {}) });
     closeSheet();
@@ -5149,7 +5339,9 @@ function openHabitSheet(h) {
 function habitWeekSection(days) {
   const act = habitsActive(); if (!act.length) return null;
   const wrap = el('div', 'hb-week'), today = startOfDay(new Date());
-  let pl = 0, dn = 0; act.forEach((h) => { if (habitFlex(h)) pl += habitTarget(h); days.forEach((d) => { if (habitPlanned(h, d)) pl++; if (habitDone(h, d) && habitStarted(h, d)) dn++; }); });
+  let pl = 0, dn = 0; act.forEach((h) => { const wg = habitWeekGoal(h);   // เป้าจำนวนต่อสัปดาห์: นับรวมไม่เกินเป้า (ไม่ให้เล่นเยอะกลบนิสัยอื่น)
+    if (wg) { pl += wg; dn += Math.min(wg, days.reduce((n, d) => n + (habitStarted(h, d) ? habitN(h, d) : 0), 0)); return; }
+    if (habitFlex(h)) pl += habitTarget(h); days.forEach((d) => { if (habitPlanned(h, d)) pl++; if (habitDone(h, d) && habitStarted(h, d)) dn++; }); });
   const cur = days.some((d) => sameYMD(d, today));
   wrap.appendChild(eyebrow(cur ? 'นิสัยสัปดาห์นี้' : 'นิสัยสัปดาห์นั้น', `${dn}/${pl}`));
   wrap.appendChild(habitGridEl(days, act, null));
@@ -5220,11 +5412,12 @@ function statsCompute(r) {
   // ---- นิสัย ----
   const habits = habitList().filter((h) => h.active !== false || days.some((d) => habitDone(h, d)));
   const hb = habits.map((h) => {
-    const done = days.filter((d) => habitDone(h, d) && habitStarted(h, d)).length;
+    const wg = habitWeekGoal(h);
+    const done = wg ? days.reduce((n, d) => n + (habitStarted(h, d) ? habitN(h, d) : 0), 0) : days.filter((d) => habitDone(h, d) && habitStarted(h, d)).length;
     let target;
     if (habitFlex(h)) {
       const mondays = new Set(days.filter((d) => habitStarted(h, habitWeekDays(d)[6])).map((d) => ymd(mondayOf(d))));
-      target = mondays.size * habitTarget(h);
+      target = mondays.size * (wg || habitTarget(h));
     } else target = days.filter((d) => habitPlanned(h, d)).length;
     const count = habitCounted(h) ? days.reduce((n, d) => n + (habitStarted(h, d) ? habitN(h, d) : 0), 0) : 0;
     return { h, done, target, count, rate: target ? Math.min(1, done / target) : null };
@@ -5348,7 +5541,7 @@ function renderStats() {
       const w = x.target ? Math.min(100, (x.done / x.target) * 100) : 100;
       const row = el('div', 'st-brow');
       row.innerHTML = `<span class="st-bl">${esc(x.h.emoji || '•')} <span>${esc(x.h.title)}</span></span>
-        <span class="st-track" tabindex="0" data-tip="${attr(`${x.h.title}: ทำ ${x.done} ${habitCounted(x.h) ? 'วัน' : 'ครั้ง'} จากเป้า ${x.target}${x.rate != null ? ` (${pct(x.rate)}%)` : ''}${x.count ? ` · รวม ${x.count} ${habitUnit(x.h)}` : ''}${habitFlex(x.h) ? ' · สัปดาห์ละ ' + habitTarget(x.h) + ' ครั้ง' : ''}`)}"><i style="width:${w}%"></i></span>
+        <span class="st-track" tabindex="0" data-tip="${attr(`${x.h.title}: ทำ ${x.done} ${habitWeekGoal(x.h) ? habitUnit(x.h) : habitCounted(x.h) ? 'วัน' : 'ครั้ง'} จากเป้า ${x.target}${x.rate != null ? ` (${pct(x.rate)}%)` : ''}${x.count ? ` · รวม ${x.count} ${habitUnit(x.h)}` : ''}${habitWeekGoal(x.h) ? ' · สัปดาห์ละ ' + habitWeekGoal(x.h) + ' ' + habitUnit(x.h) : habitFlex(x.h) ? ' · สัปดาห์ละ ' + habitTarget(x.h) + ' ครั้ง' : ''}`)}"><i style="width:${w}%"></i></span>
         <span class="st-bv">${x.done}/${x.target}</span>`;
       bars.appendChild(row);
     });
@@ -5593,7 +5786,7 @@ function aiSnapshot() {
     homework: Store.all('homework').filter((h) => !h.done || inWin(h.dueAt)).map((h) => clean({ id: h.id, title: h.title, subject: h.subject, due: aiLocal(h.dueAt), done: !!h.done })),
     appts: Store.all('appts').filter((a) => inWin(a.at) || (a.endDate && a.endDate >= ymd(now))).map((a) => clean({ id: a.id, title: a.title, at: aiLocal(a.at), end: a.end, endDate: a.endDate, place: a.place })),
     exams: Store.all('exams').filter((e) => inWin(e.at)).map((e) => clean({ id: e.id, subject: e.subject, at: aiLocal(e.at), room: e.room })),
-    habits: habitsActive().map((h) => clean({ id: h.id, title: h.title, freq: habitFlex(h) ? `week:${habitTarget(h)}` : 'days', days: habitFlex(h) ? [] : h.days, time: h.time, unit: habitCounted(h) ? habitUnit(h) : '', last14: last14(h) })),
+    habits: habitsActive().map((h) => clean({ id: h.id, title: h.title, freq: habitWeekGoal(h) ? `week:${habitWeekGoal(h)} ${habitUnit(h)}` : habitFlex(h) ? `week:${habitTarget(h)}` : 'days', days: habitFlex(h) ? [] : h.days, time: h.time, unit: habitCounted(h) ? habitUnit(h) : '', last14: last14(h) })),
     occasions: Store.all('occasions').filter((o) => o.date && (o.repeat === 'yearly' || o.date >= ymd(now))).map((o) => clean({ title: o.title, date: o.date, repeat: o.repeat })),
   });
 }
@@ -5637,7 +5830,7 @@ function aiPatch(c, cur) {   // เฉพาะช่องที่ AI ใส�
   if (c.kind === 'exam') { if (t) p.subject = t; if (place) p.room = place; if (note) p.note = note; if (c.date || c.time) p.at = joinAt(cur.at); }
   if (c.kind === 'routine') { if (t) p.title = t; if (c.time) { p.time = c.time; p.allDay = false; } if (c.date) p.date = c.date; if (days.length && cur.repeat === 'weekly') p.days = days; }
   if (c.kind === 'class') { if (t) p.subject = t; if (place) p.room = place; if (c.time) p.start = c.time; if (AI_TIME.test(c.end || '')) p.end = c.end; if (days.length === 1) p.day = days[0]; }
-  if (c.kind === 'habit') { if (t) p.title = t; if (AI_TIME.test(c.time || '')) p.time = c.time; if (days.length && !habitFlex(cur)) p.days = days; if (+c.per_week > 0) { p.freq = 'week'; p.perWeek = Math.min(7, +c.per_week); } }
+  if (c.kind === 'habit') { if (t) p.title = t; if (AI_TIME.test(c.time || '')) p.time = c.time; if (days.length && !habitFlex(cur)) p.days = days; if (+c.per_week > 0) { p.freq = 'week'; if (habitCounted(cur) && +c.per_week > 7) p.weekGoal = Math.min(999, +c.per_week); else p.perWeek = Math.min(7, +c.per_week); } }
   return p;
 }
 // ใช้ร่าง → คืนฟังก์ชันย้อนกลับ
@@ -5677,12 +5870,12 @@ const nudgePrefs = () => ({ ...NUDGE_DEF, ...(nudgeDoc() || {}) });
 const nudgeOn = () => !!(nudgeDoc() || {}).on;
 window.__aiNudgeOn = nudgeOn;   // checkDue (แจ้งเตือนในแอป) ใช้ปิดเตือนการบ้าน/สอบ/นัดแบบเดิม
 function nudgeSet(patch) { if (nudgeDoc()) Store.update('prefs', 'ainudge', patch); else Store.add('prefs', { id: 'ainudge', ...NUDGE_DEF, ...patch }); }
-const aiNudges = () => (Store.all('ainudges') || []).filter((n) => n && n.text).sort((a, b) => (+a.ts || 0) - (+b.ts || 0));
+const aiNudges = () => (Store.all('ainudges') || []).filter((n) => n && n.text && n.status !== 'wait' && n.status !== 'writing').sort((a, b) => (+a.ts || 0) - (+b.ts || 0));
 const aiUnread = () => aiNudges().filter((n) => !n.read);
 
 /* ---------- คุยกับเซิร์ฟเวอร์ ---------- */
 async function aiSend(text) {
-  text = String(text || '').trim(); if (!text || aiBusy) return;
+  text = String(text || '').trim(); if (!text || aiBusy || aiChat.pendingQ) return;
   if (!navigator.onLine) { aiState = 'offline'; renderAI(); return; }
   const code = getSyncCode();
   // บอก AI ว่า: ร่างก่อนหน้าผู้ใช้ทำอะไรไป · ข้อความที่ AI ทักไปเอง · ตารางล่าสุด (ถ้าเปลี่ยน)
@@ -5699,6 +5892,7 @@ async function aiSend(text) {
   let res = null, err = '';
   try {
     if (window.__aiMock) res = await window.__aiMock({ code, messages: api });
+    else if (pcPaired()) res = await pcAsk(api);   // จับคู่คอมไว้ → คอมตอบ (ฟรี)
     else {
       const r = await fetch(AI_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code, messages: api }) });
       res = await r.json().catch(() => ({ error: 'bad_response' }));
@@ -5706,6 +5900,15 @@ async function aiSend(text) {
     }
   } catch (e) { err = 'network'; }
   aiBusy = false;
+  if (!err && res && res.pending) {   // คอมยังไม่หยิบไปตอบ (อาจปิดอยู่) → รอในคิว ตอบเมื่อเปิดคอม
+    aiChat.pendingQ = { id: res.pending, api, h, text, at: Date.now() };
+    aiChat.msgs.push({ role: 'err', text: AI_ERR.pc_wait, ts: Date.now(), temp: true, pcwait: true });
+    aiSave(); renderAI(); pcResume(); return;
+  }
+  aiFinish(res, err, { api, h, text, marked, prevSeen });
+}
+// ผลจาก AI (เซิร์ฟเวอร์ หรือคอม) → ข้อความ + ร่างแผนในแชท · ล้ม = คืนข้อความให้ส่งใหม่
+function aiFinish(res, err, { api, h, text, marked = [], prevSeen = aiChat.nudgeSeen || 0 }) {
   if (!err && res && res.error) err = res.error;
   if (!err && res && res.stop_reason === 'refusal') err = 'refusal';
   let out = null;
@@ -5725,15 +5928,104 @@ async function aiSend(text) {
   aiChat.api = [...api, { role: 'assistant', content: res.content }];   // เก็บครบทุกบล็อก (รวม thinking) ตามที่ API ต้องการ
   aiChat.snap = h;
   const changes = (Array.isArray(out.changes) ? out.changes : []).slice(0, 20).map((c) => ({ ...c, bad: aiCheck(c), on: !aiCheck(c) }));
-  aiChat.msgs.push({ role: 'ai', text: String(out.reply || ''), changes, status: changes.length ? 'pending' : '', ts: Date.now(), usage: res.usage || null });
+  aiChat.msgs.push({ role: 'ai', text: String(out.reply || ''), changes, status: changes.length ? 'pending' : '', ts: Date.now(), usage: res.usage || null, by: res.by || '' });
   aiSave(); renderAI();
   if (!aiThreadVisible()) fire('ตารางของฉัน', String(out.reply || '').slice(0, 80));
 }
+
+/* ---------- AI ตอบจากคอม (ฟรี) ----------
+   คอมที่เปิด DeskLayer ไว้ (โปรแกรม aibridge) ฟังคิว aiq ของรหัสซิงค์นี้ → ตอบด้วย Claude ที่ล็อกอินไว้บนคอม (แพ็ก Pro ไม่ต้องจ่ายเพิ่ม)
+   - จับคู่ครั้งเดียว: บนคอมเครื่องนั้นกด "เชื่อมกับคอมเครื่องนี้" → คัดลอก my-planner-pc:รหัส → DeskLayer เห็นแล้วจับคู่เอง
+   - prefs/aibridge = จับคู่แล้ว (ทุกเครื่องเห็น → ส่งคำถามไปที่คอม) · _aibridge/beat = คอมออนไลน์ล่าสุดเมื่อไร (ไม่ซิงค์ จะได้ไม่วาดหน้าใหม่ทุก 10 นาที)
+   - คอมปิด: คำถามรอในคิว เปิดคอมเมื่อไรก็ตอบเอง (ภายใน 1 วัน) */
+const PC_TAG = 'my-planner-pc:';
+const pcDoc = () => Store.all('prefs').find((p) => p.id === 'aibridge');
+const pcPaired = () => !!pcDoc() && pcDoc().off !== true;
+async function pcBeat() {   // คอมเปิดอยู่ไหม → { on, ago } · อ่านไม่ได้ = null
+  if (window.__pcBeat) return window.__pcBeat();
+  try {
+    if (!(Store.__cloud && !Store.__offline && fbReady && _db && getSyncCode())) return null;
+    const s = await _db.collection('spaces').doc(getSyncCode()).collection('_aibridge').doc('beat').get();
+    if (!s.exists) return null;
+    const d = s.data(), ago = Date.now() - (+d.lastSeen || 0);
+    return { on: d.on !== false && ago < 25 * 60e3, ago };
+  } catch (e) { return null; }
+}
+function pcAsk(api) {
+  const id = 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  Store.add('aiq', { id, at: Date.now(), status: 'wait', messages: JSON.stringify(api) });
+  return pcWatch(id, window.__pcWaitMs || 45e3);
+}
+// รอคำตอบของคำถาม id · ms = รอนานสุด (0 = รอจนได้) · คอมกำลังคิดอยู่ (busy) = รอต่อให้ถึง 3 นาที แล้วค่อยบอกว่า "รอคอม"
+function pcWatch(id, ms) {
+  return new Promise((resolve) => {
+    let fin = false, un = null, timer = 0;
+    const t0 = Date.now(), cur = () => (Store.all('aiq') || []).find((x) => x.id === id);
+    const done = (v) => { if (fin) return; fin = true; clearTimeout(timer); if (un) { un(); un = null; } resolve(v); };
+    const check = () => {
+      const q = cur(); if (!q || fin) return;
+      if (q.status === 'done') { Store.remove('aiq', id); done({ content: [{ type: 'text', text: String(q.out || '') }], stop_reason: 'end_turn', model: q.model || '', by: 'pc' }); }
+      else if (q.status === 'error' || q.status === 'expired') { Store.remove('aiq', id); done({ error: q.status === 'expired' ? 'pc_expired' : q.error === 'limit' ? 'pc_limit' : q.error === 'login' ? 'pc_login' : 'pc_error' }); }
+    };
+    const tick = () => {
+      if (fin) return; const q = cur();
+      if (!q) return done({ error: 'pc_gone' });
+      if (q.status === 'busy' && Date.now() - t0 < 180e3) { timer = setTimeout(tick, 5e3); return; }
+      done({ pending: id });
+    };
+    un = Store.subscribe(check);
+    if (fin && un) { un(); un = null; }
+    if (ms && !fin) timer = setTimeout(tick, ms);
+  });
+}
+// คำถามที่รอคอมอยู่ (รวมหลังปิด/เปิดแอปใหม่) → พอคอมตอบก็ใส่ลงแชทเอง
+let pcResumeId = '';
+function pcResume() {
+  const p = aiChat.pendingQ; if (!p || pcResumeId === p.id) return;
+  pcResumeId = p.id;
+  pcWatch(p.id, 0).then((res) => {
+    pcResumeId = '';
+    if (!aiChat.pendingQ || aiChat.pendingQ.id !== p.id) return;
+    aiChat.pendingQ = null;
+    aiChat.msgs = aiChat.msgs.filter((m) => !m.pcwait);
+    aiFinish(res, '', { api: p.api, h: p.h, text: p.text });
+  });
+}
+function pcCancel() {
+  const p = aiChat.pendingQ; if (!p) return;
+  aiChat.pendingQ = null; pcResumeId = '';
+  if ((Store.all('aiq') || []).some((x) => x.id === p.id)) Store.remove('aiq', p.id);
+  aiChat.msgs = aiChat.msgs.filter((m) => !m.pcwait);
+  const last = aiChat.msgs[aiChat.msgs.length - 1];
+  if (last && last.role === 'user') { aiChat.msgs.pop(); aiDraft = p.text; }
+  aiSave(); renderAI();
+}
+async function pcPair() {
+  const code = getSyncCode(); if (!code) return warn('ต้องตั้งค่าซิงค์ก่อน (ปุ่มเมฆในแอปตาราง)');
+  const t = PC_TAG + code;
+  let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
+    try { const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e2) { ok = false; }
+  }
+  if (!ok) return warn('คัดลอกไม่ได้ — ลองกดอีกครั้ง');
+  const was = pcPaired();
+  const st = document.getElementById('pcSt'); if (st) st.textContent = 'ส่งรหัสให้คอมแล้ว — รอ DeskLayer ตอบ…';
+  fire('ส่งรหัสให้คอมแล้ว', 'ถ้าเปิด DeskLayer อยู่ จะขึ้น "เชื่อมแล้ว ✓" ที่มุมจอ');
+  let n = 0; const iv = setInterval(() => {
+    const d = pcDoc();
+    if (d && (!was || +d.at > Date.now() - 30e3)) { clearInterval(iv); const s2 = document.getElementById('pcSt'); if (s2) s2.textContent = 'เชื่อมแล้ว · คอมเปิดอยู่ ✓ ถาม AI ได้เลย (ฟรี)'; const b = document.getElementById('pcPair'); if (b) b.textContent = 'เชื่อมใหม่'; if (!was) fire('เชื่อม AI กับคอมแล้ว ✓', 'ถามในแชทได้เลย คอมจะตอบให้'); }
+    else if (++n > 40) { clearInterval(iv); const s2 = document.getElementById('pcSt'); if (s2 && !pcPaired()) s2.textContent = 'คอมยังไม่ตอบ — เปิด DeskLayer บนคอมเครื่องนี้ แล้วกดอีกครั้ง'; }
+  }, 500);
+}
+if (aiChat.pendingQ) setTimeout(pcResume, 0);
 const AI_ERR = {
   network: 'ส่งไม่ออก — เช็กเน็ตแล้วลองใหม่', rate_limited: 'วันนี้ใช้ครบโควตาแล้ว (กันค่าใช้จ่ายบานปลาย) — พรุ่งนี้ใช้ได้ใหม่',
   refusal: 'AI ตอบเรื่องนี้ไม่ได้ ลองถามแบบอื่นดูนะ', too_long: 'คำตอบยาวเกินไป ลองถามให้แคบลงหน่อย', bad_response: 'AI ตอบกลับมาไม่ครบ ลองส่งใหม่อีกครั้ง',
   overloaded: 'AI คนใช้เยอะอยู่ ลองใหม่อีกสักครู่', bad_request: 'คำขอไม่ผ่าน — อาจเพราะเครดิต API หมด/ถึงเพดานที่ตั้งไว้ (ดูที่ console.anthropic.com) หรือแชทยาวเกิน ลองล้างแชทในตั้งค่า', too_big: 'แชทนี้ยาวมากแล้ว ล้างแชทในตั้งค่าก่อนนะ',
   other: 'มีปัญหาฝั่งเซิร์ฟเวอร์ ลองใหม่อีกครั้ง',
+  pc_wait: '⏳ ส่งไปที่คอมแล้ว แต่คอมยังไม่ตอบ (อาจปิดอยู่) — เปิดคอมเมื่อไร AI จะตอบเอง ไม่ต้องส่งใหม่',
+  pc_error: 'คอมตอบไม่ได้ (Claude บนคอมมีปัญหา) ลองส่งใหม่อีกครั้ง', pc_login: 'Claude บนคอมหลุดล็อกอิน — เปิด Claude บนคอมแล้วล็อกอินใหม่ก่อนนะ',
+  pc_limit: 'วันนี้คอมตอบครบโควตาแล้ว (กันแพ็ก Claude หมด) — พรุ่งนี้ใช้ได้ใหม่', pc_expired: 'คำถามรอคอมนานเกิน 1 วันจนหมดอายุ — ส่งใหม่ได้เลย', pc_gone: 'ยกเลิกคำถามที่รอคอมแล้ว',
 };
 
 /* ===================== หน้าตาแบบแอปแชท =====================
@@ -5846,7 +6138,7 @@ function aiThreadHTML(chat, app) {
     prevTs = m.ts;
     const nx = tl[k + 1], s = side(m), end = !nx || side(nx) !== s || nx.ts - m.ts > 30 * 60e3;
     if (s === 'out') h += `<div class="ig-row out${end ? ' end' : ''}"><div class="ig-bub">${esc(m.text)}</div></div>`;
-    else if (s === 'sys') h += `<div class="ig-sys">${esc(m.text)}</div>`;
+    else if (s === 'sys') h += `<div class="ig-sys${m.pcwait ? ' wait' : ''}">${esc(m.text)}</div>`;
     else {
       let body = m.role === 'nudge' ? `<span class="ig-tag">${NUDGE_TAG[m.slot] || 'ทักมา'}</span>` : '';
       if (m.text) body += `<div class="ig-bub">${esc(m.text)}</div>`;
@@ -5859,8 +6151,8 @@ function aiThreadHTML(chat, app) {
       <small>แจ้งเตือนการบ้าน/สอบ/นัดแบบเดิมจะหยุด — นาฬิกาปลุกยังอยู่เหมือนเดิม</small>
       <div class="ig-onb-a"><button type="button" class="ig-onb-yes">เปิดเลย</button><button type="button" class="ig-onb-set">ตั้งเวลาเอง</button><button type="button" class="ig-onb-no">ไม่ตอนนี้</button></div></div>`;
   if (aiState.startsWith('setup')) h += `<div class="ig-sys card"><b>${aiState === 'setup:not_allowed' ? 'รหัสซิงค์นี้ยังไม่ได้เปิดใช้ AI' : 'ยังไม่ได้ต่อ AI'}</b>
-      <p>${aiState === 'setup:not_allowed' ? 'ต้องเพิ่มรหัสซิงค์ของเครื่องนี้ในเซิร์ฟเวอร์ก่อน (ครั้งเดียว) — กันคนอื่นมาใช้ AI ด้วยเงินของคุณ' : 'ต้องมี API key ของ Anthropic ที่เซิร์ฟเวอร์ (ครั้งเดียว) — ดูขั้นตอนในไฟล์ worker/README.md'}</p>
-      <button type="button" class="ig-chip" id="aiSetupX">โอเค</button></div>`;
+      <p>${aiState === 'setup:not_allowed' ? 'ต้องเพิ่มรหัสซิงค์ของเครื่องนี้ในเซิร์ฟเวอร์ก่อน (ครั้งเดียว) — กันคนอื่นมาใช้ AI ด้วยเงินของคุณ' : 'ใช้ฟรีได้: เปิดแอปนี้บนคอมที่มี DeskLayer แล้วกด "เชื่อมกับคอม" (ทำบนคอมเครื่องนั้น) — Claude บนคอมจะตอบแทน · หรือใส่ API key ที่เซิร์ฟเวอร์ (ดู worker/README.md)'}</p>
+      <div class="ig-sys-a"><button type="button" class="ig-chip" id="aiSetupPc">เชื่อมกับคอม</button><button type="button" class="ig-chip" id="aiSetupX">โอเค</button></div></div>`;
   if (aiBusy) {
     if (tl.length && tl[tl.length - 1].role === 'user') h += '<div class="ig-seen">อ่านแล้ว</div>';
     h += `<div class="ig-row in end">${igAv('planner', 'xs')}<div class="ig-bub ig-typing" aria-label="กำลังพิมพ์"><i></i><i></i><i></i></div></div>`;
@@ -5868,9 +6160,10 @@ function aiThreadHTML(chat, app) {
   h += '</div>';
   const last = tl[tl.length - 1], chips = aiBusy ? [] : !tl.length ? AI_IDEAS : last.role === 'nudge' ? (last.chips || []) : [];
   if (chips.length) h += `<div class="ig-chips">${chips.map((c) => `<button type="button" class="ig-chip" data-q="${attr(c)}">${esc(c)}</button>`).join('')}</div>`;
+  if (aiChat.pendingQ) h += '<div class="ig-chips"><button type="button" class="ig-chip" id="aiCancelQ">ยกเลิกข้อความที่รอคอม</button></div>';
   const full = aiChat.msgs.filter((m) => m.role === 'user').length >= AI_MAX_TURNS;
-  h += `<form class="ig-cmp" id="aiForm"><div class="ig-pill"><textarea id="aiInput" rows="1" placeholder="${full ? 'แชทนี้ยาวแล้ว — ล้างแชทในตั้งค่า (เฟือง)' : aiState === 'offline' ? 'ออฟไลน์อยู่ — AI ต้องใช้เน็ต' : 'ข้อความ…'}" aria-label="พิมพ์ถึงผู้ช่วย AI"${full ? ' disabled' : ''}></textarea>
-    <button type="submit" class="ig-send" aria-label="ส่ง"${aiBusy || full ? ' disabled' : ''}>ส่ง</button></div></form></div>`;
+  h += `<form class="ig-cmp" id="aiForm"><div class="ig-pill"><textarea id="aiInput" rows="1" placeholder="${aiChat.pendingQ ? 'รอคอมตอบข้อความก่อนหน้า…' : full ? 'แชทนี้ยาวแล้ว — ล้างแชทในตั้งค่า (เฟือง)' : aiState === 'offline' ? 'ออฟไลน์อยู่ — AI ต้องใช้เน็ต' : 'ข้อความ…'}" aria-label="พิมพ์ถึงผู้ช่วย AI"${full || aiChat.pendingQ ? ' disabled' : ''}></textarea>
+    <button type="submit" class="ig-send" aria-label="ส่ง"${aiBusy || full || aiChat.pendingQ ? ' disabled' : ''}>ส่ง</button></div></form></div>`;
   return h;
 }
 function igWireThread(box) {
@@ -5887,6 +6180,8 @@ function igWireThread(box) {
   }
   box.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => aiSend(b.dataset.q));
   const sx = box.querySelector('#aiSetupX'); if (sx) sx.onclick = () => { aiState = ''; renderAI(); };
+  const sp = box.querySelector('#aiSetupPc'); if (sp) sp.onclick = () => { aiState = ''; renderAI(); aiSettings(); };
+  const cq = box.querySelector('#aiCancelQ'); if (cq) cq.onclick = pcCancel;
   const oy = box.querySelector('.ig-onb-yes'); if (oy) oy.onclick = () => { nudgeSet({ on: true }); fire('เปิดแล้ว ✓', 'AI จะทักมาตามเวลา — แจ้งเตือนการบ้าน/สอบ/นัดแบบเดิมหยุดแล้ว'); };
   const os = box.querySelector('.ig-onb-set'); if (os) os.onclick = aiSettings;
   const on = box.querySelector('.ig-onb-no'); if (on) on.onclick = () => nudgeSet({ on: false });
@@ -5950,6 +6245,7 @@ function aiSettings() {
     : perm === 'denied' ? ['ถูกบล็อกไว้ในเบราว์เซอร์ — เปิดในตั้งค่าของเบราว์เซอร์/เครื่อง', false] : perm === 'unsupported' ? ['เครื่องนี้ไม่รองรับ (iPhone: ติดตั้งลงหน้าจอโฮมก่อน)', false] : ['ยังไม่เปิด — ข้อความยังขึ้นในแชท แต่ไม่เด้ง', true];
   showRawSheet(`<h2>ข้อความจาก AI</h2>
     <p class="ig-set-d">ให้ผู้ช่วยทักมาในแชท (และเด้งแจ้งเตือน) แทนแจ้งเตือนการบ้าน/สอบ/นัดแบบเดิม</p>
+    <div class="ig-set-row ig-set-pc"><span><b>💻 AI ตอบจากคอม (ฟรี)</b><small id="pcSt">${!code ? 'ต้องตั้งค่าซิงค์ก่อน (ปุ่มเมฆในแอปตาราง)' : pcPaired() ? 'เชื่อมแล้ว · กำลังดูว่าคอมเปิดอยู่ไหม…' : 'ให้ Claude ที่ล็อกอินบนคอม (DeskLayer) ตอบแทน ไม่เสียเงิน — กดปุ่มนี้บนคอมเครื่องนั้น'}</small></span><button type="button" class="ig-chip" id="pcPair">${pcPaired() ? 'เชื่อมใหม่' : 'เชื่อมกับคอมเครื่องนี้'}</button></div>
     <label class="fld toggle-row ig-set-main"><span>ให้ AI ทักมา</span>${sw('ngOn', p.on, 'ให้ AI ทักมา')}</label>
     <div id="ngWrap" class="ig-set-list${p.on ? '' : ' hidden'}">
       <div class="ig-set-row"><span><b>☀️ ข้อความเช้า</b><small>วันนี้เรียนอะไร ส่งอะไร มีนัด/สอบไหม + สอบที่เหลือ 7 หรือ 3 วัน</small></span>${sel('ngMorning', p.morning, times(5, 10))}${sw('ngMorningOn', p.morningOn !== false, 'ข้อความเช้า')}</div>
@@ -5968,10 +6264,12 @@ function aiSettings() {
   sb.querySelector('#ngEvening').onchange = (e) => nudgeSet({ evening: e.target.value });
   const pb = sb.querySelector('#ngPush'); if (pb) pb.onclick = () => enablePush();
   sb.querySelector('#ngTest').onclick = aiNudgeTest;
+  sb.querySelector('#pcPair').onclick = pcPair;
+  if (code && pcPaired()) pcBeat().then((b) => { const e = sb.querySelector('#pcSt'); if (e && pcPaired()) e.textContent = !b ? 'เชื่อมแล้ว · ถาม AI ได้เลย' : b.on ? 'เชื่อมแล้ว · คอมเปิดอยู่ ✓ ถาม AI ได้เลย (ฟรี)' : 'เชื่อมแล้ว · คอมปิดอยู่ — ถามได้ คอมจะตอบตอนเปิด'; });
   const nw = sb.querySelector('#aiNew'); if (nw) nw.onclick = () => askConfirm('ล้างแชทนี้? (ของที่บันทึกลงตารางแล้วยังอยู่)', 'ล้างแชท', () => { aiChat = { msgs: [], api: [], snap: '', nudgeSeen: Date.now() }; aiState = ''; aiSave(); closeSheet(); renderAI(); });
   sb.querySelector('#ngDone').onclick = closeSheet;
 }
-const NUDGE_ERR = { not_configured: 'เซิร์ฟเวอร์ยังไม่ได้ตั้ง AI_CODES — ดู worker/README.md', not_allowed: 'รหัสซิงค์นี้ยังไม่ได้อยู่ใน AI_CODES ของเซิร์ฟเวอร์', rate_limited: 'วันนี้ใช้ครบโควตาแล้ว', origin: 'ต้องเปิดจากเว็บของแอป' };
+const NUDGE_ERR = { not_configured: 'เซิร์ฟเวอร์ยังไม่ได้ตั้ง AI_CODES — ดู worker/README.md', not_allowed: 'รหัสซิงค์นี้ยังไม่ได้อยู่ใน AI_CODES ของเซิร์ฟเวอร์', rate_limited: 'วันนี้ใช้ครบโควตาแล้ว', origin: 'ต้องเปิดจากเว็บของแอป', pc_off: 'คอมปิดอยู่ — เปิดคอม (DeskLayer) ก่อน แล้วลองใหม่' };
 async function aiNudgeTest() {
   const code = getSyncCode(); if (!code) return warn('ต้องตั้งค่าซิงค์ก่อน (ปุ่มเมฆในแอปตาราง)');
   closeSheet();
@@ -5982,7 +6280,7 @@ async function aiNudgeTest() {
       const j = await r.json().catch(() => ({ error: 'bad_response' }));
       if (!j.ok) return warn(NUDGE_ERR[j.error] || 'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง');
     }
-    fire('ส่งแล้ว ✓', 'ข้อความจะขึ้นในแชทภายในไม่กี่วินาที');
+    fire('ส่งแล้ว ✓', 'ข้อความขึ้นในแชทแล้ว');
   } catch (e) { warn('ส่งไม่ออก — เช็กเน็ตแล้วลองใหม่'); }
 }
 

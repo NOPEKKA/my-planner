@@ -24,6 +24,14 @@ export async function listColl(path, coll, H, f) {
   return out;
 }
 
+// อ่านเอกสารเดียว → ค่าปกติ (ไม่มี = null)
+export async function getDoc(url, H, f) {
+  const r = await f(url, { headers: H });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`อ่าน ${url.split('/documents/')[1]} ไม่สำเร็จ: ${r.status} ${(await r.text()).slice(0, 200)}`);
+  return decodeDoc(await r.json());
+}
+
 // เขียนทับทั้งเอกสาร (ไม่มี = สร้างใหม่)
 export async function putDoc(url, obj, H, f) {
   const r = await f(url, { method: 'PATCH', headers: H, body: JSON.stringify({ fields: encodeFields(obj) }) });

@@ -9,7 +9,7 @@
    ความลับที่ต้องตั้ง: FCM_SERVICE_ACCOUNT = ไฟล์ service account JSON ของ Firebase (ดู README.md) */
 
 import { handleAI, corsFor, allowedCode, countToday } from './ai.js';
-import { runNudges, sendNudge } from './nudge.js';
+import { runNudges, sendNudge, pcFresh } from './nudge.js';
 import { queryGroup, decodeDoc, codeOf, spacePath } from './firestore.js';
 export { decodeDoc };
 
@@ -32,7 +32,7 @@ async function context(env, when, f) {
 export async function run(env, when = Date.now(), deps = {}) {
   const f = deps.fetch || fetch;
   if (!env.FCM_SERVICE_ACCOUNT) { console.log('ยังไม่ได้ตั้งความลับ FCM_SERVICE_ACCOUNT'); return { spaces: 0, sent: 0, failed: 0, removedTokens: 0 }; }
-  const ctx = { ...(await context(env, when, f)), aiFetch: deps.aiFetch };
+  const ctx = { ...(await context(env, when, f)), aiFetch: deps.aiFetch, pcWait: deps.pcWait };
   const [a, n] = await Promise.allSettled([runAlarms(ctx, when), runNudges(env, when, ctx)]);
   if (a.status === 'rejected') throw a.reason;
   const report = a.value;
@@ -87,13 +87,15 @@ export async function handleNudgeTest(request, env, deps = {}) {
   if (request.method !== 'POST') return J({ error: 'method' }, 405);
   if (!H0['access-control-allow-origin']) return J({ error: 'origin' }, 403);
   let body; try { body = JSON.parse((await request.text()).slice(0, 2000)); } catch (e) { return J({ error: 'bad_json' }, 400); }
-  if (!env.AI_CODES || !env.FCM_SERVICE_ACCOUNT) return J({ error: 'not_configured' }, 503);
+  if (!env.FCM_SERVICE_ACCOUNT) return J({ error: 'not_configured' }, 503);
   const code = String(body.code || '').trim();
-  if (!allowedCode(env, code)) return J({ error: 'not_allowed' }, 403);
+  if (!code) return J({ error: 'not_allowed' }, 403);
   const now = deps.now || Date.now();
-  if (!(await countToday(env, code, now))) return J({ error: 'rate_limited' }, 429);
   try {
-    const ctx = { ...(await context(env, now, deps.fetch || fetch)), aiFetch: deps.aiFetch };
+    const ctx = { ...(await context(env, now, deps.fetch || fetch)), aiFetch: deps.aiFetch, pcWait: deps.pcWait };
+    // ใช้ได้เมื่อรหัสอยู่ใน AI_CODES (มี API key) หรือคอมที่จับคู่กับรหัสนี้เปิดอยู่ (AI ฟรีผ่านคอม)
+    if (!allowedCode(env, code) && !(await pcFresh(spacePath(ctx.base, code), ctx.H, ctx.f, now))) return J({ error: env.AI_CODES ? 'not_allowed' : 'pc_off' }, 403);
+    if (!(await countToday(env, code, now))) return J({ error: 'rate_limited' }, 429);
     return J({ ok: true, ...(await sendNudge(env, ctx, code, 'test', now, { test: true })) });
   } catch (e) { console.log('nudge test', String(e).slice(0, 200)); return J({ error: 'other' }, 502); }
 }

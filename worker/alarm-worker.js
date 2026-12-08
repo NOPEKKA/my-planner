@@ -6,11 +6,13 @@
    4) บันทึกเวลาทำงานล่าสุด (lastRun) ทุก 10 นาที → แอปโชว์ว่า "เซิร์ฟเวอร์ปลุกทำงานอยู่"
    ข้อความที่ AI ทักมาเอง (เช้า/เย็น/คืนวันอาทิตย์): nudge.js — ทำพร้อมกันกับปลุก (ปลุกไม่ต้องรอ)
    ผู้ช่วย AI (แชท): POST /ai → ai.js · ลองให้ทักตอนนี้: POST /ai/nudge
+   ตัวเชื่อมให้แอป Claude (มือถือ/เว็บ) อ่าน+บันทึกตาราง: /mcp/<กุญแจ> → mcp.js
    ความลับที่ต้องตั้ง: FCM_SERVICE_ACCOUNT = ไฟล์ service account JSON ของ Firebase (ดู README.md) */
 
 import { handleAI, corsFor, allowedCode, countToday } from './ai.js';
 import { runNudges, sendNudge, pcFresh } from './nudge.js';
 import { queryGroup, decodeDoc, codeOf, spacePath } from './firestore.js';
+import { handleMcp, handleMcpLink } from './mcp.js';
 export { decodeDoc };
 
 export default {
@@ -19,6 +21,8 @@ export default {
     const p = new URL(request.url).pathname;
     if (p === '/ai') return handleAI(request, env);                // ผู้ช่วย AI (ดู ai.js)
     if (p === '/ai/nudge') return handleNudgeTest(request, env);   // ปุ่ม "ลองให้ทักตอนนี้" ในแอป
+    if (p === '/mcp/link') return handleMcpLink(request, env);     // แอปขอ/ยกเลิกลิงก์สำหรับแอป Claude
+    if (p.startsWith('/mcp/')) return handleMcp(request, env, p.slice(5), { context: () => context(env, Date.now(), fetch), now: () => Date.now() });
     return new Response('planner server: ok', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
   },
 };

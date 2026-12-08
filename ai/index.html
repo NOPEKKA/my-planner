@@ -1147,6 +1147,15 @@
   .proj-seg button { padding-inline: 8px; }
   .ig-set-pc { border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 4px; }
   .ig-set-pc .ig-chip { white-space: nowrap; }
+  .ig-set-mcp { border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 4px; display: grid; gap: 8px; }
+  .ig-set-mcp .ig-chip { white-space: nowrap; }
+  .ig-set-mcp ~ .ig-set-d { margin: 10px 0 0; }
+  .mcp-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+  .mcp-link .inp { margin: 0; font-size: .78rem; min-width: 0; }
+  .mcp-steps { margin: 0; padding-left: 20px; display: grid; gap: 3px; font-size: .84rem; color: var(--ink); }
+  .mcp-steps a { color: var(--primary-deep); overflow-wrap: anywhere; }
+  .mcp-warn { margin: 0; font-size: .78rem; color: var(--ink-soft); line-height: 1.5; }
+  .mcp-off { justify-self: start; border: 0; background: none; padding: 2px 0; font: inherit; font-size: .82rem; color: var(--over); text-decoration: underline; cursor: pointer; }
   .ig-sys-a { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
   .st-ready .hx { border: none; background: none; color: inherit; opacity: .6; padding: 4px 6px; flex: none; }
   #syncBtn { position: relative; }
@@ -6019,6 +6028,57 @@ async function pcPair() {
     else if (++n > 40) { clearInterval(iv); const s2 = document.getElementById('pcSt'); if (s2 && !pcPaired()) s2.textContent = 'คอมยังไม่ตอบ — เปิด DeskLayer บนคอมเครื่องนี้ แล้วกดอีกครั้ง'; }
   }, 500);
 }
+/* ---------- ใช้ในแอป Claude บนมือถือ/เว็บ (ตัวเชื่อม · ไม่ต้องเปิดคอม) ----------
+   ขอลิงก์ลับจากเซิร์ฟเวอร์ (/mcp/link) → เอาไปใส่ใน claude.ai > Connectors ครั้งเดียว → แอป Claude อ่าน/บันทึกตารางได้
+   prefs/mcp {on, at} = เปิดอยู่ไหม (ทุกเครื่องเห็น) · ตัวลิงก์เก็บเฉพาะเครื่องที่สร้าง */
+const MCP_LS = 'planner.mcpUrl';
+const mcpDoc = () => Store.all('prefs').find((p) => p.id === 'mcp');
+const mcpOn = () => !!(mcpDoc() && mcpDoc().on);
+const mcpCode = () => getSyncCode() || (window.__mcpMock ? 'preview-demo' : '');
+const mcpUrlHere = () => { try { const v = JSON.parse(localStorage.getItem(MCP_LS) || 'null'); return v && mcpOn() && v.at === mcpDoc().at && v.code === mcpCode() ? v.url : ''; } catch (e) { return ''; } };
+function mcpSave(on, at) { if (mcpDoc()) Store.update('prefs', 'mcp', { on, at }); else Store.add('prefs', { id: 'mcp', kind: 'mcp', on, at }); }
+async function mcpCall(body) {
+  if (window.__mcpMock) return window.__mcpMock(body);
+  const r = await fetch(AI_URL.replace(/\/ai$/, '/mcp/link'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  return r.json().catch(() => ({ error: 'bad_response' }));
+}
+async function mcpCopy(input) {
+  try { await navigator.clipboard.writeText(input.value); return true; } catch (e) {
+    try { input.focus(); input.select(); return document.execCommand('copy'); } catch (e2) { return false; }
+  }
+}
+function mcpPaint(box, busy) {
+  if (!box) return;
+  const code = mcpCode(), on = mcpOn(), url = mcpUrlHere();
+  const st = !code ? 'ต้องตั้งค่าซิงค์ก่อน (ปุ่มเมฆในแอปตาราง)' : busy ? 'กำลังทำ…' : on ? 'เปิดอยู่ ✓ ถามในแอป Claude ได้เลย' : 'ถามและสั่งเพิ่มตารางในแอป Claude ได้ ใช้แพ็ก Claude เดิม ไม่ต้องเปิดคอม';
+  box.innerHTML = `<div class="ig-set-row"><span><b>📱 ใช้ในแอป Claude</b><small id="mcpSt">${st}</small></span><button type="button" class="ig-chip" id="mcpMake"${!code || busy ? ' disabled' : ''}>${on ? 'สร้างลิงก์ใหม่' : 'สร้างลิงก์'}</button></div>`
+    + (url ? `<div class="mcp-link"><input class="inp" id="mcpUrl" readonly value="${attr(url)}" aria-label="ลิงก์ตัวเชื่อม"><button type="button" class="ig-chip" id="mcpCopy">คัดลอก</button></div>
+      <ol class="mcp-steps"><li>กดคัดลอกลิงก์</li><li>เปิด <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">claude.ai/customize/connectors</a></li><li>กด Add → Add custom connector → วางลิงก์</li><li>เลือก <b>No sign-in</b> → Add</li></ol>
+      <p class="mcp-warn">ลิงก์นี้เหมือนกุญแจบ้าน ใครได้ไปจะดูและแก้ตารางคุณได้ — อย่าส่งให้ใคร</p>` : on ? '<p class="mcp-warn">ตัวลิงก์ดูได้เฉพาะเครื่องที่สร้าง ถ้าหาย กด "สร้างลิงก์ใหม่" (อันเก่าจะใช้ไม่ได้)</p>' : '')
+    + (on ? '<button type="button" class="mcp-off" id="mcpOff">ปิดการเชื่อม</button>' : '');
+  const make = box.querySelector('#mcpMake'); if (make) make.onclick = () => mcpMake(box);
+  const cp = box.querySelector('#mcpCopy'); if (cp) cp.onclick = async () => { const ok = await mcpCopy(box.querySelector('#mcpUrl')); cp.textContent = ok ? 'คัดลอกแล้ว ✓' : 'กดค้างที่ลิงก์เพื่อคัดลอก'; };
+  const off = box.querySelector('#mcpOff'); if (off) off.onclick = () => mcpOff(box);
+}
+const MCP_ERR = { not_configured: 'เซิร์ฟเวอร์ยังไม่พร้อม', bad_code: 'รหัสซิงค์ใช้ไม่ได้', origin: 'ต้องเปิดจากเว็บของแอป' };
+async function mcpMake(box) {
+  const code = mcpCode(); if (!code) return;
+  mcpPaint(box, true);
+  let j = null; try { j = await mcpCall({ code }); } catch (e) { }
+  if (!j || !j.url) { mcpPaint(box); return warn((j && MCP_ERR[j.error]) || 'สร้างลิงก์ไม่สำเร็จ — เช็กเน็ตแล้วลองใหม่'); }
+  const at = Date.now();
+  try { localStorage.setItem(MCP_LS, JSON.stringify({ url: j.url, at, code })); } catch (e) { }
+  mcpSave(true, at); mcpPaint(box);
+}
+async function mcpOff(box) {
+  const code = mcpCode(); if (!code) return;
+  mcpPaint(box, true);
+  let j = null; try { j = await mcpCall({ code, off: true }); } catch (e) { }
+  if (!j || !j.ok) { mcpPaint(box); return warn('ปิดไม่สำเร็จ — เช็กเน็ตแล้วลองใหม่'); }
+  try { localStorage.removeItem(MCP_LS); } catch (e) { }
+  mcpSave(false, Date.now()); mcpPaint(box);
+  fire('ปิดการเชื่อมแล้ว', 'ลิงก์เดิมใช้ไม่ได้แล้ว (อาจใช้เวลาราว 1 นาที)');
+}
 if (aiChat.pendingQ) setTimeout(pcResume, 0);
 const AI_ERR = {
   network: 'ส่งไม่ออก — เช็กเน็ตแล้วลองใหม่', rate_limited: 'วันนี้ใช้ครบโควตาแล้ว (กันค่าใช้จ่ายบานปลาย) — พรุ่งนี้ใช้ได้ใหม่',
@@ -6245,9 +6305,11 @@ function aiSettings() {
   const tok = (() => { try { return localStorage.getItem('planner.pushToken') || ''; } catch (e) { return ''; } })();
   const dev = !code ? ['ต้องตั้งค่าซิงค์ก่อน (ปุ่มเมฆในแอปตาราง)', false] : perm === 'granted' && tok ? ['เปิดอยู่ ✓ จะเด้งแม้ปิดแอป', false]
     : perm === 'denied' ? ['ถูกบล็อกไว้ในเบราว์เซอร์ — เปิดในตั้งค่าของเบราว์เซอร์/เครื่อง', false] : perm === 'unsupported' ? ['เครื่องนี้ไม่รองรับ (iPhone: ติดตั้งลงหน้าจอโฮมก่อน)', false] : ['ยังไม่เปิด — ข้อความยังขึ้นในแชท แต่ไม่เด้ง', true];
-  showRawSheet(`<h2>ข้อความจาก AI</h2>
-    <p class="ig-set-d">ให้ผู้ช่วยทักมาในแชท (และเด้งแจ้งเตือน) แทนแจ้งเตือนการบ้าน/สอบ/นัดแบบเดิม</p>
+  showRawSheet(`<h2>ตั้งค่า AI</h2>
+
+    <div class="ig-set-mcp" id="mcpSec"></div>
     <div class="ig-set-row ig-set-pc"><span><b>💻 AI ตอบจากคอม (ฟรี)</b><small id="pcSt">${!code ? 'ต้องตั้งค่าซิงค์ก่อน (ปุ่มเมฆในแอปตาราง)' : pcPaired() ? 'เชื่อมแล้ว · กำลังดูว่าคอมเปิดอยู่ไหม…' : 'ให้ Claude ที่ล็อกอินบนคอม (DeskLayer) ตอบแทน ไม่เสียเงิน — กดปุ่มนี้บนคอมเครื่องนั้น'}</small></span><button type="button" class="ig-chip" id="pcPair">${pcPaired() ? 'เชื่อมใหม่' : 'เชื่อมกับคอมเครื่องนี้'}</button></div>
+    <p class="ig-set-d">ให้ผู้ช่วยทักมาในแชท (และเด้งแจ้งเตือน) แทนแจ้งเตือนการบ้าน/สอบ/นัดแบบเดิม</p>
     <label class="fld toggle-row ig-set-main"><span>ให้ AI ทักมา</span>${sw('ngOn', p.on, 'ให้ AI ทักมา')}</label>
     <div id="ngWrap" class="ig-set-list${p.on ? '' : ' hidden'}">
       <div class="ig-set-row"><span><b>☀️ ข้อความเช้า</b><small>วันนี้เรียนอะไร ส่งอะไร มีนัด/สอบไหม + สอบที่เหลือ 7 หรือ 3 วัน</small></span>${sel('ngMorning', p.morning, times(5, 10))}${sw('ngMorningOn', p.morningOn !== false, 'ข้อความเช้า')}</div>
@@ -6267,6 +6329,7 @@ function aiSettings() {
   const pb = sb.querySelector('#ngPush'); if (pb) pb.onclick = () => enablePush();
   sb.querySelector('#ngTest').onclick = aiNudgeTest;
   sb.querySelector('#pcPair').onclick = pcPair;
+  mcpPaint(sb.querySelector('#mcpSec'));
   if (code && pcPaired()) pcBeat().then((b) => { const e = sb.querySelector('#pcSt'); if (e && pcPaired()) e.textContent = !b ? 'เชื่อมแล้ว · ถาม AI ได้เลย' : b.on ? 'เชื่อมแล้ว · คอมเปิดอยู่ ✓ ถาม AI ได้เลย (ฟรี)' : 'เชื่อมแล้ว · คอมปิดอยู่ — ถามได้ คอมจะตอบตอนเปิด'; });
   const nw = sb.querySelector('#aiNew'); if (nw) nw.onclick = () => askConfirm('ล้างแชทนี้? (ของที่บันทึกลงตารางแล้วยังอยู่)', 'ล้างแชท', () => { aiChat = { msgs: [], api: [], snap: '', nudgeSeen: Date.now() }; aiState = ''; aiSave(); closeSheet(); renderAI(); });
   sb.querySelector('#ngDone').onclick = closeSheet;

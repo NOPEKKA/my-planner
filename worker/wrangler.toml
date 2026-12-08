@@ -11,6 +11,10 @@ preview_urls = false
 [observability]
 enabled = true
 
+# ไม่เก็บ URL ของแต่ละคำขอ (ลิงก์ตัวเชื่อม /mcp/<กุญแจลับ> จะได้ไม่ค้างใน log)
+[observability.logs]
+invocation_logs = false
+
 # ทำงานทุกนาที
 [triggers]
 crons = ["* * * * *"]
